@@ -1,0 +1,35 @@
+[
+  {
+    "rule_key": "three_push_wedge.structure",
+    "pattern_type": "three_push_wedge",
+    "timeframe": "D",
+    "is_shared_stage1": 1,
+    "status": "draft",
+    "source_system": "rules_seed",
+    "source_record_id": "pa-wedge",
+    "title": "三推楔形底（Wedge Bottom）的结构、背景与转强",
+    "body_text": "按 Al Brooks PA 口径，楔形底是在下行腿或下行通道中由三次相对独立的下推（Push 1/2/3）及两次可辨识反弹隔开构成的三推反转结构，连接低点的通道线与反弹高点趋势线常呈收敛或下移动能递减（亦允许平行通道三推或轻微过冲通道线后拉回）。须先交代上下文背景：若出现在窄空头通道（Tight Bear Channel）或强空头突破初期，首轮反转常仅为次级反弹/空头旗形（Bear Flag），而非主趋势反转；在交易区间底部、多头回调（Wedge Bull Flag）或关键支撑处更具反转意义。逐段引用 K 线、日期与高低价，并说明另一种合理分段解释。正例：下行通道中下探 106 → 反弹 110 → 下探 103 → 反弹 106 → 再探 101，每次下推均有明确反弹分隔且下移幅度收窄，可支持楔形底候选。反例：仅完成前两推，或把单边急跌中连续三根无停顿阴线直接算作三推。分段有争议时保留分歧；第三推低点仅为结构候选而非入场信号，反转信号 K 线、转强确认及失效条件须另按用户已确认规则核对。"
+  },
+  {
+    "rule_key": "double_bottom.structure",
+    "pattern_type": "double_bottom",
+    "timeframe": "D",
+    "is_shared_stage1": 1,
+    "status": "draft",
+    "source_system": "rules_seed",
+    "source_record_id": "pa-double-bottom",
+    "title": "双底（Double Bottom）变体、背景与颈线确认",
+    "body_text": "按 Al Brooks PA 口径，双底本质上是下跌或回调中对同一支撑区域的二次测试与二次反转尝试（2nd Entry Buy），由两个低点及中间明确的反弹腿（形成颈线 Neckline）组成。两低点不必严格等高，包含等高双底、抬高低点双底（Higher Low DB，买压相对更强）和略低低点双底（Lower Low DB，常见假跌破前低扫止损后拉回），容差未约定时不自设阈值。须先评估背景与反弹质量：强空头趋势中的双底常演化为空头旗形（Double Bottom Bear Flag）而失败，在交易区间底部、多头趋势回调（Double Bottom Bull Flag）或前期下跌动能衰竭后更可靠；中间反弹若能打破下行趋势线并出现连续多头实体，结构更扎实。引用两低点与颈线对应的 K 线和价格。正例：下跌放缓后出现低点 100 → 有效反弹至颈线 104 → 回测低点 100（或在约定容差内形成略高/略低次低点），可支持双底候选；若计划另约定收盘严格高于颈线 104，则最终收盘 104.2 才满足该例入场条件。反例：两低点间缺乏有效反弹腿（仅微弱停顿，不足以构成波段双底），强空头急跌中的浅反弹直接定性为反转双底，或计划要求收盘站上 104 时仅盘中刺破 104 而最终收于 103.2（该收盘条件未满足，且易形成假突破）。"
+  },
+  {
+    "rule_key": "support_buy.retest",
+    "pattern_type": "support_buy",
+    "timeframe": "D",
+    "is_shared_stage1": 1,
+    "status": "draft",
+    "source_system": "rules_seed",
+    "source_record_id": "pa-support",
+    "title": "支撑区（Support Zone）来源、测试反应与失效",
+    "body_text": "按 Al Brooks PA 口径，支撑通常是价格区域（Support Zone）而非精确单点，常见来源包括前期波段低点、交易区间下沿、前期突破点回测（Breakout Pullback）、等距测量目标位（Measured Move）或重要均线，须引用对应前期 K 线与价格说明支撑来源。同时评估接近方式与背景：强空头急跌直砸支撑时存在磁铁效应与真空测试（Vacuum Test），首次触及常直接跌破或仅引发弱反弹（Minor Reversal），故须严格区分接近、触及、守稳（如下影线拒跌、多头反转信号 K 线、强实体收回或形成二次入场结构）与跌破失效（强实体阴线收破支撑下沿并出现跟随 Follow-through，支撑可能转阻力），并列出反证。以事先划定 99 至 100、收盘高于 100 才算守稳、收盘低于 99 失效为例。正例：回测 99.5 出现买盘承接并最终收于 101，满足示例守稳条件。反例：最低 100.5 仅为接近；盘中触及 99.5 或弱十字星停顿不等于守稳；强阴线最终收于 98 则符合示例失效条件。仅对明确要求收盘的条件区分形成中待确认、已收盘待最终数据。例中区间和收盘要求均非默认规则。"
+  }
+]

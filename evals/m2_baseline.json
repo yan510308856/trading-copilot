@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-16",
+  "mode": "historical_eval",
+  "provenance_mode": "historical_simulation",
+  "strategy": "fixed",
+  "stage2_mode": "split",
+  "limitations": [
+    "Yahoo Finance 历史补录，不能证明当时已取得。AAPL 截至纽约 12:00，其他样本按日线模拟。",
+    "模拟规则与计划，未使用私人记忆。仅测成本，不评分。",
+    "8 份盲审用原请求映射离线还原短编号后继续未执行的 2A。保留原始失败、唯一纠错和全部计费。",
+    "耗时为自动运行分段之和，排除人工排查时间。费用按 usage 及缓存命中分项核算，账本逐次向上取整至微美元，未对账供应商发票。",
+    "实测后补充了逐条件程序事实输入及首轮压缩边界测试，未重新计费。"
+  ],
+  "providers": {
+    "deepseek": {
+      "model": "deepseek-flash",
+      "pricing_version": "2026-12-15-peak",
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "mean": {
+        "input": 8476.2,
+        "output": 1378.8,
+        "micro_usd": 4078.4,
+        "latency_ms": 6106.8,
+        "usage_usd": "0.0040769976"
+      },
+      "completed": 4,
+      "cases": {
+        "AAPL": {
+          "calls": 3,
+          "case": "AAPL",
+          "held": 0,
+          "input": 8400,
+          "job_id": "job_2026-12-16T09:39:14.312548Z_b9538925c46f4ca2a8d1410da74c2415",
+          "latency_ms": 5308,
+          "micro_usd": 4244,
+          "original_job_id": "job_2026-12-16T09:37:15.966036Z_f13cabc2b37246f2ae4aaad92099a062",
+          "output": 1466,
+          "provider": "deepseek",
+          "reason": null,
+          "repairs": 1,
+          "status": "completed",
+          "cutoff_ts": "2026-12-09T17:00:00.000000Z",
+          "pattern": "double_bottom",
+          "manifest_id": "manifest_2026-12-16T09:35:12.965132Z_f1e65951cb6b4a6fa4f2e68a633cd1b9",
+          "validation_errors": [],
+          "ledger_run_ids": [
+            "m2-AAPL-deepseek",
+            "m2-AAPL-deepseek-continuation"
+          ],
+          "cached_input": 128,
+          "usage_usd": "0.004241568"
+        },
+        "AMZN": {
+          "calls": 3,
+          "case": "AMZN",
+          "held": 0,
+          "input": 7780,
+          "job_id": "job_2026-12-16T09:39:15.813444Z_61e6692133f54e4197a8584dc3505b4f",
+          "latency_ms": 6759,
+          "micro_usd": 3968,
+          "original_job_id": "job_2026-12-16T09:37:23.160511Z_72b86a1c13e243a0af3987fcafbba331",
+          "output": 1517,
+          "provider": "deepseek",
+          "reason": null,
+          "repairs": 1,
+          "status": "completed",
+          "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+          "pattern": "support_buy",
+          "manifest_id": "manifest_2026-12-16T09:35:13.081916Z_229d6fa93d22453698caa4d2b866e95e",
+          "validation_errors": [],
+          "ledger_run_ids": [
+            "m2-AMZN-deepseek",
+            "m2-AMZN-deepseek-continuation"
+          ],
+          "cached_input": 640,
+          "usage_usd": "0.00396624"
+        },
+        "GOOG": {
+          "calls": 3,
+          "case": "GOOG",
+          "held": 0,
+          "input": 8010,
+          "job_id": "job_2026-12-16T09:39:17.273002Z_d8ac2bcb9bc54e4c937d8ef90d243c2a",
+          "latency_ms": 6356,
+          "micro_usd": 3838,
+          "original_job_id": "job_2026-12-16T09:37:28.463109Z_10b4cb72471e4314b62bfe4b5e92a3a1",
+          "output": 1352,
+          "provider": "deepseek",
+          "reason": null,
+          "repairs": 1,
+          "status": "completed",
+          "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+          "pattern": "double_bottom",
+          "manifest_id": "manifest_2026-12-16T09:35:13.141059Z_3ac844ff760140c4b4ac544c95b71c71",
+          "validation_errors": [],
+          "ledger_run_ids": [
+            "m2-GOOG-deepseek",
+            "m2-GOOG-deepseek-continuation"
+          ],
+          "cached_input": 640,
+          "usage_usd": "0.00383724"
+        },
+        "MSFT": {
+          "calls": 2,
+          "case": "MSFT",
+          "held": 0,
+          "input": 5654,
+          "job_id": "job_2026-12-16T09:37:19.779884Z_18fc575c43964e909a411c67aef22b11",
+          "latency_ms": 3379,
+          "micro_usd": 2793,
+          "output": 945,
+          "provider": "deepseek",
+          "reason": null,
+          "repairs": 0,
+          "status": "completed",
+          "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+          "pattern": "three_push_wedge",
+          "manifest_id": "manifest_2026-12-16T09:35:13.023265Z_743b7e9a6ac4412c8370f076ca821d97",
+          "validation_errors": [],
+          "ledger_run_ids": [
+            "m2-MSFT-deepseek"
+          ],
+          "cached_input": 128,
+          "usage_usd": "0.002792568"
+        },
+        "SPY": {
+          "calls": 3,
+          "case": "SPY",
+          "held": 0,
+          "input": 12537,
+          "job_id": "job_2026-12-16T09:37:33.392627Z_f9eb001003b4413387b381aba046f6d0",
+          "latency_ms": 8732,
+          "micro_usd": 5549,
+          "output": 1614,
+          "provider": "deepseek",
+          "reason": "failed_needs_manual",
+          "repairs": 1,
+          "status": "partial_stage1_only",
+          "cutoff_ts": "2026-12-11T21:00:00.000000Z",
+          "pattern": "support_buy",
+          "manifest_id": "manifest_2026-12-16T09:35:13.203409Z_2488d3a4aedd48d3b0fdf56dcb333b93",
+          "validation_errors": [
+            [
+              "[(('advice', 0, 'is_plan_requirement'), 'literal_error'), (('advice', 1, 'is_plan_requirement'), 'literal_error')]"
+            ]
+          ],
+          "ledger_run_ids": [
+            "m2-SPY-deepseek"
+          ],
+          "cached_input": 512,
+          "usage_usd": "0.005547372"
+        }
+      }
+    },
+    "openai": {
+      "model": "gpt-4o-mini",
+      "pricing_version": "2026-12-15-standard",
+      "pricing_source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+      "mean": {
+        "input": 8470.8,
+        "output": 1077.2,
+        "micro_usd": 1918.4,
+        "latency_ms": 18863.0,
+        "usage_usd": "0.00191694"
+      },
+      "completed": 1,
+      "cases": {
+        "AAPL": {
+          "calls": 3,
+          "case": "AAPL",
+          "held": 0,
+          "input": 7769,
+          "job_id": "job_2026-12-16T09:39:14.351676Z_4d3ac45a770949228e761866e2aadd2c",
+          "latency_ms": 21174,
+          "micro_usd": 1826,
+          "original_job_id": "job_2026-12-16T09:37:16.007998Z_e6a5aec3e3fe4001a4e3fe13b4c9635a",
+          "output": 1098,
+          "provider": "openai",
+          "reason": "failed_needs_manual",
+          "repairs": 1,
+          "status": "partial_stage1_only",
+          "cutoff_ts": "2026-12-09T17:00:00.000000Z",
+          "pattern": "double_bottom",
+          "manifest_id": "manifest_2026-12-16T09:35:12.965132Z_f1e65951cb6b4a6fa4f2e68a633cd1b9",
+          "validation_errors": [
+            [
+              "entry: AAPL/D/2026-12-09 close_price=351.114990234375, bar_status=forming, op=>, threshold=359.50, expected pending_close"
+            ]
+          ],
+          "ledger_run_ids": [
+            "m2-AAPL-openai",
+            "m2-AAPL-openai-continuation"
+          ],
+          "cached_input": 0,
+          "usage_usd": "0.00182415"
+        },
+        "AMZN": {
+          "calls": 3,
+          "case": "AMZN",
+          "held": 0,
+          "input": 7190,
+          "job_id": "job_2026-12-16T09:39:31.133878Z_0b78fb87c1344d3ba4ac258b40204189",
+          "latency_ms": 18501,
+          "micro_usd": 1737,
+          "original_job_id": "job_2026-12-16T09:37:38.996657Z_c95d63b0fcf64010a11fdb1a74922162",
+          "output": 1096,
+          "provider": "openai",
+          "reason": "failed_needs_manual",
+          "repairs": 1,
+          "status": "partial_stage1_only",
+          "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+          "pattern": "support_buy",
+          "manifest_id": "manifest_2026-12-16T09:35:13.081916Z_229d6fa93d22453698caa4d2b866e95e",
+          "validation_errors": [
+            [
+              "entry: require AMZN/D/2026-12-14"
+            ]
+          ],
+          "ledger_run_ids": [
+            "m2-AMZN-openai",
+            "m2-AMZN-openai-continuation"
+          ],
+          "cached_input": 0,
+          "usage_usd": "0.0017361"
+        },
+        "GOOG": {
+          "calls": 3,
+          "case": "GOOG",
+          "held": 0,
+          "input": 7423,
+          "job_id": "job_2026-12-16T09:39:38.350875Z_ef7615b952494cec9dc276a46e0ceeab",
+          "latency_ms": 18482,
+          "micro_usd": 1780,
+          "original_job_id": "job_2026-12-16T09:37:50.290414Z_78c1899e8c0c4f2f85f25d84c82d246c",
+          "output": 1109,
+          "provider": "openai",
+          "reason": null,
+          "repairs": 1,
+          "status": "completed",
+          "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+          "pattern": "double_bottom",
+          "manifest_id": "manifest_2026-12-16T09:35:13.141059Z_3ac844ff760140c4b4ac544c95b71c71",
+          "validation_errors": [],
+          "ledger_run_ids": [
+            "m2-GOOG-openai",
+            "m2-GOOG-openai-continuation"
+          ],
+          "cached_input": 0,
+          "usage_usd": "0.00177885"
+        },
+        "MSFT": {
+          "calls": 3,
+          "case": "MSFT",
+          "held": 0,
+          "input": 7564,
+          "job_id": "job_2026-12-16T09:39:23.110706Z_e30abcb1b16d43ab8db8f47cba7c794b",
+          "latency_ms": 18582,
+          "micro_usd": 1789,
+          "original_job_id": "job_2026-12-16T09:37:28.432116Z_22e78512221c4798acccd1aedd5cd3cd",
+          "output": 1088,
+          "provider": "openai",
+          "reason": "failed_needs_manual",
+          "repairs": 1,
+          "status": "partial_stage1_only",
+          "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+          "pattern": "three_push_wedge",
+          "manifest_id": "manifest_2026-12-16T09:35:13.023265Z_743b7e9a6ac4412c8370f076ca821d97",
+          "validation_errors": [
+            [
+              "invalid: MSFT/D/2026-12-14 close_price=428.19000244140625, bar_status=final, op=<, threshold=446.13, expected met"
+            ]
+          ],
+          "ledger_run_ids": [
+            "m2-MSFT-openai",
+            "m2-MSFT-openai-continuation"
+          ],
+          "cached_input": 0,
+          "usage_usd": "0.0017874"
+        },
+        "SPY": {
+          "calls": 3,
+          "case": "SPY",
+          "held": 0,
+          "input": 12408,
+          "job_id": "job_2026-12-16T09:39:46.308841Z_6a7d13ff6de246c2a051566bd65f5820",
+          "latency_ms": 17576,
+          "micro_usd": 2460,
+          "original_job_id": "job_2026-12-16T09:38:00.822952Z_720d6b7a21e44c0ea90d3fc8213de9f0",
+          "output": 995,
+          "provider": "openai",
+          "reason": "failed_needs_manual",
+          "repairs": 1,
+          "status": "partial_stage1_only",
+          "cutoff_ts": "2026-12-11T21:00:00.000000Z",
+          "pattern": "support_buy",
+          "manifest_id": "manifest_2026-12-16T09:35:13.203409Z_2488d3a4aedd48d3b0fdf56dcb333b93",
+          "validation_errors": [
+            [
+              "entry: SPY/D/2026-12-11 close_price=705.2899780273438, bar_status=final, op=>, threshold=695.45, expected met"
+            ]
+          ],
+          "ledger_run_ids": [
+            "m2-SPY-openai",
+            "m2-SPY-openai-continuation"
+          ],
+          "cached_input": 0,
+          "usage_usd": "0.0024582"
+        }
+      }
+    }
+  }
+}

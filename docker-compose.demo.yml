@@ -1,0 +1,13 @@
+services:
+  backend:
+    environment:
+      COPILOT_DB_PATH: /demo/copilot.sqlite3
+      PYTHONPATH: /workspace
+      OPENAI_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
+    volumes:
+      - demo-data:/demo
+      - ./evals:/workspace/evals:ro
+    command: ["sh", "-ec", "python -m evals.seed_demo && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+volumes:
+  demo-data:

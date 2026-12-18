@@ -1,0 +1,23 @@
+.venv/
+.env*
+*.egg-info/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.DS_Store
+
+# Runtime state, local verification and packaging
+.ruff_cache/
+*.log
+*.zip
+*.sqlite
+*.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+*.sqlite*-journal
+*.db
+*.db-*
+/data/
+# Frozen, synthetic evaluation memory is part of the reproducible dataset.
+!evals/datasets/eval_memory_fixture.sqlite3

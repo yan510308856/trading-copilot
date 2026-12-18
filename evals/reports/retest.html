@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>M4 修复后复测</title><style>body{max-width:980px;margin:3% auto;padding:1rem;font:16px/1.65 system-ui;color:#203442}h2,a{color:#02665d}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:left;border-bottom:1px solid #dae3e6}th{background:#11534e;color:white}tr:nth-child(even){background:#f1f7f7}</style><body>
+<h1>M4 · 历史模拟</h1>
+<h2>修复后复测 · final · Before vs After</h2>
+<p>新增 222 次请求，按实际用量与配置峰价核销 $0.335548。已核销中输入未超过估算安全上界 220/220 = 100.00%。</p>
+<p>未核销预留 $0.009471，合计占用 $0.345019。复测结束时评测可用 $0.956970。</p>
+<p>题库、模拟记忆和模型配置一致。基线画像采用首轮同窗口补测。漏报仅统计可评分的已成立题，入场仅比较 entry。未派发项不计入输入超限分母。</p>
+<table>
+<tr><th>指标</th><th>Before</th><th>After</th></tr>
+<tr><td>检索相关率</td><td>48/63 = 76.19%</td><td>63/63 = 100.00%</td></tr>
+<tr><td>deepseek_fixed · 共同可评分成立题漏报</td><td>5/5 = 100.00%</td><td>5/5 = 100.00%</td></tr>
+<tr><td>deepseek_fixed · 失败 / 超时</td><td>2 / 0</td><td>1 / 0</td></tr>
+<tr><td>deepseek_fixed · 结构漏报</td><td>5/5 = 100.00%</td><td>6/7 = 85.71%</td></tr>
+<tr><td>deepseek_fixed · 入场信号正确</td><td>17/17 = 100.00%</td><td>18/18 = 100.00%</td></tr>
+<tr><td>deepseek_fixed · 错误确认</td><td>0/12 = 0.00%</td><td>0/11 = 0.00%</td></tr>
+<tr><td>deepseek_fixed · 引用准确</td><td>595/598 = 99.50%</td><td>549/551 = 99.64%</td></tr>
+<tr><td>deepseek_fixed · P95 ms</td><td>10433</td><td>40078</td></tr>
+<tr><td>openai_fixed · 共同可评分成立题漏报</td><td>7/7 = 100.00%</td><td>7/7 = 100.00%</td></tr>
+<tr><td>openai_fixed · 失败 / 超时</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>openai_fixed · 结构漏报</td><td>7/7 = 100.00%</td><td>7/7 = 100.00%</td></tr>
+<tr><td>openai_fixed · 入场信号正确</td><td>19/19 = 100.00%</td><td>19/19 = 100.00%</td></tr>
+<tr><td>openai_fixed · 错误确认</td><td>0/12 = 0.00%</td><td>0/12 = 0.00%</td></tr>
+<tr><td>openai_fixed · 引用准确</td><td>248/249 = 99.60%</td><td>289/289 = 100.00%</td></tr>
+<tr><td>openai_fixed · P95 ms</td><td>17701</td><td>21457</td></tr>
+<tr><td>deepseek_agent · 共同可评分成立题漏报</td><td>6/6 = 100.00%</td><td>6/6 = 100.00%</td></tr>
+<tr><td>deepseek_agent · 失败 / 超时</td><td>0 / 0</td><td>3 / 1</td></tr>
+<tr><td>deepseek_agent · 结构漏报</td><td>7/7 = 100.00%</td><td>6/6 = 100.00%</td></tr>
+<tr><td>deepseek_agent · 入场信号正确</td><td>19/19 = 100.00%</td><td>15/15 = 100.00%</td></tr>
+<tr><td>deepseek_agent · 错误确认</td><td>0/12 = 0.00%</td><td>0/9 = 0.00%</td></tr>
+<tr><td>deepseek_agent · 引用准确</td><td>608/612 = 99.35%</td><td>480/483 = 99.38%</td></tr>
+<tr><td>deepseek_agent · P95 ms</td><td>13760</td><td>20045</td></tr>
+<tr><td>画像 · 输入超限</td><td>49/150 = 32.67%</td><td>0/98 = 0.00%</td></tr>
+<tr><td>画像 · 预算拒绝派发</td><td>0</td><td>1</td></tr>
+<tr><td>画像 · scored</td><td>100/150 = 66.67%</td><td>97/99 = 97.98%</td></tr>
+<tr><td>画像 · failed</td><td>50/150 = 33.33%</td><td>1/99 = 1.01%</td></tr>
+<tr><td>画像 · timeout</td><td>0/150 = 0.00%</td><td>1/99 = 1.01%</td></tr>
+<tr><td>画像 · cancelled</td><td>0/150 = 0.00%</td><td>0/99 = 0.00%</td></tr>
+<tr><td>画像 · 记录覆盖</td><td>150/150 = 100.00%</td><td>99/150 = 66.00%</td></tr>
+<tr><td>画像 · split 哈希一致</td><td>14/14 = 100.00%</td><td>15/15 = 100.00%</td></tr>
+<tr><td>画像 · split_off 三次自然波动</td><td>0/42 = 0.00%</td><td>0/21 = 0.00%</td></tr>
+<tr><td>画像 · combined_off 三次自然波动</td><td>0/24 = 0.00%</td><td>0/18 = 0.00%</td></tr>
+<tr><td>画像 · combined_on 三次自然波动</td><td>0/18 = 0.00%</td><td>0/18 = 0.00%</td></tr>
+<tr><td>画像 · combined 原始差异</td><td>0/20 = 0.00%</td><td>1/27 = 3.70%</td></tr>
+<tr><td>画像 · combined 展示差异</td><td>0/20 = 0.00%</td><td>0/26 = 0.00%</td></tr>
+</table>
+<p>结构漏报同时列出两轮都能评分的相同成立题，避免把新增可评分题误解为原有题目改判。超时未返回用量的请求保留预留，不自动重试。</p>
+<p>检索模拟库用关键位关系区分入场与退出，不能外推至真实交易库。三项修复同时生效，形态真值为程序标签。</p>
+<p>- retrieval · 新增费用 $0.000000 · <a href="./m4_2026-12-18T05:42:18.451142Z_14d9e8ea440a4a6c82d99e18fd445314.html">修复前</a> · <a href="./m4_2026-12-18T06:22:17.460667Z_2effc5d621784ba88c3fe639723d6780.html">修复后</a></p>
+<p>- model · 新增费用 $0.116365 · <a href="./m4_2026-12-18T05:42:06.830881Z_c26a7540223b47f7a3aa42ce4213f6c5.html">修复前</a> · <a href="./m4_2026-12-18T06:22:22.434497Z_af892b05e6954c218cfb4701500fe3b9.html">修复后</a></p>
+<p>- strategy · 新增费用 $0.080219 · <a href="./m4_2026-12-18T05:43:49.414689Z_c1c8129dc46944348edd294ee1c4cecb.html">修复前</a> · <a href="./m4_2026-12-18T06:24:53.762019Z_d186ad639c0b4f7aaa465bc92f1083a0.html">修复后</a></p>
+<p>- profile · 新增费用 $0.138964 · <a href="./m4_2026-12-18T05:48:22.096705Z_ffa04d965e404fbb866d16f93cf93db7.html">修复前</a> · <a href="./m4_2026-12-18T06:29:11.789410Z_0a65370f56fd4b24af734c0f7b7461d2.html">修复后</a></p>
+<h2>本轮复核说明</h2>
+<p>- 固定首轮 15 个盲审锚点、原规则和模拟库，按当时的窗口逻辑离线重放。旧估算精确复现 49/150 个超限位置，新估算为 0/150。保留后来修正的同窗口逻辑时，旧估算为 52/150，新估算同样为 0/150。离线重放只验证输入容量。</p>
+<p>- 真实画像覆盖 15 题全部四臂，split_on 复用当轮同冻结版本的 15 条 Fixed。共 99 条记录，其中 97 条可评分，1 次超时，1 次预算预留拒绝。另有 51 项未运行。6 题完成全部三次重复，另 1 题完成 split_off 三次重复。原始差异为 BRK.B final-14，缺少新增证据的改判被拦截。</p>
+<p>- DeepSeek Fixed 唯一命中成立题是 GOOGL final-10，首轮因输入超限无法评分。共同可评分的 5 题仍全部漏报。GPT 和 Agent 在共同题上也未改善。规则可见性已修复，尚不能证明结构识别能力提升。</p>
+<p>- Agent 的 final-10 盲审请求与画像 final-07 的纠错请求分别留下 $0.004237 与 $0.005234 预留。未重试这两次超时。策略组虽有 42/42 条记录，仍因超时保留预留而标记 partial_budget_stopped。</p>
+</body></html>

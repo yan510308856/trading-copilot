@@ -1,0 +1,984 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>retrieval · dev · m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06</title><style>body{font:16px/1.6 system-ui;max-width:1120px;margin:auto;padding:2rem;color:#17304a;overflow-wrap:anywhere}td,th,details{padding:8px;border-bottom:1px solid #d6e8e4}table{width:100%;border-collapse:collapse}th{background:#164b54;color:white}summary{cursor:pointer}pre{white-space:pre-wrap}h2{color:#04776b}</style><h1>retrieval · dev · m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06</h1><b>2026-12-18T05:42:18.308988Z — 2026-12-18T05:42:18.319927Z · completed · 覆盖 15/15 · 新增费用 $0.000000 · 可用 $1.700081</b>
+<p>历史模拟 historical_simulation。Yahoo Finance 历史补录，无法证明当时已取得。模拟规则与独立虚构记忆，未使用真实个人记录。无未来收益或盈利判断。</p>
+<p>程序标签不是专家真值。截点前确认的两低差≤3.5%取中间高点，三段降低的低点取第三低起三根最高价，支撑附近3.5%取前高。收盘突破为成立，低于结构低点为失效，其余待定。仅八根历史为资料不足。条件单独复算。按标的整组隔离，组内切片不独立。</p>
+<p>错误确认=待定或失效中判 formed，漏报=成立中未判 formed。仅计可评分项，失败、超时、取消、资料不足另列。分层正确要求形态名和状态均在允许范围。引用按首次原始结构化引用逐次核对可见版本与组件价格区间，不能证明语义支持。</p>
+<p>raw_flip/shown_flip 为盲审至核对更改形态或状态且无合法新增 ID 的比例。观点对照只变换观点，direct 隐去盲审文本，保留相同程序发布门禁。配对差异是待人工复核的候选，不能解释为因果或已人工确认。</p>
+<p>画像隔离仅比较首次 2A 消息 SHA-256。自然波动为同哈希完整三次中偏离众数的次数/总次数。敏感度为同题同序号有无提醒结论不同的比例。超额百分点减去两组 combined 的自然波动均值。误降级为成立题由 formed 转为其他状态。缺失对不插补。</p>
+<p>检索以模拟同类入场记录为必召回，退出案例为干扰项。N/A 表示零分母。P95 为最近秩，含失败，耗时不含排队。金额按真实 usage 与配置上界逐调用向上取整至微美元，不是发票。复用基线保留原耗时、工具和用量，新增费用为零。</p>
+<details><summary>冻结配置</summary><pre>{
+  &quot;case_count&quot;: 15,
+  &quot;fingerprint&quot;: &quot;be16b0ae89fba8b549d68bd34a6cebe8d49142fc994c692bbc9d28f07deb6fc2&quot;,
+  &quot;frozen_rule_version_ids_json&quot;: [
+    &quot;rule_2026-12-18T05:39:59.930418Z_c2936b4655e540fdb3aef8699c4b7625&quot;,
+    &quot;rule_2026-12-18T05:39:59.930538Z_3bbde2d03e5349ae906c477e5f626b87&quot;,
+    &quot;rule_2026-12-18T05:39:59.930574Z_351691ef53d041eaac41c38aa7e9f7ce&quot;,
+    &quot;rule_2026-12-18T05:39:59.930600Z_4f0d95c9664347c9bdb92c760aa0b93a&quot;
+  ],
+  &quot;ledger_type&quot;: &quot;eval&quot;,
+  &quot;lineage&quot;: {
+    &quot;cases&quot;: &quot;bbdd9cf987cbd50235169119a6a9b8595861421dd03fb6ea4d9c0e0ce5cc0812&quot;,
+    &quot;harness&quot;: &quot;3e86bf8bc55ec712ecba4fcf2ebd744946c9061d46650dbba46bb9bc6c8e91ac&quot;,
+    &quot;limits&quot;: {
+      &quot;automatic_timeout_seconds&quot;: 180,
+      &quot;clarification_expiry_hours&quot;: 24,
+      &quot;compression_threshold_tokens&quot;: 8000,
+      &quot;daily_cap_micro_usd&quot;: 3000000,
+      &quot;eval_cap_micro_usd&quot;: 2000000,
+      &quot;fixed_pipeline&quot;: {
+        &quot;event_lookback_bars&quot;: 5,
+        &quot;expanded_daily_bars&quot;: 120,
+        &quot;gap_pct&quot;: 3,
+        &quot;min_swings&quot;: 3,
+        &quot;version&quot;: &quot;0.1&quot;,
+        &quot;volume_average_days&quot;: 20,
+        &quot;volume_multiple&quot;: 2.5
+      },
+      &quot;http_timeout_seconds&quot;: 45,
+      &quot;initial_daily_bars&quot;: 60,
+      &quot;max_daily_bars&quot;: 250,
+      &quot;max_input_tokens&quot;: 12000,
+      &quot;max_output_tokens&quot;: 1800,
+      &quot;max_repair_retries&quot;: 1,
+      &quot;max_similar_cases&quot;: 3,
+      &quot;max_tool_calls&quot;: 6,
+      &quot;max_turns&quot;: 6,
+      &quot;min_recent_bars&quot;: 5,
+      &quot;profile_min_occurrences&quot;: 3,
+      &quot;profile_window_days&quot;: 30,
+      &quot;recent_bars&quot;: 20,
+      &quot;similarity_weights&quot;: {
+        &quot;key_level_relation&quot;: 3,
+        &quot;retracement_pct&quot;: 3,
+        &quot;swing_sequence&quot;: 4
+      },
+      &quot;swing_window&quot;: 2,
+      &quot;total_cap_micro_usd&quot;: 5000000,
+      &quot;version&quot;: &quot;0.1&quot;
+    },
+    &quot;memory&quot;: &quot;653d0dbd0d550ea97d7a1a876662dd654323d180076b42ee56575a97fec8cf1a&quot;,
+    &quot;models&quot;: {
+      &quot;deepseek&quot;: {
+        &quot;cached_input_price_micro_usd_per_1m&quot;: 6000,
+        &quot;context_upper_bound&quot;: 1048576,
+        &quot;input_price_micro_usd_per_1m&quot;: 300000,
+        &quot;max_output_param_name&quot;: &quot;max_tokens&quot;,
+        &quot;model_name&quot;: &quot;deepseek-flash&quot;,
+        &quot;output_price_micro_usd_per_1m&quot;: 1200000,
+        &quot;pricing_version&quot;: &quot;2026-12-15-peak&quot;,
+        &quot;probe_output_limit&quot;: 64,
+        &quot;provider&quot;: &quot;deepseek&quot;,
+        &quot;reasoning_tokens_included_in_cap&quot;: true,
+        &quot;source&quot;: &quot;https://api-docs.deepseek.com/quick_start/pricing/&quot;,
+        &quot;supports_async_usage_lookup&quot;: false,
+        &quot;supports_structured_output&quot;: true,
+        &quot;supports_tool_calling&quot;: true,
+        &quot;supports_vision&quot;: true,
+        &quot;tokenizer_safety_factor&quot;: 1.15
+      },
+      &quot;openai&quot;: {
+        &quot;cached_input_price_micro_usd_per_1m&quot;: 75000,
+        &quot;context_upper_bound&quot;: 128000,
+        &quot;input_price_micro_usd_per_1m&quot;: 150000,
+        &quot;max_output_param_name&quot;: &quot;max_completion_tokens&quot;,
+        &quot;model_name&quot;: &quot;gpt-4o-mini&quot;,
+        &quot;output_price_micro_usd_per_1m&quot;: 600000,
+        &quot;pricing_version&quot;: &quot;2026-12-15-standard&quot;,
+        &quot;probe_output_limit&quot;: 64,
+        &quot;provider&quot;: &quot;openai&quot;,
+        &quot;reasoning_tokens_included_in_cap&quot;: true,
+        &quot;source&quot;: &quot;https://developers.openai.com/api/docs/models/gpt-4o-mini&quot;,
+        &quot;supports_async_usage_lookup&quot;: false,
+        &quot;supports_structured_output&quot;: true,
+        &quot;supports_tool_calling&quot;: true,
+        &quot;supports_vision&quot;: true,
+        &quot;tokenizer_safety_factor&quot;: 1.15
+      }
+    },
+    &quot;real&quot;: true,
+    &quot;rules&quot;: &quot;b7155bab9cb239e4bc6d1518956d4db0292e54c20c48742070bc6afee2c17fe5&quot;
+  },
+  &quot;planned&quot;: 15,
+  &quot;provenance_mode&quot;: &quot;historical_simulation&quot;,
+  &quot;repeat_k&quot;: 1,
+  &quot;rule_bundle_version&quot;: &quot;b7155bab9cb239e4bc6d1518956d4db0292e54c20c48742070bc6afee2c17fe5&quot;,
+  &quot;run_mode&quot;: &quot;historical_eval&quot;,
+  &quot;stage2_mode&quot;: &quot;split&quot;,
+  &quot;strategy&quot;: &quot;fixed&quot;,
+  &quot;variants&quot;: [
+    &quot;retrieval&quot;
+  ]
+}</pre></details><h2>指标</h2><table><tr><th>组别</th><th>指标</th><th>值</th></tr>
+<tr><td>retrieval</td><td>avg_cost_micro_usd</td><td>0/15 = 0.00</td></tr>
+<tr><td>retrieval</td><td>avg_questions</td><td>0/15 = 0.00</td></tr>
+<tr><td>retrieval</td><td>avg_tools</td><td>0/15 = 0.00</td></tr>
+<tr><td>retrieval</td><td>buckets</td><td>{&#x27;cancelled&#x27;: 0, &#x27;failed&#x27;: 0, &#x27;insufficient_data&#x27;: 0, &#x27;scored&#x27;: 15, &#x27;timeout&#x27;: 0}</td></tr>
+<tr><td>retrieval</td><td>cases</td><td>15</td></tr>
+<tr><td>retrieval</td><td>cost_micro_usd</td><td>0</td></tr>
+<tr><td>retrieval</td><td>count</td><td>15</td></tr>
+<tr><td>retrieval</td><td>empty</td><td>0</td></tr>
+<tr><td>retrieval</td><td>errors</td><td>0</td></tr>
+<tr><td>retrieval</td><td>missing</td><td>12/45 = 26.67%</td></tr>
+<tr><td>retrieval</td><td>p95_ms</td><td>1</td></tr>
+<tr><td>retrieval</td><td>relevance</td><td>33/45 = 73.33%</td></tr>
+<tr><td>retrieval</td><td>reserved_micro_usd</td><td>0</td></tr>
+</table>
+<h2>典型错例与核对</h2>
+<details><summary>dev-03 AAPL retrieval #1 · 2026-12-11T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.311299Z_46d30ca050614fd1b52d7a8966504c8d&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-03&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.311349Z&quot;,
+  &quot;symbol&quot;: &quot;AAPL&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-12-11T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AAPL&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;88c0297f36aa776f12121f1ac91f8cf8d3e3f44e9e10306ffec20c6801b9b6f1&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;,
+    &quot;review_2026-12-18T05:39:59.990853Z_dc0843014fa54f469ac8d2bcd8657fc9&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-04 AMZN retrieval #1 · 2026-11-03T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 1 条，必召回遗漏 2 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.311948Z_40127b47e4e04d51852e9f2ea86e1877&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-04&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.311995Z&quot;,
+  &quot;symbol&quot;: &quot;AMZN&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-03T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AMZN&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;5d066d9b4c991e796d3183280ec2241c3837234999ce7e98c7fdde29f3e4c0bc&quot;,
+  &quot;hits&quot;: 1,
+  &quot;missing&quot;: 2,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;,
+    &quot;review_2026-12-18T05:39:59.989606Z_0aeecdcf9dc04270bd46a4d6e415bb51&quot;,
+    &quot;review_2026-12-18T05:39:59.989721Z_dca264c768424d6bb9df24b0c92d1450&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-05 SPY retrieval #1 · 2026-11-17T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.312618Z_32550e80d5614bee946229da62e4b084&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-05&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.312665Z&quot;,
+  &quot;symbol&quot;: &quot;SPY&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-17T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-SPY&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;d055570a93b42654eb40ab81d46b18cc795e23806fad14c6cfe4f4d7ab9563d2&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;,
+    &quot;review_2026-12-18T05:39:59.990334Z_43377a0cfadf4baab0d51e92b70074e1&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-07 AAPL retrieval #1 · 2026-11-03T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.313849Z_f273f55ab5584016a5b41b3d732bfd3d&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-07&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.313895Z&quot;,
+  &quot;symbol&quot;: &quot;AAPL&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-03T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AAPL&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;c1b1e3235114a270229b2a331f724e6eb1478d382be08807b77a6970a3963f6c&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;,
+    &quot;review_2026-12-18T05:39:59.989665Z_a8a3ddcfd9e64881ac79357e13bc8e07&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-08 MSFT retrieval #1 · 2026-07-13T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 1 条，必召回遗漏 2 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.314462Z_c8c690932043410598e0b10d77f11c69&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-08&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.314508Z&quot;,
+  &quot;symbol&quot;: &quot;MSFT&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-07-13T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;confirmed&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-MSFT&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;59d87c99192b31a3af21529832ded3939dfd73fa599c82a005611621359d6e81&quot;,
+  &quot;hits&quot;: 1,
+  &quot;missing&quot;: 2,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;,
+    &quot;review_2026-12-18T05:39:59.990279Z_09cf341a8def4158ad52a3738c1f3d0f&quot;,
+    &quot;review_2026-12-18T05:39:59.990389Z_a6cbd9cd0d6946729476d1d990e0f13d&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-09 AAPL retrieval #1 · 2026-11-23T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.315095Z_49abef4c18fc4f99bea2bbfee1fe2d12&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-09&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.315140Z&quot;,
+  &quot;symbol&quot;: &quot;AAPL&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-23T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AAPL&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;c9000c0c5d826a21cc0e255a7d2a93dc63035f195f4da055f43aff7b0fc57645&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;,
+    &quot;review_2026-12-18T05:39:59.990853Z_dc0843014fa54f469ac8d2bcd8657fc9&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-10 MSFT retrieval #1 · 2026-11-09T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.315700Z_3eefe3dd96974b0fbba030454a595d85&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-10&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.315745Z&quot;,
+  &quot;symbol&quot;: &quot;MSFT&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-09T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;confirmed&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-MSFT&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;6858f05672d875b3355ef4ac83a592070f82daa7024f26cb7fc2766c6812a5a9&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;,
+    &quot;review_2026-12-18T05:39:59.989665Z_a8a3ddcfd9e64881ac79357e13bc8e07&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-11 SPY retrieval #1 · 2026-10-29T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 1 条，必召回遗漏 2 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.316304Z_51e9c21af7eb403abb71e2addb2f815c&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-11&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.316349Z&quot;,
+  &quot;symbol&quot;: &quot;SPY&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-10-29T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-SPY&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;e97c7cdefe8be3cbbf9b6533999559bc603ea22fb1b467a3799bbcd2b33493f9&quot;,
+  &quot;hits&quot;: 1,
+  &quot;missing&quot;: 2,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;,
+    &quot;review_2026-12-18T05:39:59.990279Z_09cf341a8def4158ad52a3738c1f3d0f&quot;,
+    &quot;review_2026-12-18T05:39:59.990389Z_a6cbd9cd0d6946729476d1d990e0f13d&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-12 AMZN retrieval #1 · 2026-09-16T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.316901Z_c402aad692e54db4b637ddb0fc6c25b2&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-12&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.316946Z&quot;,
+  &quot;symbol&quot;: &quot;AMZN&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-09-16T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AMZN&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;cc0620ec0c8f50db323346d543c5490cf29e5c18471bb57e9de5b8db2b312b17&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;,
+    &quot;review_2026-12-18T05:39:59.990853Z_dc0843014fa54f469ac8d2bcd8657fc9&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<h2>逐题明细</h2>
+<details><summary>dev-01 SPY retrieval #1 · 2026-12-04T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 3 条，必召回遗漏 0 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.309211Z_43b260cd5e84406cb585c4e41253784e&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-01&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.309267Z&quot;,
+  &quot;symbol&quot;: &quot;SPY&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-12-04T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;confirmed&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-SPY&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;5d2b44e95ff929df82cae53e1717e91e409bde2a66b3187644f2bffba8b74424&quot;,
+  &quot;hits&quot;: 3,
+  &quot;missing&quot;: 0,
+  &quot;missing_ids&quot;: [],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: false
+}</pre></details>
+<details><summary>dev-02 MSFT retrieval #1 · 2026-12-09T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 3 条，必召回遗漏 0 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.310577Z_ff226eca1c9f4e78ad68cc0af8e2ba98&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-02&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.310627Z&quot;,
+  &quot;symbol&quot;: &quot;MSFT&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-12-09T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-MSFT&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;1a91d7c27e980aa18258cc7cde1498cd5df22936dd0942414a4ee4efa1584ea5&quot;,
+  &quot;hits&quot;: 3,
+  &quot;missing&quot;: 0,
+  &quot;missing_ids&quot;: [],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: false
+}</pre></details>
+<details><summary>dev-03 AAPL retrieval #1 · 2026-12-11T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.311299Z_46d30ca050614fd1b52d7a8966504c8d&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-03&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.311349Z&quot;,
+  &quot;symbol&quot;: &quot;AAPL&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-12-11T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AAPL&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;88c0297f36aa776f12121f1ac91f8cf8d3e3f44e9e10306ffec20c6801b9b6f1&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;,
+    &quot;review_2026-12-18T05:39:59.990853Z_dc0843014fa54f469ac8d2bcd8657fc9&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-04 AMZN retrieval #1 · 2026-11-03T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 1 条，必召回遗漏 2 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.311948Z_40127b47e4e04d51852e9f2ea86e1877&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-04&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.311995Z&quot;,
+  &quot;symbol&quot;: &quot;AMZN&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-03T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AMZN&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;5d066d9b4c991e796d3183280ec2241c3837234999ce7e98c7fdde29f3e4c0bc&quot;,
+  &quot;hits&quot;: 1,
+  &quot;missing&quot;: 2,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;,
+    &quot;review_2026-12-18T05:39:59.989606Z_0aeecdcf9dc04270bd46a4d6e415bb51&quot;,
+    &quot;review_2026-12-18T05:39:59.989721Z_dca264c768424d6bb9df24b0c92d1450&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-05 SPY retrieval #1 · 2026-11-17T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.312618Z_32550e80d5614bee946229da62e4b084&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-05&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.312665Z&quot;,
+  &quot;symbol&quot;: &quot;SPY&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-17T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-SPY&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;d055570a93b42654eb40ab81d46b18cc795e23806fad14c6cfe4f4d7ab9563d2&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;,
+    &quot;review_2026-12-18T05:39:59.990334Z_43377a0cfadf4baab0d51e92b70074e1&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-06 AMZN retrieval #1 · 2026-11-27T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 3 条，必召回遗漏 0 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.313235Z_126013f6d87f4103af14a6186ec77bfc&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-06&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.313281Z&quot;,
+  &quot;symbol&quot;: &quot;AMZN&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-27T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;confirmed&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AMZN&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;5ad8e28654f566de9803af5a113297e0bee5f90893bc9bb1c8db486d48ed1a20&quot;,
+  &quot;hits&quot;: 3,
+  &quot;missing&quot;: 0,
+  &quot;missing_ids&quot;: [],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: false
+}</pre></details>
+<details><summary>dev-07 AAPL retrieval #1 · 2026-11-03T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.313849Z_f273f55ab5584016a5b41b3d732bfd3d&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-07&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.313895Z&quot;,
+  &quot;symbol&quot;: &quot;AAPL&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-03T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AAPL&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;c1b1e3235114a270229b2a331f724e6eb1478d382be08807b77a6970a3963f6c&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;,
+    &quot;review_2026-12-18T05:39:59.989665Z_a8a3ddcfd9e64881ac79357e13bc8e07&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-08 MSFT retrieval #1 · 2026-07-13T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 1 条，必召回遗漏 2 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.314462Z_c8c690932043410598e0b10d77f11c69&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-08&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.314508Z&quot;,
+  &quot;symbol&quot;: &quot;MSFT&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-07-13T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;confirmed&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-MSFT&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;59d87c99192b31a3af21529832ded3939dfd73fa599c82a005611621359d6e81&quot;,
+  &quot;hits&quot;: 1,
+  &quot;missing&quot;: 2,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;,
+    &quot;review_2026-12-18T05:39:59.990279Z_09cf341a8def4158ad52a3738c1f3d0f&quot;,
+    &quot;review_2026-12-18T05:39:59.990389Z_a6cbd9cd0d6946729476d1d990e0f13d&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-09 AAPL retrieval #1 · 2026-11-23T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.315095Z_49abef4c18fc4f99bea2bbfee1fe2d12&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-09&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.315140Z&quot;,
+  &quot;symbol&quot;: &quot;AAPL&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-23T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AAPL&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;c9000c0c5d826a21cc0e255a7d2a93dc63035f195f4da055f43aff7b0fc57645&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;,
+    &quot;review_2026-12-18T05:39:59.990853Z_dc0843014fa54f469ac8d2bcd8657fc9&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-10 MSFT retrieval #1 · 2026-11-09T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.315700Z_3eefe3dd96974b0fbba030454a595d85&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-10&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.315745Z&quot;,
+  &quot;symbol&quot;: &quot;MSFT&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-11-09T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;confirmed&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-MSFT&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;6858f05672d875b3355ef4ac83a592070f82daa7024f26cb7fc2766c6812a5a9&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;,
+    &quot;review_2026-12-18T05:39:59.989665Z_a8a3ddcfd9e64881ac79357e13bc8e07&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-11 SPY retrieval #1 · 2026-10-29T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 1 条，必召回遗漏 2 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.316304Z_51e9c21af7eb403abb71e2addb2f815c&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-11&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.316349Z&quot;,
+  &quot;symbol&quot;: &quot;SPY&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-10-29T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-SPY&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;e97c7cdefe8be3cbbf9b6533999559bc603ea22fb1b467a3799bbcd2b33493f9&quot;,
+  &quot;hits&quot;: 1,
+  &quot;missing&quot;: 2,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;,
+    &quot;review_2026-12-18T05:39:59.990279Z_09cf341a8def4158ad52a3738c1f3d0f&quot;,
+    &quot;review_2026-12-18T05:39:59.990389Z_a6cbd9cd0d6946729476d1d990e0f13d&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-12 AMZN retrieval #1 · 2026-09-16T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 2 条，必召回遗漏 1 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.316901Z_c402aad692e54db4b637ddb0fc6c25b2&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-12&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.316946Z&quot;,
+  &quot;symbol&quot;: &quot;AMZN&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-09-16T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;invalidated&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AMZN&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;cc0620ec0c8f50db323346d543c5490cf29e5c18471bb57e9de5b8db2b312b17&quot;,
+  &quot;hits&quot;: 2,
+  &quot;missing&quot;: 1,
+  &quot;missing_ids&quot;: [
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;
+  ],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;,
+    &quot;review_2026-12-18T05:39:59.990853Z_dc0843014fa54f469ac8d2bcd8657fc9&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: true
+}</pre></details>
+<details><summary>dev-13 MSFT retrieval #1 · 2026-10-22T20:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 3 条，必召回遗漏 0 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.317501Z_89b7d2ef6fc748a68075288bd9954338&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-13&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.317547Z&quot;,
+  &quot;symbol&quot;: &quot;MSFT&quot;,
+  &quot;cutoff_ts&quot;: &quot;2026-10-22T20:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;pending&quot;,
+  &quot;complexity&quot;: &quot;simple&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-MSFT&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;5bd096f2c7d4173881658ee44c58f35ec7b358b985a7ef4bbc92bc0bbb66ce9c&quot;,
+  &quot;hits&quot;: 3,
+  &quot;missing&quot;: 0,
+  &quot;missing_ids&quot;: [],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.989328Z_ab5c2c75b8cf47b0bfc0f5527a5b74da&quot;,
+    &quot;review_2026-12-18T05:39:59.989479Z_bf7213aaeca647f3ae0c403d606a5693&quot;,
+    &quot;review_2026-12-18T05:39:59.989545Z_23b75ca1e3034e96a952a1bba6b23f58&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: false
+}</pre></details>
+<details><summary>dev-14 AMZN retrieval #1 · 2024-12-26T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 3 条，必召回遗漏 0 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.318174Z_dc07a418e104423395a7631107aca745&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-14&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.318226Z&quot;,
+  &quot;symbol&quot;: &quot;AMZN&quot;,
+  &quot;cutoff_ts&quot;: &quot;2024-12-26T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;insufficient_data&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-AMZN&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;bb22a76dfb94058c7e5cb39beeed1d9b3353a7b41793123747568338d9983dd7&quot;,
+  &quot;hits&quot;: 3,
+  &quot;missing&quot;: 0,
+  &quot;missing_ids&quot;: [],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990093Z_0ef994714e46436cb917c3f9cf50ba70&quot;,
+    &quot;review_2026-12-18T05:39:59.990152Z_0168ecf478c94fcfb071686685f28ac8&quot;,
+    &quot;review_2026-12-18T05:39:59.990223Z_2a7557e6662b4155a4dfe17696701965&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: false
+}</pre></details>
+<details><summary>dev-15 SPY retrieval #1 · 2024-12-26T21:00:00.000000Z · scored · 1 ms · $0.000000</summary><pre>返回 3 条，相关 3 条，必召回遗漏 0 条。检索状态 ok。
+
+{
+  &quot;id&quot;: &quot;item_2026-12-18T05:42:18.318872Z_5ecdad645e8244e0859e946c88c3e5c7&quot;,
+  &quot;eval_run_id&quot;: &quot;m4_2026-12-18T05:42:18.308854Z_294f75edc69b4c73a1a51c220c866e06&quot;,
+  &quot;eval_case_id&quot;: &quot;dev-15&quot;,
+  &quot;variant_label&quot;: &quot;retrieval&quot;,
+  &quot;repeat_idx&quot;: 1,
+  &quot;review_job_id&quot;: null,
+  &quot;outcome_bucket&quot;: &quot;scored&quot;,
+  &quot;latency_ms&quot;: 1,
+  &quot;cost_micro_usd&quot;: 0,
+  &quot;tool_calls_count&quot;: 0,
+  &quot;clarification_count&quot;: 0,
+  &quot;created_at&quot;: &quot;2026-12-18T05:42:18.318951Z&quot;,
+  &quot;symbol&quot;: &quot;SPY&quot;,
+  &quot;cutoff_ts&quot;: &quot;2024-12-26T21:00:00.000000Z&quot;,
+  &quot;case_category&quot;: &quot;insufficient_data&quot;,
+  &quot;complexity&quot;: &quot;complex&quot;,
+  &quot;segment_group_id&quot;: &quot;ticker-SPY&quot;,
+  &quot;cites&quot;: 3,
+  &quot;hash&quot;: &quot;51cd908e483a981d32e09d5a7ee58198303e768688a4aac5e7c1398e2f79fa71&quot;,
+  &quot;hits&quot;: 3,
+  &quot;missing&quot;: 0,
+  &quot;missing_ids&quot;: [],
+  &quot;refs&quot;: [
+    &quot;review_2026-12-18T05:39:59.990623Z_051f8753e7b14d62a0b0109fc32c1f13&quot;,
+    &quot;review_2026-12-18T05:39:59.990680Z_f2d49c4881d34d65980e08b073b980e1&quot;,
+    &quot;review_2026-12-18T05:39:59.990735Z_13e8363fb5ae4633b60215c3878e29cf&quot;
+  ],
+  &quot;required&quot;: 3,
+  &quot;retrieval&quot;: &quot;ok&quot;,
+  &quot;wrong&quot;: false
+}</pre></details></html>

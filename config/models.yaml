@@ -1,0 +1,34 @@
+# 标准同步文本请求，按未缓存最高价预留。单价为每百万 Token 的 micro-USD。
+models:
+  - provider: deepseek
+    model_name: deepseek-flash
+    pricing_version: "2026-12-15-peak"
+    source: https://api-docs.deepseek.com/quick_start/pricing/
+    supports_structured_output: true  # JSON Output，应用仍须校验 Schema
+    supports_tool_calling: true
+    supports_vision: true
+    supports_async_usage_lookup: false
+    max_output_param_name: max_tokens
+    reasoning_tokens_included_in_cap: true
+    input_price_micro_usd_per_1m: 300000
+    cached_input_price_micro_usd_per_1m: 6000
+    output_price_micro_usd_per_1m: 1200000
+    tokenizer_safety_factor: 1.15
+    context_upper_bound: 1048576
+    probe_output_limit: 64
+  - provider: openai
+    model_name: gpt-4o-mini  # 2027-01-14 停用，届时需更换并更新价格表
+    pricing_version: "2026-12-15-standard"
+    source: https://developers.openai.com/api/docs/models/gpt-4o-mini
+    supports_structured_output: true
+    supports_tool_calling: true
+    supports_vision: true
+    supports_async_usage_lookup: false
+    max_output_param_name: max_completion_tokens
+    reasoning_tokens_included_in_cap: true
+    input_price_micro_usd_per_1m: 150000
+    cached_input_price_micro_usd_per_1m: 75000
+    output_price_micro_usd_per_1m: 600000
+    tokenizer_safety_factor: 1.15
+    context_upper_bound: 128000
+    probe_output_limit: 64

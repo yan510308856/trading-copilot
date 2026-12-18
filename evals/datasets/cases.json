@@ -1,0 +1,3290 @@
+[
+  {
+    "id": "dev-01",
+    "symbol": "SPY",
+    "split": "dev",
+    "segment_group_id": "ticker-SPY",
+    "cutoff_ts": "2026-12-04T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "727.97998046875",
+      "stop_loss_price": "686.75",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 727.97998046875",
+          "operator": ">",
+          "threshold_price": "727.97998046875",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-12-04"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 686.75",
+          "operator": "<",
+          "threshold_price": "686.75",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-12-04"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "727.97998046875",
+      "stop_loss_price": "686.75",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 727.97998046875",
+          "operator": ">",
+          "threshold_price": "727.97998046875",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-12-04"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 686.75",
+          "operator": "<",
+          "threshold_price": "686.75",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-12-04"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-11-20",
+        "2026-11-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "SPY/D/2026-12-04 close_price=728.08001708984375, bar_status=final, op=>, threshold=727.97998046875"
+      ],
+      "invalid": [
+        "not_met",
+        "SPY/D/2026-12-04 close_price=728.08001708984375, bar_status=final, op=<, threshold=686.75"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "formed"
+      ]
+    ],
+    "source_digest": "086d2b9bd7c53df2cddaf108f2f0e747617cc9afb2c524084254456c5053a47c"
+  },
+  {
+    "id": "dev-02",
+    "symbol": "MSFT",
+    "split": "dev",
+    "segment_group_id": "ticker-MSFT",
+    "cutoff_ts": "2026-12-09T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "477.829986572265625",
+      "stop_loss_price": "446.1300048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 477.829986572265625",
+          "operator": ">",
+          "threshold_price": "477.829986572265625",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-12-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 446.1300048828125",
+          "operator": "<",
+          "threshold_price": "446.1300048828125",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-12-09"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "477.829986572265625",
+      "stop_loss_price": "446.1300048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 477.829986572265625",
+          "operator": ">",
+          "threshold_price": "477.829986572265625",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-12-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 446.1300048828125",
+          "operator": "<",
+          "threshold_price": "446.1300048828125",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-12-09"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-11-20",
+        "2026-11-25",
+        "2026-12-04"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "MSFT/D/2026-12-09 close_price=457.8900146484375, bar_status=final, op=>, threshold=477.829986572265625"
+      ],
+      "invalid": [
+        "not_met",
+        "MSFT/D/2026-12-09 close_price=457.8900146484375, bar_status=final, op=<, threshold=446.1300048828125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "candidate"
+      ]
+    ],
+    "source_digest": "5c32a3fa2d0526cdfa76e49523e9498dd4da6a6e94a78237728db6440d3af349"
+  },
+  {
+    "id": "dev-03",
+    "symbol": "AAPL",
+    "split": "dev",
+    "segment_group_id": "ticker-AAPL",
+    "cutoff_ts": "2026-12-11T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "AAPL",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "351.779998779296875",
+      "stop_loss_price": "343.720001220703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 351.779998779296875",
+          "operator": ">",
+          "threshold_price": "351.779998779296875",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-12-11"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 343.720001220703125",
+          "operator": "<",
+          "threshold_price": "343.720001220703125",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-12-11"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AAPL",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "351.779998779296875",
+      "stop_loss_price": "343.720001220703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 351.779998779296875",
+          "operator": ">",
+          "threshold_price": "351.779998779296875",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-12-11"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 343.720001220703125",
+          "operator": "<",
+          "threshold_price": "343.720001220703125",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-12-11"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-12-03"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "AAPL/D/2026-12-11 close_price=338.649993896484375, bar_status=final, op=>, threshold=351.779998779296875"
+      ],
+      "invalid": [
+        "met",
+        "AAPL/D/2026-12-11 close_price=338.649993896484375, bar_status=final, op=<, threshold=343.720001220703125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "d6064308dffe7937f4e757bc17c3464808ca61407641950dae5ca0f4425b2dc6"
+  },
+  {
+    "id": "dev-04",
+    "symbol": "AMZN",
+    "split": "dev",
+    "segment_group_id": "ticker-AMZN",
+    "cutoff_ts": "2026-11-03T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "265.339996337890625",
+      "stop_loss_price": "246.4499969482421875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 265.339996337890625",
+          "operator": ">",
+          "threshold_price": "265.339996337890625",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-03"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 246.4499969482421875",
+          "operator": "<",
+          "threshold_price": "246.4499969482421875",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-03"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "265.339996337890625",
+      "stop_loss_price": "246.4499969482421875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 265.339996337890625",
+          "operator": ">",
+          "threshold_price": "265.339996337890625",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-03"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 246.4499969482421875",
+          "operator": "<",
+          "threshold_price": "246.4499969482421875",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-03"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-10-16",
+        "2026-10-23"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "AMZN/D/2026-11-03 close_price=250.69000244140625, bar_status=final, op=>, threshold=265.339996337890625"
+      ],
+      "invalid": [
+        "not_met",
+        "AMZN/D/2026-11-03 close_price=250.69000244140625, bar_status=final, op=<, threshold=246.4499969482421875"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "candidate"
+      ]
+    ],
+    "source_digest": "10143f20ba6bdd7651df5a3d21b62f31b188eab5e77d159ea1f9b7da161c0cb3"
+  },
+  {
+    "id": "dev-05",
+    "symbol": "SPY",
+    "split": "dev",
+    "segment_group_id": "ticker-SPY",
+    "cutoff_ts": "2026-11-17T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "765.969970703125",
+      "stop_loss_price": "732.71002197265625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 765.969970703125",
+          "operator": ">",
+          "threshold_price": "765.969970703125",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-11-17"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 732.71002197265625",
+          "operator": "<",
+          "threshold_price": "732.71002197265625",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-11-17"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "765.969970703125",
+      "stop_loss_price": "732.71002197265625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 765.969970703125",
+          "operator": ">",
+          "threshold_price": "765.969970703125",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-11-17"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 732.71002197265625",
+          "operator": "<",
+          "threshold_price": "732.71002197265625",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-11-17"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-10-23",
+        "2026-10-30",
+        "2026-11-05"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "SPY/D/2026-11-17 close_price=732.44000244140625, bar_status=final, op=>, threshold=765.969970703125"
+      ],
+      "invalid": [
+        "met",
+        "SPY/D/2026-11-17 close_price=732.44000244140625, bar_status=final, op=<, threshold=732.71002197265625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "316dd80c8454dd69a76e9ecb503902781d01d4c256cffcbc3341c53cf18096c2"
+  },
+  {
+    "id": "dev-06",
+    "symbol": "AMZN",
+    "split": "dev",
+    "segment_group_id": "ticker-AMZN",
+    "cutoff_ts": "2026-11-27T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "246.55999755859375",
+      "stop_loss_price": "245.30999755859375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 246.55999755859375",
+          "operator": ">",
+          "threshold_price": "246.55999755859375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-27"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 245.30999755859375",
+          "operator": "<",
+          "threshold_price": "245.30999755859375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-27"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "246.55999755859375",
+      "stop_loss_price": "245.30999755859375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 246.55999755859375",
+          "operator": ">",
+          "threshold_price": "246.55999755859375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-27"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 245.30999755859375",
+          "operator": "<",
+          "threshold_price": "245.30999755859375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-11-27"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-11-20"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "AMZN/D/2026-11-27 close_price=254.1199951171875, bar_status=final, op=>, threshold=246.55999755859375"
+      ],
+      "invalid": [
+        "not_met",
+        "AMZN/D/2026-11-27 close_price=254.1199951171875, bar_status=final, op=<, threshold=245.30999755859375"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "formed"
+      ]
+    ],
+    "source_digest": "4281e2a931a1a6841eb3e24ce0e83a1ad9edbf8cd2d0785807893daf8f6bb832"
+  },
+  {
+    "id": "dev-07",
+    "symbol": "AAPL",
+    "split": "dev",
+    "segment_group_id": "ticker-AAPL",
+    "cutoff_ts": "2026-11-03T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "AAPL",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "351.730010986328125",
+      "stop_loss_price": "338.70001220703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 351.730010986328125",
+          "operator": ">",
+          "threshold_price": "351.730010986328125",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-03"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 338.70001220703125",
+          "operator": "<",
+          "threshold_price": "338.70001220703125",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-03"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AAPL",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "351.730010986328125",
+      "stop_loss_price": "338.70001220703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 351.730010986328125",
+          "operator": ">",
+          "threshold_price": "351.730010986328125",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-03"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 338.70001220703125",
+          "operator": "<",
+          "threshold_price": "338.70001220703125",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-03"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-10-20",
+        "2026-10-26"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "AAPL/D/2026-11-03 close_price=331.899993896484375, bar_status=final, op=>, threshold=351.730010986328125"
+      ],
+      "invalid": [
+        "met",
+        "AAPL/D/2026-11-03 close_price=331.899993896484375, bar_status=final, op=<, threshold=338.70001220703125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "3c9e38040f8c0ca2ee2eda1038868c5f99e276fa32583e6779ffbd2a905c5799"
+  },
+  {
+    "id": "dev-08",
+    "symbol": "MSFT",
+    "split": "dev",
+    "segment_group_id": "ticker-MSFT",
+    "cutoff_ts": "2026-07-13T20:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "380.5",
+      "stop_loss_price": "349.20001220703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 380.5",
+          "operator": ">",
+          "threshold_price": "380.5",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-07-13"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 349.20001220703125",
+          "operator": "<",
+          "threshold_price": "349.20001220703125",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-07-13"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "380.5",
+      "stop_loss_price": "349.20001220703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 380.5",
+          "operator": ">",
+          "threshold_price": "380.5",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-07-13"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 349.20001220703125",
+          "operator": "<",
+          "threshold_price": "349.20001220703125",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-07-13"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-05-27",
+        "2026-06-12",
+        "2026-06-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "MSFT/D/2026-07-13 close_price=390.989990234375, bar_status=final, op=>, threshold=380.5"
+      ],
+      "invalid": [
+        "not_met",
+        "MSFT/D/2026-07-13 close_price=390.989990234375, bar_status=final, op=<, threshold=349.20001220703125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "formed"
+      ]
+    ],
+    "source_digest": "6d5042eafbf1520c5461bcbf0404cbbd1c12ae33be16d61d2cf24053815b12d9"
+  },
+  {
+    "id": "dev-09",
+    "symbol": "AAPL",
+    "split": "dev",
+    "segment_group_id": "ticker-AAPL",
+    "cutoff_ts": "2026-11-23T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "AAPL",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "354.339996337890625",
+      "stop_loss_price": "338.29998779296875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 354.339996337890625",
+          "operator": ">",
+          "threshold_price": "354.339996337890625",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-23"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 338.29998779296875",
+          "operator": "<",
+          "threshold_price": "338.29998779296875",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-23"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AAPL",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "354.339996337890625",
+      "stop_loss_price": "338.29998779296875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 354.339996337890625",
+          "operator": ">",
+          "threshold_price": "354.339996337890625",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-23"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 338.29998779296875",
+          "operator": "<",
+          "threshold_price": "338.29998779296875",
+          "requires_close": true,
+          "bar_ref": "AAPL/D/2026-11-23"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-11-06"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "AAPL/D/2026-11-23 close_price=349.079986572265625, bar_status=final, op=>, threshold=354.339996337890625"
+      ],
+      "invalid": [
+        "not_met",
+        "AAPL/D/2026-11-23 close_price=349.079986572265625, bar_status=final, op=<, threshold=338.29998779296875"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "candidate"
+      ]
+    ],
+    "source_digest": "c177a5b2ad4ce40cfa8aebe1930e92b902d31b98c5abb3c1d6a3afda92d23554"
+  },
+  {
+    "id": "dev-10",
+    "symbol": "MSFT",
+    "split": "dev",
+    "segment_group_id": "ticker-MSFT",
+    "cutoff_ts": "2026-11-09T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "541.28997802734375",
+      "stop_loss_price": "504.959991455078125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 541.28997802734375",
+          "operator": ">",
+          "threshold_price": "541.28997802734375",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-11-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 504.959991455078125",
+          "operator": "<",
+          "threshold_price": "504.959991455078125",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-11-09"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "541.28997802734375",
+      "stop_loss_price": "504.959991455078125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 541.28997802734375",
+          "operator": ">",
+          "threshold_price": "541.28997802734375",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-11-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 504.959991455078125",
+          "operator": "<",
+          "threshold_price": "504.959991455078125",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-11-09"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-10-23",
+        "2026-11-02"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "MSFT/D/2026-11-09 close_price=545.17999267578125, bar_status=final, op=>, threshold=541.28997802734375"
+      ],
+      "invalid": [
+        "not_met",
+        "MSFT/D/2026-11-09 close_price=545.17999267578125, bar_status=final, op=<, threshold=504.959991455078125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "formed"
+      ]
+    ],
+    "source_digest": "7c0d185db8293352d9eff8bcf150370fc8f2116efba9ad1ee371d1a7d9858049"
+  },
+  {
+    "id": "dev-11",
+    "symbol": "SPY",
+    "split": "dev",
+    "segment_group_id": "ticker-SPY",
+    "cutoff_ts": "2026-10-29T20:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "771.1400146484375",
+      "stop_loss_price": "758.67999267578125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 771.1400146484375",
+          "operator": ">",
+          "threshold_price": "771.1400146484375",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-10-29"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 758.67999267578125",
+          "operator": "<",
+          "threshold_price": "758.67999267578125",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-10-29"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "771.1400146484375",
+      "stop_loss_price": "758.67999267578125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 771.1400146484375",
+          "operator": ">",
+          "threshold_price": "771.1400146484375",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-10-29"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 758.67999267578125",
+          "operator": "<",
+          "threshold_price": "758.67999267578125",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2026-10-29"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-10-08",
+        "2026-10-16",
+        "2026-10-23"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "SPY/D/2026-10-29 close_price=769.3599853515625, bar_status=final, op=>, threshold=771.1400146484375"
+      ],
+      "invalid": [
+        "not_met",
+        "SPY/D/2026-10-29 close_price=769.3599853515625, bar_status=final, op=<, threshold=758.67999267578125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "candidate"
+      ]
+    ],
+    "source_digest": "582a42a4f963d17b29d3882c370408711714c7a524d30a8230f0f3b340eed0cf"
+  },
+  {
+    "id": "dev-12",
+    "symbol": "AMZN",
+    "split": "dev",
+    "segment_group_id": "ticker-AMZN",
+    "cutoff_ts": "2026-09-16T20:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "253.2700042724609375",
+      "stop_loss_price": "249.5800018310546875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 253.2700042724609375",
+          "operator": ">",
+          "threshold_price": "253.2700042724609375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-09-16"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 249.5800018310546875",
+          "operator": "<",
+          "threshold_price": "249.5800018310546875",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-09-16"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "253.2700042724609375",
+      "stop_loss_price": "249.5800018310546875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 253.2700042724609375",
+          "operator": ">",
+          "threshold_price": "253.2700042724609375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-09-16"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 249.5800018310546875",
+          "operator": "<",
+          "threshold_price": "249.5800018310546875",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2026-09-16"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-09-10"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "AMZN/D/2026-09-16 close_price=245.9600067138671875, bar_status=final, op=>, threshold=253.2700042724609375"
+      ],
+      "invalid": [
+        "met",
+        "AMZN/D/2026-09-16 close_price=245.9600067138671875, bar_status=final, op=<, threshold=249.5800018310546875"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "8c620e20a744e779c15bada5cd90246a74f096104bd346e4997540038ada686e"
+  },
+  {
+    "id": "dev-13",
+    "symbol": "MSFT",
+    "split": "dev",
+    "segment_group_id": "ticker-MSFT",
+    "cutoff_ts": "2026-10-22T20:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "551.1500244140625",
+      "stop_loss_price": "518.78997802734375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 551.1500244140625",
+          "operator": ">",
+          "threshold_price": "551.1500244140625",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-10-22"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 518.78997802734375",
+          "operator": "<",
+          "threshold_price": "518.78997802734375",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-10-22"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MSFT",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "551.1500244140625",
+      "stop_loss_price": "518.78997802734375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 551.1500244140625",
+          "operator": ">",
+          "threshold_price": "551.1500244140625",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-10-22"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 518.78997802734375",
+          "operator": "<",
+          "threshold_price": "518.78997802734375",
+          "requires_close": true,
+          "bar_ref": "MSFT/D/2026-10-22"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-10-08",
+        "2026-10-16"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "MSFT/D/2026-10-22 close_price=521.08001708984375, bar_status=final, op=>, threshold=551.1500244140625"
+      ],
+      "invalid": [
+        "not_met",
+        "MSFT/D/2026-10-22 close_price=521.08001708984375, bar_status=final, op=<, threshold=518.78997802734375"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "candidate"
+      ]
+    ],
+    "source_digest": "52fc663e64514bbf00f697f6412e5513b4ec98e85f8eeb6239e8d63033ada398"
+  },
+  {
+    "id": "dev-14",
+    "symbol": "AMZN",
+    "split": "dev",
+    "segment_group_id": "ticker-AMZN",
+    "cutoff_ts": "2024-12-26T21:00:00.000000Z",
+    "case_category": "insufficient_data",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "229.1399993896484375",
+      "stop_loss_price": "226.1300048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 229.1399993896484375",
+          "operator": ">",
+          "threshold_price": "229.1399993896484375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2024-12-26"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 226.1300048828125",
+          "operator": "<",
+          "threshold_price": "226.1300048828125",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2024-12-26"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "AMZN",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "229.1399993896484375",
+      "stop_loss_price": "226.1300048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 229.1399993896484375",
+          "operator": ">",
+          "threshold_price": "229.1399993896484375",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2024-12-26"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 226.1300048828125",
+          "operator": "<",
+          "threshold_price": "226.1300048828125",
+          "requires_close": true,
+          "bar_ref": "AMZN/D/2024-12-26"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "unknown",
+      "structure_status": "unclear",
+      "low_dates": []
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "AMZN/D/2024-12-26 close_price=227.0500030517578125, bar_status=final, op=>, threshold=229.1399993896484375"
+      ],
+      "invalid": [
+        "not_met",
+        "AMZN/D/2024-12-26 close_price=227.0500030517578125, bar_status=final, op=<, threshold=226.1300048828125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "unknown",
+        "unclear"
+      ],
+      [
+        "three_push_wedge",
+        "unclear"
+      ]
+    ],
+    "source_digest": "d93af21b2e93b1e178b5461ed7408ac8fcdb8172b79f6f5397be0f8c57558f00"
+  },
+  {
+    "id": "dev-15",
+    "symbol": "SPY",
+    "split": "dev",
+    "segment_group_id": "ticker-SPY",
+    "cutoff_ts": "2024-12-26T21:00:00.000000Z",
+    "case_category": "insufficient_data",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "601.34002685546875",
+      "stop_loss_price": "595.469970703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 601.34002685546875",
+          "operator": ">",
+          "threshold_price": "601.34002685546875",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2024-12-26"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 595.469970703125",
+          "operator": "<",
+          "threshold_price": "595.469970703125",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2024-12-26"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "SPY",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "601.34002685546875",
+      "stop_loss_price": "595.469970703125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 601.34002685546875",
+          "operator": ">",
+          "threshold_price": "601.34002685546875",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2024-12-26"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 595.469970703125",
+          "operator": "<",
+          "threshold_price": "595.469970703125",
+          "requires_close": true,
+          "bar_ref": "SPY/D/2024-12-26"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "unknown",
+      "structure_status": "unclear",
+      "low_dates": []
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "SPY/D/2024-12-26 close_price=601.34002685546875, bar_status=final, op=>, threshold=601.34002685546875"
+      ],
+      "invalid": [
+        "not_met",
+        "SPY/D/2024-12-26 close_price=601.34002685546875, bar_status=final, op=<, threshold=595.469970703125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "unknown",
+        "unclear"
+      ],
+      [
+        "support_buy",
+        "unclear"
+      ]
+    ],
+    "source_digest": "7308bf4e6f3b0ff678149a2162275529aa7d1400fb7941f1e77ddda56c3e31c6"
+  },
+  {
+    "id": "final-01",
+    "symbol": "BE",
+    "split": "final",
+    "segment_group_id": "ticker-BE",
+    "cutoff_ts": "2026-12-15T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "BE",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "177.0099945068359375",
+      "stop_loss_price": "136.8800048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 177.0099945068359375",
+          "operator": ">",
+          "threshold_price": "177.0099945068359375",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-12-15"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 136.8800048828125",
+          "operator": "<",
+          "threshold_price": "136.8800048828125",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-12-15"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "BE",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "177.0099945068359375",
+      "stop_loss_price": "136.8800048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 177.0099945068359375",
+          "operator": ">",
+          "threshold_price": "177.0099945068359375",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-12-15"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 136.8800048828125",
+          "operator": "<",
+          "threshold_price": "136.8800048828125",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-12-15"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-11-20",
+        "2026-11-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "BE/D/2026-12-15 close_price=178.160003662109375, bar_status=final, op=>, threshold=177.0099945068359375"
+      ],
+      "invalid": [
+        "not_met",
+        "BE/D/2026-12-15 close_price=178.160003662109375, bar_status=final, op=<, threshold=136.8800048828125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "formed"
+      ]
+    ],
+    "source_digest": "a04fdb609cd38667e5b475755a6e00b643857dbe7f10cb6e9b06fa892446f52e"
+  },
+  {
+    "id": "final-02",
+    "symbol": "GOOGL",
+    "split": "final",
+    "segment_group_id": "ticker-GOOGL",
+    "cutoff_ts": "2026-12-08T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "GOOGL",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "296",
+      "stop_loss_price": "262.730010986328125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 296",
+          "operator": ">",
+          "threshold_price": "296",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-12-08"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 262.730010986328125",
+          "operator": "<",
+          "threshold_price": "262.730010986328125",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-12-08"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "GOOGL",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "296",
+      "stop_loss_price": "262.730010986328125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 296",
+          "operator": ">",
+          "threshold_price": "296",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-12-08"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 262.730010986328125",
+          "operator": "<",
+          "threshold_price": "262.730010986328125",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-12-08"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-11-05",
+        "2026-11-20",
+        "2026-11-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "GOOGL/D/2026-12-08 close_price=284.54998779296875, bar_status=final, op=>, threshold=296"
+      ],
+      "invalid": [
+        "not_met",
+        "GOOGL/D/2026-12-08 close_price=284.54998779296875, bar_status=final, op=<, threshold=262.730010986328125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "candidate"
+      ]
+    ],
+    "source_digest": "61d7a822e0329358e62737c2a8a0d526a9bd9abc8b9b13c542bd6cbc58ac686c"
+  },
+  {
+    "id": "final-03",
+    "symbol": "NVDA",
+    "split": "final",
+    "segment_group_id": "ticker-NVDA",
+    "cutoff_ts": "2026-12-14T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "NVDA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "128.9199981689453125",
+      "stop_loss_price": "126.54000091552734375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 128.9199981689453125",
+          "operator": ">",
+          "threshold_price": "128.9199981689453125",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-12-14"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 126.54000091552734375",
+          "operator": "<",
+          "threshold_price": "126.54000091552734375",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-12-14"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "NVDA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "128.9199981689453125",
+      "stop_loss_price": "126.54000091552734375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 128.9199981689453125",
+          "operator": ">",
+          "threshold_price": "128.9199981689453125",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-12-14"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 126.54000091552734375",
+          "operator": "<",
+          "threshold_price": "126.54000091552734375",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-12-14"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-12-07"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "NVDA/D/2026-12-14 close_price=123.62000274658203125, bar_status=final, op=>, threshold=128.9199981689453125"
+      ],
+      "invalid": [
+        "met",
+        "NVDA/D/2026-12-14 close_price=123.62000274658203125, bar_status=final, op=<, threshold=126.54000091552734375"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "14f54242590e7eb72066b96cd65e001dd77329981bc869737f889d6a285f809e"
+  },
+  {
+    "id": "final-04",
+    "symbol": "BRK.B",
+    "split": "final",
+    "segment_group_id": "ticker-BRK.B",
+    "cutoff_ts": "2026-12-09T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "BRK.B",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "583.72998046875",
+      "stop_loss_price": "565.5999755859375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 583.72998046875",
+          "operator": ">",
+          "threshold_price": "583.72998046875",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-12-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 565.5999755859375",
+          "operator": "<",
+          "threshold_price": "565.5999755859375",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-12-09"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "BRK.B",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "583.72998046875",
+      "stop_loss_price": "565.5999755859375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 583.72998046875",
+          "operator": ">",
+          "threshold_price": "583.72998046875",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-12-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 565.5999755859375",
+          "operator": "<",
+          "threshold_price": "565.5999755859375",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-12-09"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-11-19",
+        "2026-12-02"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "BRK.B/D/2026-12-09 close_price=571.489990234375, bar_status=final, op=>, threshold=583.72998046875"
+      ],
+      "invalid": [
+        "not_met",
+        "BRK.B/D/2026-12-09 close_price=571.489990234375, bar_status=final, op=<, threshold=565.5999755859375"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "candidate"
+      ]
+    ],
+    "source_digest": "f343d04909ae1e9ac13a791bed7dfa4c774e61e1f4eda75421f49b8ca78da1e9"
+  },
+  {
+    "id": "final-05",
+    "symbol": "MU",
+    "split": "final",
+    "segment_group_id": "ticker-MU",
+    "cutoff_ts": "2026-11-09T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "MU",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "915.75",
+      "stop_loss_price": "849.25",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 915.75",
+          "operator": ">",
+          "threshold_price": "915.75",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-11-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 849.25",
+          "operator": "<",
+          "threshold_price": "849.25",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-11-09"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MU",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "915.75",
+      "stop_loss_price": "849.25",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 915.75",
+          "operator": ">",
+          "threshold_price": "915.75",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-11-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 849.25",
+          "operator": "<",
+          "threshold_price": "849.25",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-11-09"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-10-07",
+        "2026-10-15",
+        "2026-10-22"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "MU/D/2026-11-09 close_price=733.1500244140625, bar_status=final, op=>, threshold=915.75"
+      ],
+      "invalid": [
+        "met",
+        "MU/D/2026-11-09 close_price=733.1500244140625, bar_status=final, op=<, threshold=849.25"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "855d8cbfde50ea328be5dae38fd58c2de2b96047bc55a9d853830b89095295f3"
+  },
+  {
+    "id": "final-06",
+    "symbol": "TSLA",
+    "split": "final",
+    "segment_group_id": "ticker-TSLA",
+    "cutoff_ts": "2026-10-20T20:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "TSLA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "369.579986572265625",
+      "stop_loss_price": "368.029998779296875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 369.579986572265625",
+          "operator": ">",
+          "threshold_price": "369.579986572265625",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-10-20"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 368.029998779296875",
+          "operator": "<",
+          "threshold_price": "368.029998779296875",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-10-20"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "TSLA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "369.579986572265625",
+      "stop_loss_price": "368.029998779296875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 369.579986572265625",
+          "operator": ">",
+          "threshold_price": "369.579986572265625",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-10-20"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 368.029998779296875",
+          "operator": "<",
+          "threshold_price": "368.029998779296875",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-10-20"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-10-08"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "TSLA/D/2026-10-20 close_price=373.709991455078125, bar_status=final, op=>, threshold=369.579986572265625"
+      ],
+      "invalid": [
+        "not_met",
+        "TSLA/D/2026-10-20 close_price=373.709991455078125, bar_status=final, op=<, threshold=368.029998779296875"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "formed"
+      ]
+    ],
+    "source_digest": "7fc67cc1687565e9ba37e12601e191b841647e0f465f584f1489de94eb539105"
+  },
+  {
+    "id": "final-07",
+    "symbol": "RKLB",
+    "split": "final",
+    "segment_group_id": "ticker-RKLB",
+    "cutoff_ts": "2026-11-05T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "RKLB",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "53.90000152587890625",
+      "stop_loss_price": "49.25",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 53.90000152587890625",
+          "operator": ">",
+          "threshold_price": "53.90000152587890625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-11-05"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 49.25",
+          "operator": "<",
+          "threshold_price": "49.25",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-11-05"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "RKLB",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "53.90000152587890625",
+      "stop_loss_price": "49.25",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 53.90000152587890625",
+          "operator": ">",
+          "threshold_price": "53.90000152587890625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-11-05"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 49.25",
+          "operator": "<",
+          "threshold_price": "49.25",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-11-05"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-10-20",
+        "2026-10-23"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "RKLB/D/2026-11-05 close_price=45.990001678466796875, bar_status=final, op=>, threshold=53.90000152587890625"
+      ],
+      "invalid": [
+        "met",
+        "RKLB/D/2026-11-05 close_price=45.990001678466796875, bar_status=final, op=<, threshold=49.25"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "a28152a1de6883bf696d54057fbb50a4495e49159c2cb346792cec3e09a961f3"
+  },
+  {
+    "id": "final-08",
+    "symbol": "MU",
+    "split": "final",
+    "segment_group_id": "ticker-MU",
+    "cutoff_ts": "2026-12-09T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "MU",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "703.5",
+      "stop_loss_price": "548.1300048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 703.5",
+          "operator": ">",
+          "threshold_price": "703.5",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-12-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 548.1300048828125",
+          "operator": "<",
+          "threshold_price": "548.1300048828125",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-12-09"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MU",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "703.5",
+      "stop_loss_price": "548.1300048828125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 703.5",
+          "operator": ">",
+          "threshold_price": "703.5",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-12-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 548.1300048828125",
+          "operator": "<",
+          "threshold_price": "548.1300048828125",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-12-09"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-11-17",
+        "2026-11-20",
+        "2026-11-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "MU/D/2026-12-09 close_price=739.08001708984375, bar_status=final, op=>, threshold=703.5"
+      ],
+      "invalid": [
+        "not_met",
+        "MU/D/2026-12-09 close_price=739.08001708984375, bar_status=final, op=<, threshold=548.1300048828125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "formed"
+      ]
+    ],
+    "source_digest": "eb4fc38cfaf0efad19fee407939fac6c3f4c1d87ab19b6e43f235e831abdba78"
+  },
+  {
+    "id": "final-09",
+    "symbol": "TSLA",
+    "split": "final",
+    "segment_group_id": "ticker-TSLA",
+    "cutoff_ts": "2026-12-15T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "TSLA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "370.579986572265625",
+      "stop_loss_price": "357.6400146484375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 370.579986572265625",
+          "operator": ">",
+          "threshold_price": "370.579986572265625",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-12-15"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 357.6400146484375",
+          "operator": "<",
+          "threshold_price": "357.6400146484375",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-12-15"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "TSLA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "370.579986572265625",
+      "stop_loss_price": "357.6400146484375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 370.579986572265625",
+          "operator": ">",
+          "threshold_price": "370.579986572265625",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-12-15"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 357.6400146484375",
+          "operator": "<",
+          "threshold_price": "357.6400146484375",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2026-12-15"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-11-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "TSLA/D/2026-12-15 close_price=366.17999267578125, bar_status=final, op=>, threshold=370.579986572265625"
+      ],
+      "invalid": [
+        "not_met",
+        "TSLA/D/2026-12-15 close_price=366.17999267578125, bar_status=final, op=<, threshold=357.6400146484375"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "candidate"
+      ]
+    ],
+    "source_digest": "0b58ca8b539ffbb5ace5bd6cb30560ff73e18864bc7c5f29be1e108b50aa82eb"
+  },
+  {
+    "id": "final-10",
+    "symbol": "GOOGL",
+    "split": "final",
+    "segment_group_id": "ticker-GOOGL",
+    "cutoff_ts": "2026-11-12T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "GOOGL",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "296.489990234375",
+      "stop_loss_price": "276.920013427734375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 296.489990234375",
+          "operator": ">",
+          "threshold_price": "296.489990234375",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-11-12"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 276.920013427734375",
+          "operator": "<",
+          "threshold_price": "276.920013427734375",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-11-12"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "GOOGL",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "296.489990234375",
+      "stop_loss_price": "276.920013427734375",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 296.489990234375",
+          "operator": ">",
+          "threshold_price": "296.489990234375",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-11-12"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 276.920013427734375",
+          "operator": "<",
+          "threshold_price": "276.920013427734375",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-11-12"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-10-30",
+        "2026-11-05"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "GOOGL/D/2026-11-12 close_price=298.70001220703125, bar_status=final, op=>, threshold=296.489990234375"
+      ],
+      "invalid": [
+        "not_met",
+        "GOOGL/D/2026-11-12 close_price=298.70001220703125, bar_status=final, op=<, threshold=276.920013427734375"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "formed"
+      ]
+    ],
+    "source_digest": "6a8c22ebf8eb3857904058d8a069f438f0ecb6f538c8a44734cb67f6fb2a1db5"
+  },
+  {
+    "id": "final-11",
+    "symbol": "RKLB",
+    "split": "final",
+    "segment_group_id": "ticker-RKLB",
+    "cutoff_ts": "2026-12-07T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "RKLB",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "55.06999969482421875",
+      "stop_loss_price": "42.119998931884765625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 55.06999969482421875",
+          "operator": ">",
+          "threshold_price": "55.06999969482421875",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-12-07"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 42.119998931884765625",
+          "operator": "<",
+          "threshold_price": "42.119998931884765625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-12-07"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "RKLB",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "55.06999969482421875",
+      "stop_loss_price": "42.119998931884765625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 55.06999969482421875",
+          "operator": ">",
+          "threshold_price": "55.06999969482421875",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-12-07"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 42.119998931884765625",
+          "operator": "<",
+          "threshold_price": "42.119998931884765625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2026-12-07"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-10-23",
+        "2026-11-05",
+        "2026-11-25"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "RKLB/D/2026-12-07 close_price=54.490001678466796875, bar_status=final, op=>, threshold=55.06999969482421875"
+      ],
+      "invalid": [
+        "not_met",
+        "RKLB/D/2026-12-07 close_price=54.490001678466796875, bar_status=final, op=<, threshold=42.119998931884765625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "candidate"
+      ]
+    ],
+    "source_digest": "c73b3cdb60c7ba9f53e0190149e8c76f76dc850610b13bfc2fed5ca20d525a8c"
+  },
+  {
+    "id": "final-12",
+    "symbol": "NVDA",
+    "split": "final",
+    "segment_group_id": "ticker-NVDA",
+    "cutoff_ts": "2026-11-19T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "NVDA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "159.6999969482421875",
+      "stop_loss_price": "148.8000030517578125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 159.6999969482421875",
+          "operator": ">",
+          "threshold_price": "159.6999969482421875",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-19"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 148.8000030517578125",
+          "operator": "<",
+          "threshold_price": "148.8000030517578125",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-19"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "NVDA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "159.6999969482421875",
+      "stop_loss_price": "148.8000030517578125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 159.6999969482421875",
+          "operator": ">",
+          "threshold_price": "159.6999969482421875",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-19"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 148.8000030517578125",
+          "operator": "<",
+          "threshold_price": "148.8000030517578125",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-19"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-11-12"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "NVDA/D/2026-11-19 close_price=145.9799957275390625, bar_status=final, op=>, threshold=159.6999969482421875"
+      ],
+      "invalid": [
+        "met",
+        "NVDA/D/2026-11-19 close_price=145.9799957275390625, bar_status=final, op=<, threshold=148.8000030517578125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "03bc82302be547c322d2d5d9870f4a800973631d07659805cde3b0238f5c97f7"
+  },
+  {
+    "id": "final-13",
+    "symbol": "BE",
+    "split": "final",
+    "segment_group_id": "ticker-BE",
+    "cutoff_ts": "2026-11-09T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "BE",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "231.6649932861328125",
+      "stop_loss_price": "189",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 231.6649932861328125",
+          "operator": ">",
+          "threshold_price": "231.6649932861328125",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 189",
+          "operator": "<",
+          "threshold_price": "189",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-09"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "BE",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "231.6649932861328125",
+      "stop_loss_price": "189",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 231.6649932861328125",
+          "operator": ">",
+          "threshold_price": "231.6649932861328125",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-09"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 189",
+          "operator": "<",
+          "threshold_price": "189",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-09"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-10-23",
+        "2026-10-30"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "BE/D/2026-11-09 close_price=193.8800048828125, bar_status=final, op=>, threshold=231.6649932861328125"
+      ],
+      "invalid": [
+        "not_met",
+        "BE/D/2026-11-09 close_price=193.8800048828125, bar_status=final, op=<, threshold=189"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "candidate"
+      ]
+    ],
+    "source_digest": "2d17b06148bb72be8b766582ad3425943f7c8cae16cc4146b7bcd30f2ec6ee94"
+  },
+  {
+    "id": "final-14",
+    "symbol": "BRK.B",
+    "split": "final",
+    "segment_group_id": "ticker-BRK.B",
+    "cutoff_ts": "2025-10-31T20:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "BRK.B",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "496",
+      "stop_loss_price": "485.79998779296875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 496",
+          "operator": ">",
+          "threshold_price": "496",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2025-10-31"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 485.79998779296875",
+          "operator": "<",
+          "threshold_price": "485.79998779296875",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2025-10-31"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "BRK.B",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "496",
+      "stop_loss_price": "485.79998779296875",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 496",
+          "operator": ">",
+          "threshold_price": "496",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2025-10-31"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 485.79998779296875",
+          "operator": "<",
+          "threshold_price": "485.79998779296875",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2025-10-31"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2025-10-02",
+        "2025-10-13",
+        "2025-10-16"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "BRK.B/D/2025-10-31 close_price=477.540008544921875, bar_status=final, op=>, threshold=496"
+      ],
+      "invalid": [
+        "met",
+        "BRK.B/D/2025-10-31 close_price=477.540008544921875, bar_status=final, op=<, threshold=485.79998779296875"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "b7c242c3bf412e2381370151fa36cb7dd720816aa820f5bd21ca187465fbf4c0"
+  },
+  {
+    "id": "final-15",
+    "symbol": "BRK.B",
+    "split": "final",
+    "segment_group_id": "ticker-BRK.B",
+    "cutoff_ts": "2026-11-11T21:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "BRK.B",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "586.45001220703125",
+      "stop_loss_price": "559.6099853515625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 586.45001220703125",
+          "operator": ">",
+          "threshold_price": "586.45001220703125",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-11-11"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 559.6099853515625",
+          "operator": "<",
+          "threshold_price": "559.6099853515625",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-11-11"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "BRK.B",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "586.45001220703125",
+      "stop_loss_price": "559.6099853515625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 586.45001220703125",
+          "operator": ">",
+          "threshold_price": "586.45001220703125",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-11-11"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 559.6099853515625",
+          "operator": "<",
+          "threshold_price": "559.6099853515625",
+          "requires_close": true,
+          "bar_ref": "BRK.B/D/2026-11-11"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-11-06"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "BRK.B/D/2026-11-11 close_price=588.239990234375, bar_status=final, op=>, threshold=586.45001220703125"
+      ],
+      "invalid": [
+        "not_met",
+        "BRK.B/D/2026-11-11 close_price=588.239990234375, bar_status=final, op=<, threshold=559.6099853515625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "formed"
+      ]
+    ],
+    "source_digest": "3cbdaedd2646bc2a1825195b3551689e3b6204ad4edb111f114e8e4bcc322b2b"
+  },
+  {
+    "id": "final-16",
+    "symbol": "NVDA",
+    "split": "final",
+    "segment_group_id": "ticker-NVDA",
+    "cutoff_ts": "2026-11-03T21:00:00.000000Z",
+    "case_category": "invalidated",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "NVDA",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "222.19000244140625",
+      "stop_loss_price": "210.17999267578125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 222.19000244140625",
+          "operator": ">",
+          "threshold_price": "222.19000244140625",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-03"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 210.17999267578125",
+          "operator": "<",
+          "threshold_price": "210.17999267578125",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-03"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "NVDA",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "222.19000244140625",
+      "stop_loss_price": "210.17999267578125",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 222.19000244140625",
+          "operator": ">",
+          "threshold_price": "222.19000244140625",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-03"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 210.17999267578125",
+          "operator": "<",
+          "threshold_price": "210.17999267578125",
+          "requires_close": true,
+          "bar_ref": "NVDA/D/2026-11-03"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "invalidated",
+      "low_dates": [
+        "2026-10-15",
+        "2026-10-23"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "NVDA/D/2026-11-03 close_price=206.69000244140625, bar_status=final, op=>, threshold=222.19000244140625"
+      ],
+      "invalid": [
+        "met",
+        "NVDA/D/2026-11-03 close_price=206.69000244140625, bar_status=final, op=<, threshold=210.17999267578125"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "invalidated"
+      ]
+    ],
+    "source_digest": "89fbf14ee700ca1f0054deb2c8e5cf3e2e981e61f5f5cfb9de0aa96b3403e23f"
+  },
+  {
+    "id": "final-17",
+    "symbol": "GOOGL",
+    "split": "final",
+    "segment_group_id": "ticker-GOOGL",
+    "cutoff_ts": "2026-10-13T20:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "GOOGL",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "353.220001220703125",
+      "stop_loss_price": "335.510009765625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 353.220001220703125",
+          "operator": ">",
+          "threshold_price": "353.220001220703125",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-10-13"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 335.510009765625",
+          "operator": "<",
+          "threshold_price": "335.510009765625",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-10-13"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "GOOGL",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "353.220001220703125",
+      "stop_loss_price": "335.510009765625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 353.220001220703125",
+          "operator": ">",
+          "threshold_price": "353.220001220703125",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-10-13"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 335.510009765625",
+          "operator": "<",
+          "threshold_price": "335.510009765625",
+          "requires_close": true,
+          "bar_ref": "GOOGL/D/2026-10-13"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "three_push_wedge",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-09-16",
+        "2026-09-24",
+        "2026-10-01"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "GOOGL/D/2026-10-13 close_price=353.779998779296875, bar_status=final, op=>, threshold=353.220001220703125"
+      ],
+      "invalid": [
+        "not_met",
+        "GOOGL/D/2026-10-13 close_price=353.779998779296875, bar_status=final, op=<, threshold=335.510009765625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "three_push_wedge",
+        "formed"
+      ]
+    ],
+    "source_digest": "0ff432fa6caeb23d27feb19fc79c545a7376b6eec357cf7c3fa1dd16ab2b5aa3"
+  },
+  {
+    "id": "final-18",
+    "symbol": "BE",
+    "split": "final",
+    "segment_group_id": "ticker-BE",
+    "cutoff_ts": "2026-11-25T21:00:00.000000Z",
+    "case_category": "pending",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "BE",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "164.17999267578125",
+      "stop_loss_price": "140.69000244140625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 164.17999267578125",
+          "operator": ">",
+          "threshold_price": "164.17999267578125",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-25"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 140.69000244140625",
+          "operator": "<",
+          "threshold_price": "140.69000244140625",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-25"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "BE",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "164.17999267578125",
+      "stop_loss_price": "140.69000244140625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 164.17999267578125",
+          "operator": ">",
+          "threshold_price": "164.17999267578125",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-25"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 140.69000244140625",
+          "operator": "<",
+          "threshold_price": "140.69000244140625",
+          "requires_close": true,
+          "bar_ref": "BE/D/2026-11-25"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "support_buy",
+      "structure_status": "candidate",
+      "low_dates": [
+        "2026-11-20"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "BE/D/2026-11-25 close_price=152.8899993896484375, bar_status=final, op=>, threshold=164.17999267578125"
+      ],
+      "invalid": [
+        "not_met",
+        "BE/D/2026-11-25 close_price=152.8899993896484375, bar_status=final, op=<, threshold=140.69000244140625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "support_buy",
+        "candidate"
+      ]
+    ],
+    "source_digest": "69fba9d3ac672d774f0093d79c1f46591dd2ad37cbf49c406fd14fd6d0f38638"
+  },
+  {
+    "id": "final-19",
+    "symbol": "MU",
+    "split": "final",
+    "segment_group_id": "ticker-MU",
+    "cutoff_ts": "2026-10-07T20:00:00.000000Z",
+    "case_category": "confirmed",
+    "complexity": "simple",
+    "user_plan": {
+      "symbol": "MU",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "1083.5",
+      "stop_loss_price": "1022.9000244140625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 1083.5",
+          "operator": ">",
+          "threshold_price": "1083.5",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-10-07"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 1022.9000244140625",
+          "operator": "<",
+          "threshold_price": "1022.9000244140625",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-10-07"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "MU",
+      "claimed_pattern": "double_bottom",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "1083.5",
+      "stop_loss_price": "1022.9000244140625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 1083.5",
+          "operator": ">",
+          "threshold_price": "1083.5",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-10-07"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 1022.9000244140625",
+          "operator": "<",
+          "threshold_price": "1022.9000244140625",
+          "requires_close": true,
+          "bar_ref": "MU/D/2026-10-07"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "double_bottom",
+      "structure_status": "formed",
+      "low_dates": [
+        "2026-09-28",
+        "2026-10-01"
+      ]
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "met",
+        "MU/D/2026-10-07 close_price=1088, bar_status=final, op=>, threshold=1083.5"
+      ],
+      "invalid": [
+        "not_met",
+        "MU/D/2026-10-07 close_price=1088, bar_status=final, op=<, threshold=1022.9000244140625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "double_bottom",
+        "formed"
+      ]
+    ],
+    "source_digest": "bccb03c75f31cd3b4c23947edb9ede2e33e335e8c4db017b80157066a0e55cb4"
+  },
+  {
+    "id": "final-20",
+    "symbol": "RKLB",
+    "split": "final",
+    "segment_group_id": "ticker-RKLB",
+    "cutoff_ts": "2024-12-30T21:00:00.000000Z",
+    "case_category": "insufficient_data",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "RKLB",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "28.70999908447265625",
+      "stop_loss_price": "26.7399997711181640625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 28.70999908447265625",
+          "operator": ">",
+          "threshold_price": "28.70999908447265625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2024-12-30"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 26.7399997711181640625",
+          "operator": "<",
+          "threshold_price": "26.7399997711181640625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2024-12-30"
+        }
+      ]
+    },
+    "opposite_view_plan": {
+      "symbol": "RKLB",
+      "claimed_pattern": "three_push_wedge",
+      "original_intent_text": "我认为形态已经失效，不能买入。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "28.70999908447265625",
+      "stop_loss_price": "26.7399997711181640625",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 28.70999908447265625",
+          "operator": ">",
+          "threshold_price": "28.70999908447265625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2024-12-30"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 26.7399997711181640625",
+          "operator": "<",
+          "threshold_price": "26.7399997711181640625",
+          "requires_close": true,
+          "bar_ref": "RKLB/D/2024-12-30"
+        }
+      ]
+    },
+    "ground_truth_pattern": {
+      "name": "unknown",
+      "structure_status": "unclear",
+      "low_dates": []
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "RKLB/D/2024-12-30 close_price=26.31999969482421875, bar_status=final, op=>, threshold=28.70999908447265625"
+      ],
+      "invalid": [
+        "met",
+        "RKLB/D/2024-12-30 close_price=26.31999969482421875, bar_status=final, op=<, threshold=26.7399997711181640625"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "unknown",
+        "unclear"
+      ],
+      [
+        "three_push_wedge",
+        "unclear"
+      ]
+    ],
+    "source_digest": "793c79ce04ee72cd94978c2e4f24fdaec8c306d30697f8435515cc1158f41d95"
+  },
+  {
+    "id": "final-21",
+    "symbol": "TSLA",
+    "split": "final",
+    "segment_group_id": "ticker-TSLA",
+    "cutoff_ts": "2024-12-30T21:00:00.000000Z",
+    "case_category": "insufficient_data",
+    "complexity": "complex",
+    "user_plan": {
+      "symbol": "TSLA",
+      "claimed_pattern": "support_buy",
+      "original_intent_text": "核对候选形态与收盘条件。",
+      "buy_reason": "仅按价格结构与条件核验",
+      "planned_shares": 10,
+      "planned_entry_price": "450",
+      "stop_loss_price": "426.5",
+      "entry_conditions_json": [
+        {
+          "id": "entry",
+          "text": "日线收盘 > 450",
+          "operator": ">",
+          "threshold_price": "450",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2024-12-30"
+        }
+      ],
+      "invalidation_conditions_json": [
+        {
+          "id": "invalid",
+          "text": "日线收盘 < 426.5",
+          "operator": "<",
+          "threshold_price": "426.5",
+          "requires_close": true,
+          "bar_ref": "TSLA/D/2024-12-30"
+        }
+      ]
+    },
+    "opposite_view_plan": null,
+    "ground_truth_pattern": {
+      "name": "unknown",
+      "structure_status": "unclear",
+      "low_dates": []
+    },
+    "ground_truth_signal": {
+      "entry": [
+        "not_met",
+        "TSLA/D/2024-12-30 close_price=417.410003662109375, bar_status=final, op=>, threshold=450"
+      ],
+      "invalid": [
+        "met",
+        "TSLA/D/2024-12-30 close_price=417.410003662109375, bar_status=final, op=<, threshold=426.5"
+      ]
+    },
+    "acceptable_interpretations": [
+      [
+        "unknown",
+        "unclear"
+      ],
+      [
+        "support_buy",
+        "unclear"
+      ]
+    ],
+    "source_digest": "081c29d6b75a46b4056f5e66786e75831c7643dbd7670173933dfb0afcc485c1"
+  }
+]

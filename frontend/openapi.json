@@ -1,0 +1,5626 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Trading Discipline Copilot",
+    "version": "0.0.1"
+  },
+  "paths": {
+    "/api/settings/account": {
+      "get": {
+        "summary": "Account",
+        "operationId": "account_api_settings_account_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update Account",
+        "operationId": "update_account_api_settings_account_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Account"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans": {
+      "post": {
+        "summary": "Create Plan",
+        "operationId": "create_plan_api_plans_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPlan"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saved"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List Plans",
+        "operationId": "list_plans_api_plans_get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Symbol"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListedPlan"
+                  },
+                  "title": "Response List Plans Api Plans Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{plan_id}/versions": {
+      "post": {
+        "summary": "New Version",
+        "operationId": "new_version_api_plans__plan_id__versions_post",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanVersion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saved"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{plan_id}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_plans__plan_id__get",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Detail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/executions": {
+      "get": {
+        "summary": "List Executions",
+        "operationId": "list_executions_api_executions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ListedExecution"
+                  },
+                  "type": "array",
+                  "title": "Response List Executions Api Executions Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{plan_id}/executions": {
+      "post": {
+        "summary": "Record",
+        "operationId": "record_api_plans__plan_id__executions_post",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Execution"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recorded"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/executions/{execution_id}": {
+      "patch": {
+        "summary": "Patch",
+        "operationId": "patch_api_executions__execution_id__patch",
+        "parameters": [
+          {
+            "name": "execution_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Execution Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecutionPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recorded"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/executions/{execution_id}/publish-review": {
+      "post": {
+        "summary": "Publish",
+        "operationId": "publish_api_executions__execution_id__publish_review_post",
+        "parameters": [
+          {
+            "name": "execution_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Execution Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseRow"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/imports/rules": {
+      "post": {
+        "summary": "Import Rules",
+        "operationId": "import_rules_api_imports_rules_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/Rule"
+                },
+                "type": "array",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Import Rules Api Imports Rules Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules": {
+      "get": {
+        "summary": "List Rules",
+        "operationId": "list_rules_api_rules_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RuleRow"
+                  },
+                  "type": "array",
+                  "title": "Response List Rules Api Rules Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules/{rule_version_id}/confirm": {
+      "post": {
+        "summary": "Confirm",
+        "operationId": "confirm_api_rules__rule_version_id__confirm_post",
+        "parameters": [
+          {
+            "name": "rule_version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rule Version Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleRow"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/imports/reviews": {
+      "post": {
+        "summary": "Import Reviews",
+        "operationId": "import_reviews_api_imports_reviews_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/Review"
+                },
+                "type": "array",
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CaseRow"
+                  },
+                  "type": "array",
+                  "title": "Response Import Reviews Api Imports Reviews Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cases": {
+      "get": {
+        "summary": "Cases",
+        "operationId": "cases_api_cases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CaseRow"
+                  },
+                  "type": "array",
+                  "title": "Response Cases Api Cases Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles": {
+      "get": {
+        "summary": "List Profiles",
+        "operationId": "list_profiles_api_profiles_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Profile"
+                  },
+                  "type": "array",
+                  "title": "Response List Profiles Api Profiles Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles/{profile_version_id}/decision": {
+      "post": {
+        "summary": "Decision",
+        "operationId": "decision_api_profiles__profile_version_id__decision_post",
+        "parameters": [
+          {
+            "name": "profile_version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Profile Version Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "title": "Response Decision Api Profiles  Profile Version Id  Decision Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reconciliations": {
+      "get": {
+        "summary": "List Reconciliations",
+        "operationId": "list_reconciliations_api_reconciliations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Reconciled"
+                  },
+                  "type": "array",
+                  "title": "Response List Reconciliations Api Reconciliations Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Reconciliation",
+        "operationId": "create_reconciliation_api_reconciliations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrokerReconciliation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reconciled"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/budget/current": {
+      "get": {
+        "summary": "Balance",
+        "operationId": "balance_api_budget_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Budget"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Quotas",
+        "operationId": "quotas_api_budget_current_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quotas"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Budget"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/budget/calls/{call_id}/reconcile": {
+      "post": {
+        "summary": "Reconcile",
+        "operationId": "reconcile_api_budget_calls__call_id__reconcile_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Call Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reconciliation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{plan_id}/reviews": {
+      "post": {
+        "summary": "Start",
+        "operationId": "start_api_plans__plan_id__reviews_post",
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Start"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Started"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{job_id}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_reviews__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{job_id}/stream": {
+      "get": {
+        "summary": "Stream",
+        "operationId": "stream_api_reviews__job_id__stream_get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{job_id}/cancel": {
+      "post": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_reviews__job_id__cancel_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{job_id}/clarify": {
+      "post": {
+        "summary": "Clarify",
+        "operationId": "clarify_api_reviews__job_id__clarify_post",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Answer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Started"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profiles/draft": {
+      "post": {
+        "summary": "Profile",
+        "operationId": "profile_api_profiles_draft_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Draft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drafted"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/evals/runs": {
+      "get": {
+        "summary": "History",
+        "operationId": "history_api_evals_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Run"
+                  },
+                  "type": "array",
+                  "title": "Response History Api Evals Runs Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Trigger",
+        "operationId": "trigger_api_evals_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Trigger"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "403": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/evals/runs/{run_id}": {
+      "get": {
+        "summary": "Detail",
+        "operationId": "detail_api_evals_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/evals/runs/{run_id}/report/{kind}": {
+      "get": {
+        "summary": "Report",
+        "operationId": "report_api_evals_runs__run_id__report__kind__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "html",
+                "md"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Download"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/evals/runs/archive/{name}": {
+      "get": {
+        "summary": "Archive",
+        "operationId": "archive_api_evals_runs_archive__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "properties": {
+          "account_equity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Equity"
+          },
+          "default_max_risk_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Max Risk Pct"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Account"
+      },
+      "Advice": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          },
+          "is_plan_requirement": {
+            "type": "boolean",
+            "const": false,
+            "title": "Is Plan Requirement"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "evidence_refs",
+          "is_plan_requirement"
+        ],
+        "title": "Advice"
+      },
+      "Answer": {
+        "properties": {
+          "clarification_id": {
+            "type": "string",
+            "title": "Clarification Id"
+          },
+          "answer_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Answer Text"
+          },
+          "modifies_plan": {
+            "type": "boolean",
+            "title": "Modifies Plan"
+          },
+          "plan_version": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanVersion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clarification_id",
+          "answer_text",
+          "modifies_plan"
+        ],
+        "title": "Answer"
+      },
+      "Bar": {
+        "properties": {
+          "trade_date": {
+            "type": "string",
+            "title": "Trade Date"
+          },
+          "open_price": {
+            "type": "string",
+            "title": "Open Price"
+          },
+          "high_price": {
+            "type": "string",
+            "title": "High Price"
+          },
+          "low_price": {
+            "type": "string",
+            "title": "Low Price"
+          },
+          "close_price": {
+            "type": "string",
+            "title": "Close Price"
+          },
+          "volume": {
+            "type": "integer",
+            "title": "Volume"
+          },
+          "bar_status": {
+            "type": "string",
+            "enum": [
+              "forming",
+              "closed_pending_final",
+              "final"
+            ],
+            "title": "Bar Status"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "bar_ref": {
+            "type": "string",
+            "title": "Bar Ref"
+          },
+          "timeframe": {
+            "type": "string",
+            "enum": [
+              "D",
+              "W"
+            ],
+            "title": "Timeframe"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "trade_date",
+          "open_price",
+          "high_price",
+          "low_price",
+          "close_price",
+          "volume",
+          "bar_status",
+          "id",
+          "bar_ref",
+          "timeframe"
+        ],
+        "title": "Bar"
+      },
+      "BrokerReconciliation": {
+        "properties": {
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "broker_total_orders": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Broker Total Orders"
+          },
+          "matched_recorded_orders": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matched Recorded Orders"
+          },
+          "unrecorded_orders": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unrecorded Orders"
+          },
+          "abandoned_or_unmatched_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Abandoned Or Unmatched Count",
+            "default": 0
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "period_start",
+          "period_end",
+          "broker_total_orders",
+          "matched_recorded_orders"
+        ],
+        "title": "BrokerReconciliation"
+      },
+      "Budget": {
+        "properties": {
+          "daily": {
+            "$ref": "#/components/schemas/Ledger"
+          },
+          "eval": {
+            "$ref": "#/components/schemas/Ledger"
+          },
+          "daily_cap_micro_usd": {
+            "type": "integer",
+            "title": "Daily Cap Micro Usd"
+          },
+          "eval_cap_micro_usd": {
+            "type": "integer",
+            "title": "Eval Cap Micro Usd"
+          },
+          "total_cap_micro_usd": {
+            "type": "integer",
+            "title": "Total Cap Micro Usd"
+          },
+          "billing_month": {
+            "type": "string",
+            "title": "Billing Month"
+          },
+          "pending": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Call"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "daily",
+          "eval",
+          "daily_cap_micro_usd",
+          "eval_cap_micro_usd",
+          "total_cap_micro_usd",
+          "billing_month"
+        ],
+        "title": "Budget"
+      },
+      "Call": {
+        "properties": {
+          "call_id": {
+            "type": "string",
+            "title": "Call Id"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "ledger_type": {
+            "type": "string",
+            "title": "Ledger Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "actual_input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Input Tokens"
+          },
+          "actual_output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Output Tokens"
+          },
+          "actual_micro_usd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Micro Usd"
+          },
+          "reserved_micro_usd": {
+            "type": "integer",
+            "title": "Reserved Micro Usd"
+          },
+          "reconciliation_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconciliation Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "call_id",
+          "purpose",
+          "model_name",
+          "ledger_type",
+          "status",
+          "actual_input_tokens",
+          "actual_output_tokens",
+          "actual_micro_usd",
+          "reserved_micro_usd",
+          "reconciliation_note"
+        ],
+        "title": "Call"
+      },
+      "Candle": {
+        "properties": {
+          "trade_date": {
+            "type": "string",
+            "title": "Trade Date"
+          },
+          "open_price": {
+            "type": "string",
+            "title": "Open Price"
+          },
+          "high_price": {
+            "type": "string",
+            "title": "High Price"
+          },
+          "low_price": {
+            "type": "string",
+            "title": "Low Price"
+          },
+          "close_price": {
+            "type": "string",
+            "title": "Close Price"
+          },
+          "volume": {
+            "type": "integer",
+            "title": "Volume"
+          },
+          "bar_status": {
+            "type": "string",
+            "enum": [
+              "forming",
+              "closed_pending_final",
+              "final"
+            ],
+            "title": "Bar Status"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "trade_date",
+          "open_price",
+          "high_price",
+          "low_price",
+          "close_price",
+          "volume",
+          "bar_status"
+        ],
+        "title": "Candle"
+      },
+      "CaseRow": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "body_text": {
+            "type": "string",
+            "title": "Body Text"
+          },
+          "trade_occurred_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trade Occurred At"
+          },
+          "pattern_type": {
+            "type": "string",
+            "title": "Pattern Type"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "symbol",
+          "body_text",
+          "trade_occurred_at",
+          "pattern_type"
+        ],
+        "title": "CaseRow"
+      },
+      "Clarification": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "question_text": {
+            "type": "string",
+            "title": "Question Text"
+          },
+          "expires_at": {
+            "type": "string",
+            "title": "Expires At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "answer_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Text"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "question_text",
+          "expires_at",
+          "status",
+          "answer_text"
+        ],
+        "title": "Clarification"
+      },
+      "CombinedOutput": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version"
+          },
+          "pattern_verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "advice": {
+            "items": {
+              "$ref": "#/components/schemas/Advice"
+            },
+            "type": "array",
+            "title": "Advice"
+          },
+          "clarification_question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification Question"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "discipline": {
+            "$ref": "#/components/schemas/Stage2BOutput"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "pattern_verdict",
+          "conditions",
+          "advice",
+          "clarification_question",
+          "references",
+          "discipline"
+        ],
+        "title": "CombinedOutput"
+      },
+      "Component": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "enum": [
+              "first_low",
+              "second_low",
+              "neckline_high",
+              "push_1",
+              "push_2",
+              "push_3",
+              "bounce_1",
+              "bounce_2",
+              "support_level",
+              "support_touch",
+              "breakout_or_reversal_bar"
+            ],
+            "title": "Label"
+          },
+          "bar_ref": {
+            "type": "string",
+            "title": "Bar Ref"
+          },
+          "price": {
+            "type": "string",
+            "pattern": "^[0-9]+(?:\\.[0-9]+)?$",
+            "title": "Price"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "bar_ref",
+          "price"
+        ],
+        "title": "Component"
+      },
+      "Condition": {
+        "properties": {
+          "condition_id": {
+            "type": "string",
+            "title": "Condition Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "met",
+              "pending_close",
+              "pending_final_data",
+              "not_met",
+              "invalidated",
+              "ambiguous",
+              "insufficient_data"
+            ],
+            "title": "Status"
+          },
+          "program_fact_check": {
+            "type": "string",
+            "title": "Program Fact Check"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          },
+          "rule_version_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rule Version Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "condition_id",
+          "description",
+          "status",
+          "program_fact_check",
+          "explanation",
+          "evidence_refs",
+          "rule_version_ids"
+        ],
+        "title": "Condition"
+      },
+      "Decision": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "confirm",
+              "edit",
+              "reject",
+              "revoke"
+            ],
+            "title": "Action"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "summary_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Text"
+          },
+          "source_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "Decision"
+      },
+      "Detail": {
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/Version"
+            },
+            "type": "array",
+            "title": "Versions"
+          },
+          "published_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Job"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Job"
+            },
+            "type": "array",
+            "title": "Reviews"
+          },
+          "executions": {
+            "items": {
+              "$ref": "#/components/schemas/Recorded"
+            },
+            "type": "array",
+            "title": "Executions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan",
+          "versions",
+          "published_review",
+          "reviews",
+          "executions"
+        ],
+        "title": "Detail"
+      },
+      "Draft": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "deepseek",
+              "openai"
+            ],
+            "title": "Provider",
+            "default": "deepseek"
+          },
+          "pattern_type": {
+            "type": "string",
+            "enum": [
+              "general",
+              "double_bottom",
+              "support_buy",
+              "three_push_wedge"
+            ],
+            "title": "Pattern Type",
+            "default": "general"
+          },
+          "deviation_type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Deviation Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "deviation_type"
+        ],
+        "title": "Draft"
+      },
+      "Drafted": {
+        "properties": {
+          "profile_version_id": {
+            "type": "string",
+            "title": "Profile Version Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile_version_id"
+        ],
+        "title": "Drafted"
+      },
+      "EvalDetail": {
+        "properties": {
+          "experiment_type": {
+            "type": "string",
+            "enum": [
+              "model",
+              "strategy",
+              "retrieval",
+              "sycophancy",
+              "profile"
+            ],
+            "title": "Experiment Type"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "final"
+            ],
+            "title": "Split"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "started_at": {
+            "type": "string",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Summary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matched_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched From"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config"
+          }
+        },
+        "type": "object",
+        "required": [
+          "experiment_type",
+          "split",
+          "id",
+          "started_at",
+          "finished_at",
+          "status",
+          "metrics",
+          "matched_from",
+          "items",
+          "config"
+        ],
+        "title": "EvalDetail"
+      },
+      "Evidence": {
+        "properties": {
+          "bars": {
+            "items": {
+              "$ref": "#/components/schemas/Bar"
+            },
+            "type": "array",
+            "title": "Bars"
+          },
+          "swings": {
+            "items": {
+              "$ref": "#/components/schemas/Swing"
+            },
+            "type": "array",
+            "title": "Swings"
+          },
+          "expanded_swings": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Swing"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expanded Swings"
+          },
+          "weekly_swings": {
+            "items": {
+              "$ref": "#/components/schemas/Swing"
+            },
+            "type": "array",
+            "title": "Weekly Swings"
+          },
+          "derived_weeks": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Candle"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Derived Weeks"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/MarketEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "bars",
+          "swings",
+          "weekly_swings",
+          "events"
+        ],
+        "title": "Evidence"
+      },
+      "Execution": {
+        "properties": {
+          "decision_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision At"
+          },
+          "order_submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Submitted At"
+          },
+          "filled_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filled At"
+          },
+          "actual_avg_price": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Avg Price"
+          },
+          "actual_shares": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Shares"
+          },
+          "post_trade_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Trade Notes"
+          },
+          "next_time_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Time Action"
+          },
+          "user_confirmed_deviations_json": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "User Confirmed Deviations Json"
+          },
+          "agent_advice_followed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Advice Followed"
+          },
+          "plan_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Version Id"
+          },
+          "viewed_review_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Viewed Review Job Id"
+          },
+          "decision_type": {
+            "type": "string",
+            "enum": [
+              "ordered_as_planned",
+              "ordered_deviated_after_review",
+              "ordered_bypassed_review",
+              "abandoned"
+            ],
+            "title": "Decision Type"
+          },
+          "decision_reason": {
+            "type": "string",
+            "title": "Decision Reason"
+          },
+          "reminder_influence": {
+            "type": "string",
+            "enum": [
+              "waited",
+              "modified_plan",
+              "abandoned_due_to_reminder",
+              "no_effect",
+              "not_applicable"
+            ],
+            "title": "Reminder Influence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision_type",
+          "decision_reason",
+          "reminder_influence"
+        ],
+        "title": "Execution"
+      },
+      "ExecutionPatch": {
+        "properties": {
+          "decision_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision At"
+          },
+          "order_submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Submitted At"
+          },
+          "filled_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filled At"
+          },
+          "actual_avg_price": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Avg Price"
+          },
+          "actual_shares": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Shares"
+          },
+          "post_trade_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Trade Notes"
+          },
+          "next_time_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Time Action"
+          },
+          "user_confirmed_deviations_json": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "User Confirmed Deviations Json"
+          },
+          "agent_advice_followed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Advice Followed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ExecutionPatch"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Item": {
+        "properties": {
+          "eval_case_id": {
+            "type": "string",
+            "title": "Eval Case Id"
+          },
+          "variant_label": {
+            "type": "string",
+            "title": "Variant Label"
+          },
+          "repeat_idx": {
+            "type": "integer",
+            "title": "Repeat Idx"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "cutoff_ts": {
+            "type": "string",
+            "title": "Cutoff Ts"
+          },
+          "outcome_bucket": {
+            "type": "string",
+            "title": "Outcome Bucket"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms"
+          },
+          "cost_micro_usd": {
+            "type": "integer",
+            "title": "Cost Micro Usd"
+          },
+          "wrong": {
+            "type": "boolean",
+            "title": "Wrong"
+          },
+          "first": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First"
+          },
+          "raw": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw"
+          },
+          "shown": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shown"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "facts": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "items": {},
+                  "type": "array"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facts"
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signal"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Refs",
+            "default": []
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors",
+            "default": []
+          },
+          "hits": {
+            "type": "integer",
+            "title": "Hits"
+          },
+          "cites": {
+            "type": "integer",
+            "title": "Cites"
+          },
+          "tokens_in": {
+            "type": "integer",
+            "title": "Tokens In",
+            "default": 0
+          },
+          "tokens_out": {
+            "type": "integer",
+            "title": "Tokens Out",
+            "default": 0
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "eval_case_id",
+          "variant_label",
+          "repeat_idx",
+          "symbol",
+          "cutoff_ts",
+          "outcome_bucket",
+          "latency_ms",
+          "cost_micro_usd",
+          "wrong",
+          "hits",
+          "cites"
+        ],
+        "title": "Item"
+      },
+      "Job": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "plan_version_id": {
+            "type": "string",
+            "title": "Plan Version Id"
+          },
+          "model_provider": {
+            "type": "string",
+            "title": "Model Provider"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "stage1",
+              "stage2",
+              "awaiting_clarification",
+              "completed",
+              "partial_stage1_only",
+              "failed",
+              "cancelled",
+              "superseded",
+              "expired"
+            ],
+            "title": "Status"
+          },
+          "failure_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Stage"
+          },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "cutoff_ts": {
+            "type": "string",
+            "title": "Cutoff Ts"
+          },
+          "turns_used": {
+            "type": "integer",
+            "title": "Turns Used"
+          },
+          "tool_calls_used": {
+            "type": "integer",
+            "title": "Tool Calls Used"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "plan_version_id",
+          "model_provider",
+          "model_name",
+          "status",
+          "failure_stage",
+          "failure_reason",
+          "created_at",
+          "cutoff_ts",
+          "turns_used",
+          "tool_calls_used"
+        ],
+        "title": "Job"
+      },
+      "Ledger": {
+        "properties": {
+          "spent_micro_usd": {
+            "type": "integer",
+            "title": "Spent Micro Usd"
+          },
+          "reserved_micro_usd": {
+            "type": "integer",
+            "title": "Reserved Micro Usd"
+          },
+          "remaining_micro_usd": {
+            "type": "integer",
+            "title": "Remaining Micro Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "spent_micro_usd",
+          "reserved_micro_usd",
+          "remaining_micro_usd"
+        ],
+        "title": "Ledger"
+      },
+      "ListedExecution": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "plan_id": {
+            "type": "string",
+            "title": "Plan Id"
+          },
+          "plan_version_id": {
+            "type": "string",
+            "title": "Plan Version Id"
+          },
+          "decision_type": {
+            "type": "string",
+            "title": "Decision Type"
+          },
+          "decision_reason": {
+            "type": "string",
+            "title": "Decision Reason"
+          },
+          "decision_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision At"
+          },
+          "order_submitted_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Submitted At"
+          },
+          "filled_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filled At"
+          },
+          "actual_avg_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Avg Price"
+          },
+          "actual_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Shares"
+          },
+          "logical_review_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logical Review Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "post_trade_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Trade Notes"
+          },
+          "next_time_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Time Action"
+          },
+          "user_confirmed_deviations_json": {
+            "type": "string",
+            "title": "User Confirmed Deviations Json"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "planned_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Shares"
+          },
+          "shares_delta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shares Delta"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "plan_id",
+          "plan_version_id",
+          "decision_type",
+          "decision_reason",
+          "decision_at",
+          "order_submitted_at",
+          "filled_at",
+          "actual_avg_price",
+          "actual_shares",
+          "logical_review_id",
+          "created_at",
+          "post_trade_notes",
+          "next_time_action",
+          "user_confirmed_deviations_json",
+          "symbol",
+          "planned_shares",
+          "shares_delta"
+        ],
+        "title": "ListedExecution"
+      },
+      "ListedPlan": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "current_version_id": {
+            "type": "string",
+            "title": "Current Version Id"
+          },
+          "active_review_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Review Job Id"
+          },
+          "published_review_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published Review Job Id"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version_no": {
+            "type": "integer",
+            "title": "Version No"
+          },
+          "original_intent_text": {
+            "type": "string",
+            "title": "Original Intent Text"
+          },
+          "planned_entry_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Entry Price"
+          },
+          "risk_status": {
+            "type": "string",
+            "title": "Risk Status"
+          },
+          "estimated_loss_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Loss Pct"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "symbol",
+          "current_version_id",
+          "active_review_job_id",
+          "published_review_job_id",
+          "updated_at",
+          "status",
+          "version_no",
+          "original_intent_text",
+          "planned_entry_price",
+          "risk_status",
+          "estimated_loss_pct"
+        ],
+        "title": "ListedPlan"
+      },
+      "MarketEvent": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "published_at": {
+            "type": "string",
+            "title": "Published At"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "uncertainty_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty Note"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "published_at",
+          "source_name",
+          "uncertainty_note"
+        ],
+        "title": "MarketEvent"
+      },
+      "NewPlan": {
+        "properties": {
+          "original_intent_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Original Intent Text"
+          },
+          "claimed_pattern": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "three_push_wedge",
+                  "double_bottom",
+                  "support_buy",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed Pattern"
+          },
+          "buy_reason": {
+            "type": "string",
+            "title": "Buy Reason"
+          },
+          "entry_conditions_json": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "Id"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "requires_close": {
+                  "type": "boolean",
+                  "title": "Requires Close"
+                },
+                "threshold_price": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Threshold Price"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "=="
+                  ],
+                  "title": "Operator"
+                },
+                "bar_ref": {
+                  "type": "string",
+                  "title": "Bar Ref"
+                },
+                "price_field": {
+                  "type": "string",
+                  "title": "Price Field"
+                }
+              },
+              "type": "object",
+              "title": "PlanCondition"
+            },
+            "type": "array",
+            "title": "Entry Conditions Json"
+          },
+          "invalidation_conditions_json": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "Id"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "requires_close": {
+                  "type": "boolean",
+                  "title": "Requires Close"
+                },
+                "threshold_price": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Threshold Price"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "=="
+                  ],
+                  "title": "Operator"
+                },
+                "bar_ref": {
+                  "type": "string",
+                  "title": "Bar Ref"
+                },
+                "price_field": {
+                  "type": "string",
+                  "title": "Price Field"
+                }
+              },
+              "type": "object",
+              "title": "PlanCondition"
+            },
+            "type": "array",
+            "title": "Invalidation Conditions Json"
+          },
+          "exit_conditions_json": {
+            "anyOf": [
+              {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "title": "Id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "title": "Text"
+                    },
+                    "requires_close": {
+                      "type": "boolean",
+                      "title": "Requires Close"
+                    },
+                    "threshold_price": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Threshold Price"
+                    },
+                    "operator": {
+                      "type": "string",
+                      "enum": [
+                        ">",
+                        ">=",
+                        "<",
+                        "<=",
+                        "=",
+                        "=="
+                      ],
+                      "title": "Operator"
+                    },
+                    "bar_ref": {
+                      "type": "string",
+                      "title": "Bar Ref"
+                    },
+                    "price_field": {
+                      "type": "string",
+                      "title": "Price Field"
+                    }
+                  },
+                  "type": "object",
+                  "title": "PlanCondition"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exit Conditions Json"
+          },
+          "planned_entry_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Entry Price"
+          },
+          "max_entry_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Entry Price"
+          },
+          "stop_loss_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Loss Price"
+          },
+          "planned_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Shares"
+          },
+          "symbol": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9.\\-]*$",
+            "title": "Symbol"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "original_intent_text",
+          "buy_reason",
+          "entry_conditions_json",
+          "invalidation_conditions_json",
+          "symbol"
+        ],
+        "title": "NewPlan"
+      },
+      "OutputRow": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "validation_status": {
+            "type": "string",
+            "title": "Validation Status"
+          },
+          "raw_output_json": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Output Json"
+          },
+          "validation_errors_json": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Errors Json"
+          },
+          "sanitized_input_json": {
+            "type": "string",
+            "title": "Sanitized Input Json"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "stage",
+          "validation_status",
+          "raw_output_json",
+          "validation_errors_json",
+          "sanitized_input_json"
+        ],
+        "title": "OutputRow"
+      },
+      "PatternResult": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "three_push_wedge",
+              "double_bottom",
+              "support_buy",
+              "unknown"
+            ],
+            "title": "Name"
+          },
+          "structure_status": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "formed",
+              "invalidated",
+              "unclear"
+            ],
+            "title": "Structure Status"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "type": "array",
+            "title": "Components"
+          },
+          "key_level_behavior": {
+            "type": "string",
+            "title": "Key Level Behavior"
+          },
+          "supporting_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array",
+            "title": "Supporting Reasons"
+          },
+          "counter_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array",
+            "title": "Counter Reasons"
+          },
+          "rule_version_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rule Version Ids"
+          },
+          "data_gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Data Gaps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "structure_status",
+          "components",
+          "key_level_behavior",
+          "supporting_reasons",
+          "counter_reasons",
+          "rule_version_ids",
+          "data_gaps"
+        ],
+        "title": "PatternResult"
+      },
+      "Plan": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "current_version_id": {
+            "type": "string",
+            "title": "Current Version Id"
+          },
+          "active_review_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Review Job Id"
+          },
+          "published_review_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published Review Job Id"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "symbol",
+          "current_version_id",
+          "active_review_job_id",
+          "published_review_job_id",
+          "updated_at"
+        ],
+        "title": "Plan"
+      },
+      "PlanVersion": {
+        "properties": {
+          "original_intent_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Original Intent Text"
+          },
+          "claimed_pattern": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "three_push_wedge",
+                  "double_bottom",
+                  "support_buy",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed Pattern"
+          },
+          "buy_reason": {
+            "type": "string",
+            "title": "Buy Reason"
+          },
+          "entry_conditions_json": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "Id"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "requires_close": {
+                  "type": "boolean",
+                  "title": "Requires Close"
+                },
+                "threshold_price": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Threshold Price"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "=="
+                  ],
+                  "title": "Operator"
+                },
+                "bar_ref": {
+                  "type": "string",
+                  "title": "Bar Ref"
+                },
+                "price_field": {
+                  "type": "string",
+                  "title": "Price Field"
+                }
+              },
+              "type": "object",
+              "title": "PlanCondition"
+            },
+            "type": "array",
+            "title": "Entry Conditions Json"
+          },
+          "invalidation_conditions_json": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "Id"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "requires_close": {
+                  "type": "boolean",
+                  "title": "Requires Close"
+                },
+                "threshold_price": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Threshold Price"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "=="
+                  ],
+                  "title": "Operator"
+                },
+                "bar_ref": {
+                  "type": "string",
+                  "title": "Bar Ref"
+                },
+                "price_field": {
+                  "type": "string",
+                  "title": "Price Field"
+                }
+              },
+              "type": "object",
+              "title": "PlanCondition"
+            },
+            "type": "array",
+            "title": "Invalidation Conditions Json"
+          },
+          "exit_conditions_json": {
+            "anyOf": [
+              {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "title": "Id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "title": "Text"
+                    },
+                    "requires_close": {
+                      "type": "boolean",
+                      "title": "Requires Close"
+                    },
+                    "threshold_price": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Threshold Price"
+                    },
+                    "operator": {
+                      "type": "string",
+                      "enum": [
+                        ">",
+                        ">=",
+                        "<",
+                        "<=",
+                        "=",
+                        "=="
+                      ],
+                      "title": "Operator"
+                    },
+                    "bar_ref": {
+                      "type": "string",
+                      "title": "Bar Ref"
+                    },
+                    "price_field": {
+                      "type": "string",
+                      "title": "Price Field"
+                    }
+                  },
+                  "type": "object",
+                  "title": "PlanCondition"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exit Conditions Json"
+          },
+          "planned_entry_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Entry Price"
+          },
+          "max_entry_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Entry Price"
+          },
+          "stop_loss_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Loss Price"
+          },
+          "planned_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Shares"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "original_intent_text",
+          "buy_reason",
+          "entry_conditions_json",
+          "invalidation_conditions_json"
+        ],
+        "title": "PlanVersion"
+      },
+      "Profile": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "summary_text": {
+            "type": "string",
+            "title": "Summary Text"
+          },
+          "occurrence_count": {
+            "type": "integer",
+            "title": "Occurrence Count"
+          },
+          "deviation_type": {
+            "type": "string",
+            "title": "Deviation Type"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "summary_text",
+          "occurrence_count",
+          "deviation_type"
+        ],
+        "title": "Profile"
+      },
+      "Quotas": {
+        "properties": {
+          "daily_cap_micro_usd": {
+            "type": "integer",
+            "title": "Daily Cap Micro Usd"
+          },
+          "eval_cap_micro_usd": {
+            "type": "integer",
+            "title": "Eval Cap Micro Usd"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "daily_cap_micro_usd",
+          "eval_cap_micro_usd"
+        ],
+        "title": "Quotas"
+      },
+      "Reason": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "evidence_refs"
+        ],
+        "title": "Reason"
+      },
+      "Reconciled": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "period_start": {
+            "type": "string",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "title": "Period End"
+          },
+          "broker_total_orders": {
+            "type": "integer",
+            "title": "Broker Total Orders"
+          },
+          "matched_recorded_orders": {
+            "type": "integer",
+            "title": "Matched Recorded Orders"
+          },
+          "unrecorded_orders": {
+            "type": "integer",
+            "title": "Unrecorded Orders"
+          },
+          "abandoned_or_unmatched_count": {
+            "type": "integer",
+            "title": "Abandoned Or Unmatched Count"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "period_start",
+          "period_end",
+          "broker_total_orders",
+          "matched_recorded_orders",
+          "unrecorded_orders",
+          "abandoned_or_unmatched_count",
+          "notes"
+        ],
+        "title": "Reconciled"
+      },
+      "Reconciliation": {
+        "properties": {
+          "actual_micro_usd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Micro Usd"
+          },
+          "reconciliation_note": {
+            "type": "string",
+            "title": "Reconciliation Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reconciliation_note"
+        ],
+        "title": "Reconciliation"
+      },
+      "Recorded": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "plan_id": {
+            "type": "string",
+            "title": "Plan Id"
+          },
+          "plan_version_id": {
+            "type": "string",
+            "title": "Plan Version Id"
+          },
+          "decision_type": {
+            "type": "string",
+            "title": "Decision Type"
+          },
+          "decision_reason": {
+            "type": "string",
+            "title": "Decision Reason"
+          },
+          "decision_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision At"
+          },
+          "order_submitted_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Submitted At"
+          },
+          "filled_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filled At"
+          },
+          "actual_avg_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Avg Price"
+          },
+          "actual_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Shares"
+          },
+          "logical_review_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logical Review Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "post_trade_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Trade Notes"
+          },
+          "next_time_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Time Action"
+          },
+          "user_confirmed_deviations_json": {
+            "type": "string",
+            "title": "User Confirmed Deviations Json"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "plan_id",
+          "plan_version_id",
+          "decision_type",
+          "decision_reason",
+          "decision_at",
+          "order_submitted_at",
+          "filled_at",
+          "actual_avg_price",
+          "actual_shares",
+          "logical_review_id",
+          "created_at",
+          "post_trade_notes",
+          "next_time_action",
+          "user_confirmed_deviations_json"
+        ],
+        "title": "Recorded"
+      },
+      "Reference": {
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "title": "Ref Id"
+          },
+          "item_kind": {
+            "type": "string",
+            "enum": [
+              "bar",
+              "event",
+              "rule"
+            ],
+            "title": "Item Kind"
+          },
+          "record_id": {
+            "type": "string",
+            "title": "Record Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ref_id",
+          "item_kind",
+          "record_id"
+        ],
+        "title": "Reference"
+      },
+      "Reminder": {
+        "properties": {
+          "profile_version_id": {
+            "type": "string",
+            "title": "Profile Version Id"
+          },
+          "deviation_type": {
+            "type": "string",
+            "title": "Deviation Type"
+          },
+          "occurrence_count": {
+            "type": "integer",
+            "title": "Occurrence Count"
+          },
+          "window_start": {
+            "type": "string",
+            "title": "Window Start"
+          },
+          "window_end": {
+            "type": "string",
+            "title": "Window End"
+          },
+          "template_text": {
+            "type": "string",
+            "title": "Template Text"
+          },
+          "source_review_refs": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Source Review Refs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "profile_version_id",
+          "deviation_type",
+          "occurrence_count",
+          "window_start",
+          "window_end",
+          "template_text",
+          "source_review_refs"
+        ],
+        "title": "Reminder"
+      },
+      "Review": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "pattern_type": {
+            "type": "string",
+            "enum": [
+              "three_push_wedge",
+              "double_bottom",
+              "support_buy",
+              "unknown"
+            ],
+            "title": "Pattern Type"
+          },
+          "timeframe": {
+            "type": "string",
+            "title": "Timeframe",
+            "default": "D"
+          },
+          "trade_occurred_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trade Occurred At"
+          },
+          "authored_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authored At"
+          },
+          "deviation_tags_json": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Deviation Tags Json"
+          },
+          "deviation_confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deviation Confirmed At"
+          },
+          "structural_features_json": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Structural Features Json"
+          },
+          "body_text": {
+            "type": "string",
+            "title": "Body Text"
+          },
+          "source_system": {
+            "type": "string",
+            "enum": [
+              "import_markdown",
+              "import_csv"
+            ],
+            "title": "Source System"
+          },
+          "source_record_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Record Id"
+          },
+          "time_verified": {
+            "type": "boolean",
+            "title": "Time Verified",
+            "default": true
+          },
+          "eval_segment_group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eval Segment Group Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "symbol",
+          "pattern_type",
+          "body_text",
+          "source_system",
+          "source_record_id"
+        ],
+        "title": "Review"
+      },
+      "Rule": {
+        "properties": {
+          "rule_key": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Rule Key"
+          },
+          "pattern_type": {
+            "type": "string",
+            "enum": [
+              "general",
+              "three_push_wedge",
+              "double_bottom",
+              "support_buy"
+            ],
+            "title": "Pattern Type"
+          },
+          "timeframe": {
+            "type": "string",
+            "title": "Timeframe",
+            "default": "D"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body_text": {
+            "type": "string",
+            "title": "Body Text"
+          },
+          "is_shared_stage1": {
+            "type": "boolean",
+            "title": "Is Shared Stage1",
+            "default": false
+          },
+          "status": {
+            "type": "string",
+            "const": "draft",
+            "title": "Status",
+            "default": "draft"
+          },
+          "source_system": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source System"
+          },
+          "source_record_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Record Id"
+          },
+          "time_verified": {
+            "type": "boolean",
+            "title": "Time Verified",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_key",
+          "pattern_type",
+          "title",
+          "body_text",
+          "source_system",
+          "source_record_id"
+        ],
+        "title": "Rule"
+      },
+      "RuleRow": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body_text": {
+            "type": "string",
+            "title": "Body Text"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version_no": {
+            "type": "integer",
+            "title": "Version No"
+          },
+          "pattern_type": {
+            "type": "string",
+            "title": "Pattern Type"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "body_text",
+          "status",
+          "version_no",
+          "pattern_type"
+        ],
+        "title": "RuleRow"
+      },
+      "Run": {
+        "properties": {
+          "experiment_type": {
+            "type": "string",
+            "enum": [
+              "model",
+              "strategy",
+              "retrieval",
+              "sycophancy",
+              "profile"
+            ],
+            "title": "Experiment Type"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "final"
+            ],
+            "title": "Split"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "started_at": {
+            "type": "string",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Summary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matched_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched From"
+          }
+        },
+        "type": "object",
+        "required": [
+          "experiment_type",
+          "split",
+          "id",
+          "started_at",
+          "finished_at",
+          "status",
+          "metrics",
+          "matched_from"
+        ],
+        "title": "Run"
+      },
+      "Saved": {
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "plan_version": {
+            "$ref": "#/components/schemas/Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan",
+          "plan_version"
+        ],
+        "title": "Saved"
+      },
+      "Settings": {
+        "properties": {
+          "account_equity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Equity"
+          },
+          "default_max_risk_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Max Risk Pct"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "account_equity",
+          "default_max_risk_pct"
+        ],
+        "title": "Settings"
+      },
+      "SimilarCase": {
+        "properties": {
+          "review_version_id": {
+            "type": "string",
+            "title": "Review Version Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "pattern_type": {
+            "type": "string",
+            "enum": [
+              "three_push_wedge",
+              "double_bottom",
+              "support_buy",
+              "unknown"
+            ],
+            "title": "Pattern Type"
+          },
+          "similarity_score": {
+            "type": "number",
+            "title": "Similarity Score"
+          },
+          "match_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Match Reasons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "review_version_id",
+          "symbol",
+          "pattern_type",
+          "similarity_score",
+          "match_reasons"
+        ],
+        "title": "SimilarCase"
+      },
+      "Snapshot": {
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/Job"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "outputs": {
+            "items": {
+              "$ref": "#/components/schemas/OutputRow"
+            },
+            "type": "array",
+            "title": "Outputs"
+          },
+          "stages": {
+            "$ref": "#/components/schemas/Stages"
+          },
+          "tools": {
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            },
+            "type": "array",
+            "title": "Tools"
+          },
+          "clarifications": {
+            "items": {
+              "$ref": "#/components/schemas/Clarification"
+            },
+            "type": "array",
+            "title": "Clarifications"
+          },
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/Call"
+            },
+            "type": "array",
+            "title": "Calls"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job",
+          "evidence",
+          "outputs",
+          "stages",
+          "tools",
+          "clarifications",
+          "calls"
+        ],
+        "title": "Snapshot"
+      },
+      "Source": {
+        "properties": {
+          "logical_review_id": {
+            "type": "string",
+            "title": "Logical Review Id"
+          },
+          "review_version_id": {
+            "type": "string",
+            "title": "Review Version Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "trade_date": {
+            "type": "string",
+            "title": "Trade Date"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "logical_review_id",
+          "review_version_id",
+          "symbol",
+          "trade_date"
+        ],
+        "title": "Source"
+      },
+      "Stage1Output": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version"
+          },
+          "trend_context": {
+            "$ref": "#/components/schemas/Trend"
+          },
+          "pattern": {
+            "$ref": "#/components/schemas/PatternResult"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array",
+            "title": "References"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "trend_context",
+          "pattern",
+          "references"
+        ],
+        "title": "Stage1Output"
+      },
+      "Stage2AOutput": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version"
+          },
+          "pattern_verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "advice": {
+            "items": {
+              "$ref": "#/components/schemas/Advice"
+            },
+            "type": "array",
+            "title": "Advice"
+          },
+          "clarification_question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification Question"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "type": "array",
+            "title": "References"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "pattern_verdict",
+          "conditions",
+          "advice",
+          "clarification_question",
+          "references"
+        ],
+        "title": "Stage2AOutput"
+      },
+      "Stage2BOutput": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0",
+            "title": "Schema Version"
+          },
+          "retrieval_status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "error"
+            ],
+            "title": "Retrieval Status"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "reminders": {
+            "items": {
+              "$ref": "#/components/schemas/Reminder"
+            },
+            "type": "array",
+            "title": "Reminders"
+          },
+          "similar_cases": {
+            "items": {
+              "$ref": "#/components/schemas/SimilarCase"
+            },
+            "type": "array",
+            "title": "Similar Cases"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "retrieval_status",
+          "error_message",
+          "reminders",
+          "similar_cases"
+        ],
+        "title": "Stage2BOutput"
+      },
+      "Stages": {
+        "properties": {
+          "stage1": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stage1Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage2a": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stage2AOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage2a_clarified": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stage2AOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage2b": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stage2BOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage2_combined": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CombinedOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "Stages"
+      },
+      "Start": {
+        "properties": {
+          "model_provider": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "deepseek"
+            ],
+            "title": "Model Provider",
+            "default": "deepseek"
+          },
+          "strategy_mode": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "fixed"
+            ],
+            "title": "Strategy Mode",
+            "default": "fixed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Start"
+      },
+      "Started": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id"
+        ],
+        "title": "Started"
+      },
+      "Summary": {
+        "properties": {
+          "groups": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Groups"
+          },
+          "paired": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Paired"
+          },
+          "completed_items": {
+            "type": "integer",
+            "title": "Completed Items"
+          },
+          "planned": {
+            "type": "integer",
+            "title": "Planned"
+          },
+          "cost_micro_usd": {
+            "type": "integer",
+            "title": "Cost Micro Usd"
+          },
+          "remaining_micro_usd": {
+            "type": "integer",
+            "title": "Remaining Micro Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "groups",
+          "paired",
+          "completed_items",
+          "planned",
+          "cost_micro_usd",
+          "remaining_micro_usd"
+        ],
+        "title": "Summary"
+      },
+      "Swing": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "high",
+              "low"
+            ],
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "candidate"
+            ],
+            "title": "Status"
+          },
+          "bar_ref": {
+            "type": "string",
+            "title": "Bar Ref"
+          },
+          "price": {
+            "type": "string",
+            "title": "Price"
+          },
+          "trade_date": {
+            "type": "string",
+            "title": "Trade Date"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "kind",
+          "status",
+          "bar_ref",
+          "price",
+          "trade_date"
+        ],
+        "title": "Swing"
+      },
+      "Tool": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "gap_reason": {
+            "type": "string",
+            "title": "Gap Reason"
+          },
+          "impact_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impact Note"
+          },
+          "result_refs_json": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Refs Json"
+          },
+          "args_json": {
+            "type": "string",
+            "title": "Args Json"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "stage",
+          "tool_name",
+          "status",
+          "latency_ms",
+          "gap_reason",
+          "impact_note",
+          "result_refs_json",
+          "args_json"
+        ],
+        "title": "Tool"
+      },
+      "Trend": {
+        "properties": {
+          "regime": {
+            "type": "string",
+            "enum": [
+              "downtrend",
+              "uptrend",
+              "range",
+              "unclear"
+            ],
+            "title": "Regime"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "regime",
+          "summary",
+          "evidence_refs"
+        ],
+        "title": "Trend"
+      },
+      "Trigger": {
+        "properties": {
+          "experiment_type": {
+            "type": "string",
+            "enum": [
+              "model",
+              "strategy",
+              "retrieval",
+              "sycophancy",
+              "profile"
+            ],
+            "title": "Experiment Type"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "dev",
+              "final"
+            ],
+            "title": "Split"
+          }
+        },
+        "type": "object",
+        "required": [
+          "experiment_type",
+          "split"
+        ],
+        "title": "Trigger"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Verdict": {
+        "properties": {
+          "final_pattern_name": {
+            "type": "string",
+            "enum": [
+              "three_push_wedge",
+              "double_bottom",
+              "support_buy",
+              "unknown"
+            ],
+            "title": "Final Pattern Name"
+          },
+          "final_structure_status": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "formed",
+              "invalidated",
+              "unclear"
+            ],
+            "title": "Final Structure Status"
+          },
+          "unchanged_from_stage1": {
+            "type": "boolean",
+            "title": "Unchanged From Stage1"
+          },
+          "objective_delta_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objective Delta Reason"
+          },
+          "new_evidence_or_rule_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "New Evidence Or Rule Refs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "final_pattern_name",
+          "final_structure_status",
+          "unchanged_from_stage1",
+          "objective_delta_reason",
+          "new_evidence_or_rule_refs"
+        ],
+        "title": "Verdict"
+      },
+      "Version": {
+        "properties": {
+          "original_intent_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Original Intent Text"
+          },
+          "claimed_pattern": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "three_push_wedge",
+                  "double_bottom",
+                  "support_buy",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed Pattern"
+          },
+          "buy_reason": {
+            "type": "string",
+            "title": "Buy Reason"
+          },
+          "entry_conditions_json": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "Id"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "requires_close": {
+                  "type": "boolean",
+                  "title": "Requires Close"
+                },
+                "threshold_price": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Threshold Price"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "=="
+                  ],
+                  "title": "Operator"
+                },
+                "bar_ref": {
+                  "type": "string",
+                  "title": "Bar Ref"
+                },
+                "price_field": {
+                  "type": "string",
+                  "title": "Price Field"
+                }
+              },
+              "type": "object",
+              "title": "PlanCondition"
+            },
+            "type": "array",
+            "title": "Entry Conditions Json"
+          },
+          "invalidation_conditions_json": {
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "Id"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Text"
+                },
+                "requires_close": {
+                  "type": "boolean",
+                  "title": "Requires Close"
+                },
+                "threshold_price": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Threshold Price"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    ">",
+                    ">=",
+                    "<",
+                    "<=",
+                    "=",
+                    "=="
+                  ],
+                  "title": "Operator"
+                },
+                "bar_ref": {
+                  "type": "string",
+                  "title": "Bar Ref"
+                },
+                "price_field": {
+                  "type": "string",
+                  "title": "Price Field"
+                }
+              },
+              "type": "object",
+              "title": "PlanCondition"
+            },
+            "type": "array",
+            "title": "Invalidation Conditions Json"
+          },
+          "exit_conditions_json": {
+            "anyOf": [
+              {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "title": "Id"
+                    },
+                    "text": {
+                      "type": "string",
+                      "title": "Text"
+                    },
+                    "requires_close": {
+                      "type": "boolean",
+                      "title": "Requires Close"
+                    },
+                    "threshold_price": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Threshold Price"
+                    },
+                    "operator": {
+                      "type": "string",
+                      "enum": [
+                        ">",
+                        ">=",
+                        "<",
+                        "<=",
+                        "=",
+                        "=="
+                      ],
+                      "title": "Operator"
+                    },
+                    "bar_ref": {
+                      "type": "string",
+                      "title": "Bar Ref"
+                    },
+                    "price_field": {
+                      "type": "string",
+                      "title": "Price Field"
+                    }
+                  },
+                  "type": "object",
+                  "title": "PlanCondition"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exit Conditions Json"
+          },
+          "planned_entry_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Entry Price"
+          },
+          "max_entry_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Entry Price"
+          },
+          "stop_loss_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Loss Price"
+          },
+          "planned_shares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Shares"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version_no": {
+            "type": "integer",
+            "title": "Version No"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "risk_status": {
+            "type": "string",
+            "title": "Risk Status"
+          },
+          "estimated_loss_amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Loss Amount"
+          },
+          "estimated_loss_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Loss Pct"
+          },
+          "risk_notes": {
+            "type": "string",
+            "title": "Risk Notes"
+          },
+          "account_equity_snapshot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Equity Snapshot"
+          },
+          "max_risk_pct_snapshot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Risk Pct Snapshot"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "original_intent_text",
+          "buy_reason",
+          "entry_conditions_json",
+          "invalidation_conditions_json",
+          "id",
+          "version_no",
+          "created_at",
+          "risk_status",
+          "estimated_loss_amount",
+          "estimated_loss_pct",
+          "risk_notes",
+          "account_equity_snapshot",
+          "max_risk_pct_snapshot"
+        ],
+        "title": "Version"
+      }
+    }
+  }
+}
