@@ -4,6 +4,7 @@ from decimal import Decimal, InvalidOperation
 from pydantic import ValidationError
 
 from app.domain.schemas import SCHEMAS
+from app.domain.structures import peak_between, recency
 
 OPS = {
     ">": operator.gt,
@@ -31,7 +32,7 @@ COMPONENT_ORDER = (
 )
 
 
-def index(evidence, rules):
+def index(evidence, rules, kb_chunks=()):
     # snapshot.read 和 job_rules 已按精确版本及运行模式复核，这里再按内容时间校验。
     m = evidence["manifest"]
     t = m["cutoff_ts"]
@@ -47,6 +48,7 @@ def index(evidence, rules):
             ):
                 refs[row.get("bar_ref", row["id"])] = (kind, row["id"])
     refs.update({r["id"]: ("rule", r["id"]) for r in rules})
+    refs.update({c["chunk_id"]: ("kb_chunk", c["content_hash"]) for c in kb_chunks})
     return refs
 
 
@@ -107,14 +109,46 @@ def price_fact(spec, bar):
     )
 
 
-def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_refs=()):
+def check_daily_anchors(pattern, components, bars, evidence):
+    daily = sorted((b for b in bars.values() if b["timeframe"] == "D"), key=lambda b: b["trade_date"])
+    neck = components.get("neckline_high")
+    if neck and neck["timeframe"] == "D":
+        price = next(x.price for x in pattern.components if x.label == "neckline_high")
+        bounds = [components.get(k) for k in ("first_low", "second_low")]
+        if all(b and b["timeframe"] == "D" for b in bounds):
+            peak = peak_between(daily, bounds[0]["trade_date"], bounds[1]["trade_date"])
+            if peak is None:
+                raise ValueError("components: neckline_high needs an interior daily bar")
+            high = Decimal(peak["high_price"])
+            if Decimal(price) != high or Decimal(neck["high_price"]) != high:
+                alias = next(i for i, b in enumerate(evidence["bars"]) if b["id"] == peak["id"])
+                raise ValueError(
+                    f"components: exact_neckline maximum between lows is {peak['bar_ref']} "
+                    f"price {peak['high_price']} record_id b{alias}. Correct neckline_high and references."
+                )
+        elif not Decimal(neck["low_price"]) <= Decimal(price) <= Decimal(neck["high_price"]):
+            raise ValueError(
+                f"components: {neck['bar_ref']} range {neck['low_price']}..{neck['high_price']}"
+            )
+    anchor = {"double_bottom": "second_low", "three_push_wedge": "push_3"}.get(pattern.name)
+    end = components.get(anchor)
+    if end and end["timeframe"] == "D" and pattern.structure_status in ("candidate", "formed"):
+        i = daily.index(end)
+        if recency(daily, i)[1]["recency_status"] == "stale_historical":
+            raise ValueError(
+                f"components: {anchor} {end['bar_ref']} is stale_historical. "
+                "Do not submit it as candidate or formed. Reassess the latest bars or use unclear."
+            )
+
+
+def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_refs=(), kb_chunks=()):
     try:
         out = SCHEMAS[stage].model_validate(raw)
     except ValidationError as exc:
         raise ValueError(str([(e["loc"], e["type"]) for e in exc.errors()][:8])) from None
     if stage == "stage2b":
         return out.model_dump()
-    refs = index(evidence, rules)
+    refs = index(evidence, rules, kb_chunks)
     bars = {b["bar_ref"]: b for b in evidence["bars"] if b["bar_ref"] in refs}
     for ref in out.references:
         if refs.get(ref.ref_id) != (ref.item_kind, ref.record_id):
@@ -134,6 +168,8 @@ def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_re
                     f"keep only ONE most representative bar for {part.label}"
                 )
             components[part.label] = bar
+            if part.label == "neckline_high" and bar["timeframe"] == "D":
+                continue  # Report the correct interval maximum before a generic range error.
             if not Decimal(bar["low_price"]) <= Decimal(part.price) <= Decimal(bar["high_price"]):
                 raise ValueError(f"components: {part.bar_ref} range {bar['low_price']}..{bar['high_price']}")
         for left, op, right in COMPONENT_ORDER:
@@ -148,11 +184,15 @@ def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_re
                     f"components: {left} trade_date ({a['trade_date']}) must be {order} "
                     f"{right} trade_date ({b['trade_date']}) (chronological date order only, NOT price)"
                 )
+        check_daily_anchors(out.pattern, components, bars, evidence)
     else:
         sections = [*out.conditions, *out.advice]
         rule_ids = [rid for item in out.conditions for rid in item.rule_version_ids]
     if any(r not in refs for s in sections for r in s.evidence_refs):
         raise ValueError("evidence_refs: unknown or outside cutoff")
+    cited = {ref.ref_id for ref in out.references if ref.item_kind == "kb_chunk"}
+    if any(refs[r][0] == "kb_chunk" and r not in cited for s in sections for r in s.evidence_refs):
+        raise ValueError("kb_chunk evidence requires a versioned reference")
     if any(refs.get(r) != ("rule", r) for r in rule_ids):
         raise ValueError("rule_version_ids: outside frozen rules")
     if stage != "stage1":
@@ -170,6 +210,8 @@ def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_re
             v.final_structure_status,
         )
         new = set(v.new_evidence_or_rule_refs)
+        if any(refs.get(r, (None,))[0] == "kb_chunk" for r in new):
+            raise ValueError("pattern_verdict: kb_chunk cannot provide new evidence")
         if not new <= refs.keys() - set(blind_refs) or (
             (changed or not v.unchanged_from_stage1) and (v.unchanged_from_stage1 or not new)
         ):

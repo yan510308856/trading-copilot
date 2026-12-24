@@ -19,7 +19,7 @@ def count_tokens(messages):
     return total
 
 
-def compact(system, context, evidence, history, *, critical=()):
+def compact(system, context, evidence, history, *, critical=(), kb_system=None):
     daily = [b for b in evidence["bars"] if b["timeframe"] == "D"]
     weekly = [b for b in evidence["bars"] if b["timeframe"] == "W"]
     if not daily:
@@ -32,6 +32,9 @@ def compact(system, context, evidence, history, *, critical=()):
     structured = len(daily) > limits["initial_daily_bars"] or bool(weekly)
     n = limits["recent_bars"] if structured else len(daily)
     folded = False
+    context = context.copy()
+    knowledge = list(context.pop("knowledge_cards", ()))
+    total_kb = len(knowledge)
     # bar_ref 在单一清单内唯一。短编号只用于传输，原始版本映射保存在审计输入中。
     aliases = {b["id"]: f"b{i}" for i, b in enumerate(evidence["bars"])}
     events = [
@@ -91,19 +94,30 @@ def compact(system, context, evidence, history, *, critical=()):
             card["record_ids"] = [aliases.get(r, r) for r in card.get("record_ids", [])]
             cards.append(card)
         data = context | {"market": market, "history": cards}
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": dump(data)}]
+        if knowledge:
+            data["knowledge_cards"] = knowledge
+        instruction = kb_system if knowledge and kb_system else system
+        messages = [{"role": "system", "content": instruction}, {"role": "user", "content": dump(data)}]
         size = count_tokens(messages)
-        if size >= limits["compression_threshold_tokens"] and not folded:
+        if not folded and (
+            size >= limits["compression_threshold_tokens"] or size > limits["max_input_tokens"]
+        ):
             folded = True
             continue
         if size <= limits["max_input_tokens"]:
-            return dict(
+            result = dict(
                 messages=messages,
                 estimated_input_tokens=size,
                 record_map={aliases[b["id"]]: b["id"] for b in evidence["bars"]},
                 kept=n,
                 folded=folded,
             )
+            if total_kb:
+                result.update(kb_kept=len(knowledge), kb_trimmed=total_kb - len(knowledge))
+            return result
+        if knowledge:
+            knowledge.pop()
+            continue
         if n <= limits["min_recent_bars"]:
             raise InputLimit("输入超限：无法同时保留关键拐点、反证与最近 K 线")
         n = min(n - 1, limits["recent_bars"])

@@ -4191,7 +4191,8 @@
             "enum": [
               "bar",
               "event",
-              "rule"
+              "rule",
+              "kb_chunk"
             ],
             "title": "Item Kind"
           },

@@ -88,6 +88,23 @@ const snapshot: S['Snapshot'] = {
 }
 
 describe('工作台', () => {
+  it('盲审知识卡引用以文本展示，只有行情引用触发图表定位', () => {
+    const jump = vi.fn()
+    const s: S['Snapshot'] = {
+      ...snapshot,
+      stages: {
+        stage1: {
+          ...snapshot.stages.stage1!,
+          references: [{ item_kind: 'kb_chunk', ref_id: 'PA-DB-004', record_id: 'a'.repeat(64) }],
+        },
+      },
+    }
+    render(<Results snapshot={s} version={version} jump={jump} />)
+    fireEvent.click(screen.getByText('PA-DB-004'))
+    expect(jump).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByText(ref))
+    expect(jump.mock.calls).toEqual([[ref]])
+  })
   it('正文中每个引用都能重复触发相应定位', () => {
     const jump = vi.fn()
     render(<Refs text={'证据 ' + ref + ' 对比 MSFT/W/2026-12-11'} jump={jump} />)

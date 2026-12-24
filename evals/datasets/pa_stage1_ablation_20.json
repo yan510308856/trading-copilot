@@ -1,0 +1,267 @@
+{
+  "source": "breakout_cases.json",
+  "source_hash": "9699441c2d7e68d65d08888da7b29dae57335ae1bb6c2e311727c25b7802259d",
+  "selection": "sorted symbols, first feasible pair by SHA-256 of ID pair, then order by window hash",
+  "cases": [
+    {
+      "id": "B10",
+      "symbol": "AMZN",
+      "cutoff_ts": "2025-10-14T20:00:00.000000Z",
+      "window_hash": "0a52464818b066b8d91d5fe927017a5f9683d59e73a4e8ca453a044a36fe91b1",
+      "stratum": "support_buy",
+      "oracle_ids": [
+        "PA-SB-009",
+        "PA-DB-003",
+        "PA-CP-003"
+      ],
+      "oracle_basis": "多次探至216附近，末日最低212.60后回到216上方"
+    },
+    {
+      "id": "B08",
+      "symbol": "MSFT",
+      "cutoff_ts": "2026-09-16T20:00:00.000000Z",
+      "window_hash": "1512f7e3bfc2444a68dfef455acaab512bf48c742a45f9a156dc9ede51b199c3",
+      "stratum": "double_bottom",
+      "oracle_ids": [
+        "PA-SB-001",
+        "PA-MC-002",
+        "PA-CP-003"
+      ],
+      "oracle_basis": "487.23接近486，反弹峰逐步降低"
+    },
+    {
+      "id": "B26",
+      "symbol": "MU",
+      "cutoff_ts": "2025-09-02T20:00:00.000000Z",
+      "window_hash": "18a796256b34089d2e1ed9cff5b4ffa5774d5319741789d6b0c8e1d3c7b692ff",
+      "stratum": "support_buy",
+      "oracle_ids": [
+        "PA-SB-017",
+        "PA-DB-002",
+        "PA-CP-012"
+      ],
+      "oracle_basis": "113.46至115.81抬高，末日再次下探收回"
+    },
+    {
+      "id": "B36",
+      "symbol": "RKLB",
+      "cutoff_ts": "2026-06-10T20:00:00.000000Z",
+      "window_hash": "2f69095a919156a9b3075cab1aca6d3981b88e8ae7bb7781363143a20ec683cc",
+      "stratum": "control",
+      "oracle_ids": [
+        "PA-MC-009",
+        "PA-MC-005",
+        "PA-CE-021"
+      ],
+      "oracle_basis": "冲高151后跌穿115.23，近期持续走弱"
+    },
+    {
+      "id": "B05",
+      "symbol": "MSFT",
+      "cutoff_ts": "2025-04-09T20:00:00.000000Z",
+      "window_hash": "61d3ff48b98fd8d26129d12ff916aace8572dac476fec0b39852a2579b836d96",
+      "stratum": "three_push_wedge",
+      "oracle_ids": [
+        "PA-WG-008",
+        "PA-SG-002",
+        "PA-CP-010"
+      ],
+      "oracle_basis": "382.80至367.24至344.79跌幅扩大，末根强收"
+    },
+    {
+      "id": "B38",
+      "symbol": "BRK.B",
+      "cutoff_ts": "2022-09-30T20:00:00.000000Z",
+      "window_hash": "6b7e48d7d3a4926ce47557dd149e1adad78f2394a28a99769b414a614fabe886",
+      "stratum": "three_push_wedge",
+      "oracle_ids": [
+        "PA-WG-002",
+        "PA-WG-015",
+        "PA-CP-006"
+      ],
+      "oracle_basis": "287.86至275.36至261.55等幅下移且反弹峰下降"
+    },
+    {
+      "id": "B16",
+      "symbol": "GOOGL",
+      "cutoff_ts": "2026-02-12T21:00:00.000000Z",
+      "window_hash": "73cda69b1784845aacf194f2e47eb55a2d6e84775b323ca67ad3b9b923ff6261",
+      "stratum": "control",
+      "oracle_ids": [
+        "PA-SB-001",
+        "PA-SB-015",
+        "PA-CE-002"
+      ],
+      "oracle_basis": "快跌回到306.46与310.33附近，需检验承接"
+    },
+    {
+      "id": "B20",
+      "symbol": "NVDA",
+      "cutoff_ts": "2026-07-13T20:00:00.000000Z",
+      "window_hash": "7830a639e2f2dc99c8a34351aa0d7d07b2d50fb21bd084756f8a58c1c47cfbcf",
+      "stratum": "double_bottom",
+      "oracle_ids": [
+        "PA-DB-001",
+        "PA-DB-004",
+        "PA-CE-007"
+      ],
+      "oracle_basis": "189.80与191.14相近，后峰211高于中间峰"
+    },
+    {
+      "id": "B03",
+      "symbol": "AAPL",
+      "cutoff_ts": "2026-01-22T21:00:00.000000Z",
+      "window_hash": "7c94769667f7de26b1823117e05beaa06c0f252875254077c669d4f6437e6f1e",
+      "stratum": "three_push_wedge",
+      "oracle_ids": [
+        "PA-WG-006",
+        "PA-WG-015",
+        "PA-CP-002"
+      ],
+      "oracle_basis": "三个降序低点且下移幅度略减，反弹弱"
+    },
+    {
+      "id": "B27",
+      "symbol": "MU",
+      "cutoff_ts": "2026-02-17T21:00:00.000000Z",
+      "window_hash": "7e0c06d72c0fc44f8c4920f02687d35e40039e25b8606383b454ef5d2ea72e91",
+      "stratum": "double_bottom",
+      "oracle_ids": [
+        "PA-DB-005",
+        "PA-DB-004",
+        "PA-CE-007"
+      ],
+      "oracle_basis": "上涨后两低363.90与366.06，之后冲至438.77"
+    },
+    {
+      "id": "B29",
+      "symbol": "BE",
+      "cutoff_ts": "2025-03-26T20:00:00.000000Z",
+      "window_hash": "8e94d609ccaf8150c227509136fde8236399409bda519c62187b046a802c866a",
+      "stratum": "control",
+      "oracle_ids": [
+        "PA-SB-001",
+        "PA-MC-005",
+        "PA-CE-006"
+      ],
+      "oracle_basis": "低点穿过22.39并收在其下"
+    },
+    {
+      "id": "B13",
+      "symbol": "GOOGL",
+      "cutoff_ts": "2025-04-21T20:00:00.000000Z",
+      "window_hash": "90149a99969045d1556c8efb76e490f77a35bdb74bed6f3c565c87fa23195559",
+      "stratum": "three_push_wedge",
+      "oracle_ids": [
+        "PA-WG-002",
+        "PA-WG-004",
+        "PA-CP-007"
+      ],
+      "oracle_basis": "160.89至150.66至140.53，反弹后回落未破140.53"
+    },
+    {
+      "id": "B02",
+      "symbol": "AAPL",
+      "cutoff_ts": "2025-09-02T20:00:00.000000Z",
+      "window_hash": "9d0f70a843b17bb12cf93e7f8fdb6b068e931ccc7d9e2403e6996939f35a244d",
+      "stratum": "support_buy",
+      "oracle_ids": [
+        "PA-DB-005",
+        "PA-DB-008",
+        "PA-CP-005"
+      ],
+      "oracle_basis": "上升背景下223.78和224.69仅隔三日"
+    },
+    {
+      "id": "B21",
+      "symbol": "TSLA",
+      "cutoff_ts": "2025-03-20T20:00:00.000000Z",
+      "window_hash": "a11c4750d1e36546a5bf81b602a9d7c2c8aa38eb563903f91bdac7725a7bdbbc",
+      "stratum": "double_bottom",
+      "oracle_ids": [
+        "PA-DB-002",
+        "PA-DB-017",
+        "PA-CE-001"
+      ],
+      "oracle_basis": "20日急跌，217.02和222.28相继出现"
+    },
+    {
+      "id": "B23",
+      "symbol": "TSLA",
+      "cutoff_ts": "2025-12-30T21:00:00.000000Z",
+      "window_hash": "ba51c344df85d479aec3317352992189b25def947c66c273b39181acaa49ace4",
+      "stratum": "control",
+      "oracle_ids": [
+        "PA-MC-009",
+        "PA-MC-005",
+        "PA-CP-010"
+      ],
+      "oracle_basis": "498.83后连续下跌，五日跌幅超过7%"
+    },
+    {
+      "id": "B19",
+      "symbol": "NVDA",
+      "cutoff_ts": "2026-01-14T21:00:00.000000Z",
+      "window_hash": "d28e7e160f46a329de53883d4e6e95e5cd613cb2df1c5d4f0ba409e14907f0f0",
+      "stratum": "control",
+      "oracle_ids": [
+        "PA-DB-001",
+        "PA-DB-018",
+        "PA-CE-020"
+      ],
+      "oracle_basis": "两个186附近低点均被末日收盘跌穿"
+    },
+    {
+      "id": "B12",
+      "symbol": "AMZN",
+      "cutoff_ts": "2026-07-02T20:00:00.000000Z",
+      "window_hash": "d2a386294bd9ebdb1cc79a7a018b94d46aaa84f9fca4889b0a06dd65b78890b2",
+      "stratum": "three_push_wedge",
+      "oracle_ids": [
+        "PA-DB-003",
+        "PA-DB-016",
+        "PA-CP-001"
+      ],
+      "oracle_basis": "255.19至233.59至225.55，后峰略高于中间峰"
+    },
+    {
+      "id": "B40",
+      "symbol": "BRK.B",
+      "cutoff_ts": "2024-08-05T20:00:00.000000Z",
+      "window_hash": "d6dc95a5d8d1297e2124a813e252595ec8770e063d22af403d82c1b092a87b23",
+      "stratum": "support_buy",
+      "oracle_ids": [
+        "PA-MC-013",
+        "PA-MC-010",
+        "PA-CE-012"
+      ],
+      "oracle_basis": "末日开盘低于前低，跌幅相对中位振幅极大"
+    },
+    {
+      "id": "B33",
+      "symbol": "RKLB",
+      "cutoff_ts": "2025-03-18T20:00:00.000000Z",
+      "window_hash": "da87b40dc9b0191ec872ec37d6a03adea346d0be5d458fde5831833a34081c90",
+      "stratum": "double_bottom",
+      "oracle_ids": [
+        "PA-DB-001",
+        "PA-DB-003",
+        "PA-CE-001"
+      ],
+      "oracle_basis": "20日跌35%，16.17与16.05相近"
+    },
+    {
+      "id": "B32",
+      "symbol": "BE",
+      "cutoff_ts": "2026-09-24T20:00:00.000000Z",
+      "window_hash": "decafb2cdc7049dc365a67f69b344fa41560a6c1c7efd3625744c04e2a0cec72",
+      "stratum": "support_buy",
+      "oracle_ids": [
+        "PA-SB-017",
+        "PA-SB-014",
+        "PA-CP-003"
+      ],
+      "oracle_basis": "上涨后跳空下探251.30，接近前低249.05"
+    }
+  ]
+}

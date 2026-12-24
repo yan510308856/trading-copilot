@@ -1,0 +1,645 @@
+[
+  {
+    "id": "Q01",
+    "split": "dev",
+    "query": "Two daily lows of 82.10 and 82.18 stand nine sessions apart. Prices reached 89 in between. The median daily span was 1.60.",
+    "relevant_chunk_ids": [
+      "PA-DB-001",
+      "PA-CP-005"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q02",
+    "split": "dev",
+    "query": "The lowest trades on days 6 and 18 were 41 and 42. Day 11 reached 49. After day 18 prices rose to 46.",
+    "relevant_chunk_ids": [
+      "PA-DB-004",
+      "PA-CE-007"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-007"
+    ]
+  },
+  {
+    "id": "Q03",
+    "split": "dev",
+    "query": "The sequence of lows reads 90, 86, 84. At equal time intervals the upper boundary falls faster and the space between boundaries contracts.",
+    "relevant_chunk_ids": [
+      "PA-WG-001",
+      "PA-CP-006"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q04",
+    "split": "dev",
+    "query": "Every day this week traded below the previous high and printed a lower low. No upward movement exceeded one tenth of the average daily loss.",
+    "relevant_chunk_ids": [
+      "PA-WG-005",
+      "PA-CE-003"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-003"
+    ]
+  },
+  {
+    "id": "Q05",
+    "split": "dev",
+    "query": "After several finishes above 54 the next opening was 48 and the highest trade that day was 51. Earlier rallies had repeatedly ended at 54.",
+    "relevant_chunk_ids": [
+      "PA-SB-003",
+      "PA-CE-012"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-012"
+    ]
+  },
+  {
+    "id": "Q06",
+    "split": "dev",
+    "query": "Price dropped twelve dollars, recovered four and lost another seventeen. The last five dollars of the decline passed without a pause.",
+    "relevant_chunk_ids": [
+      "PA-SB-004",
+      "PA-CE-014"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-014"
+    ]
+  },
+  {
+    "id": "Q07",
+    "split": "dev",
+    "query": "For twelve days highs drifted lower with almost no overlap. Each rally ended after one session and erased less than ten percent of the prior slide.",
+    "relevant_chunk_ids": [
+      "PA-MC-001",
+      "PA-MC-002"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q08",
+    "split": "dev",
+    "query": "A candle recovered almost all of its long lower wick. The next session finished beneath the very tip of that wick.",
+    "relevant_chunk_ids": [
+      "PA-SG-003",
+      "PA-CE-017"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-017"
+    ]
+  },
+  {
+    "id": "Q09",
+    "split": "dev",
+    "query": "Yesterday ranged from 31 to 38. Today's high reached 36 and low reached 33. Both extremes remained inside yesterday's extremes.",
+    "relevant_chunk_ids": [
+      "PA-SG-004"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q10",
+    "split": "dev",
+    "query": "Closing prices changed by only two dollars over twenty sessions although absolute daily changes summed to forty dollars.",
+    "relevant_chunk_ids": [
+      "PA-MC-006"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q11",
+    "split": "dev",
+    "query": "Between two similar lows the maximum was 102. The next rally reached 104 intraday but closed at 99 and fell again the following morning.",
+    "relevant_chunk_ids": [
+      "PA-DB-006",
+      "PA-CE-005"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-005"
+    ]
+  },
+  {
+    "id": "Q12",
+    "split": "dev",
+    "query": "After repeated declines separated by rallies a fourth sell wave extended seven points beneath the prior extreme. The previous extensions were only one point each.",
+    "relevant_chunk_ids": [
+      "PA-WG-003",
+      "PA-CE-009"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-009"
+    ]
+  },
+  {
+    "id": "Q13",
+    "split": "dev",
+    "query": "Bounces from 61 rose six, four and one dollar. The number of days between successive visits dropped from nine to three.",
+    "relevant_chunk_ids": [
+      "PA-SB-009",
+      "PA-CE-015"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-015"
+    ]
+  },
+  {
+    "id": "Q14",
+    "split": "dev",
+    "query": "The open was ten percent above yesterday's settlement. Price declined steadily through the day and retained just one percentage point of the overnight gain.",
+    "relevant_chunk_ids": [
+      "PA-MC-010",
+      "PA-CE-016"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-016"
+    ]
+  },
+  {
+    "id": "Q15",
+    "split": "dev",
+    "query": "The latest unfinished candle currently trades near its high after printing the lowest price this month. No later bars are available.",
+    "relevant_chunk_ids": [
+      "PA-SG-013",
+      "PA-CP-012"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q16",
+    "split": "dev",
+    "query": "Daily settlements rose this week through Wednesday. The previous three completed weeks each recorded a lower maximum.",
+    "relevant_chunk_ids": [
+      "PA-MC-016"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q17",
+    "split": "dev",
+    "query": "A second visit to the earlier low occurred on half the average share volume of the first visit. Daily losses became smaller.",
+    "relevant_chunk_ids": [
+      "PA-DB-010"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q18",
+    "split": "dev",
+    "query": "Three declines each lost eight points. The first lasted two sessions, the next four and the latest eight. The following rallies each took three days.",
+    "relevant_chunk_ids": [
+      "PA-WG-007",
+      "PA-SB-016"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q19",
+    "split": "dev",
+    "query": "The opening was two dollars below a familiar horizontal boundary. Prices crossed above it during trading but ended one dollar below it.",
+    "relevant_chunk_ids": [
+      "PA-SB-013",
+      "PA-CE-006"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-006"
+    ]
+  },
+  {
+    "id": "Q20",
+    "split": "dev",
+    "query": "After five large losses the open and close differed by a penny while the high and low were four dollars apart.",
+    "relevant_chunk_ids": [
+      "PA-SG-007"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q21",
+    "split": "test",
+    "query": "Shares rose from 64 to 94, slipped to 90 and turned up again. Daily ranges averaged two dollars. The two troughs were twenty six dollars apart.",
+    "relevant_chunk_ids": [
+      "PA-DB-002",
+      "PA-CP-005",
+      "PA-CE-008"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-008"
+    ]
+  },
+  {
+    "id": "Q22",
+    "split": "test",
+    "query": "The low extended 20 cents beneath the previous minimum and settled a dollar above it. The next three sessions instead closed progressively below both lows.",
+    "relevant_chunk_ids": [
+      "PA-DB-003",
+      "PA-CP-008",
+      "PA-CE-020"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-020"
+    ]
+  },
+  {
+    "id": "Q23",
+    "split": "test",
+    "query": "An early minimum at 35 and another at 38 surround a high of 47. The highest price since the later minimum is only 43.",
+    "relevant_chunk_ids": [
+      "PA-DB-004",
+      "PA-CE-007"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-007"
+    ]
+  },
+  {
+    "id": "Q24",
+    "split": "test",
+    "query": "After a rapid climb of 24 points, two shallow dips four days apart stayed above the previously crossed ceiling. A small rally separated them.",
+    "relevant_chunk_ids": [
+      "PA-DB-005"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q25",
+    "split": "test",
+    "query": "Price finally settled above the ridge between two local minima, rose another five percent and drifted back to that ridge on small overlapping bodies.",
+    "relevant_chunk_ids": [
+      "PA-DB-007",
+      "PA-SB-003"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q26",
+    "split": "test",
+    "query": "The lows on Monday and Tuesday were nearly equal. Both highs fell and there was no intervening session or recovery.",
+    "relevant_chunk_ids": [
+      "PA-DB-008",
+      "PA-DB-017"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q27",
+    "split": "test",
+    "query": "The initial plunge reversed in one day. On the next visit six consecutive candles overlapped at the low before moving upward together.",
+    "relevant_chunk_ids": [
+      "PA-DB-009"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q28",
+    "split": "test",
+    "query": "The last settlement was below a previous high of 72. Trading reopened at 79 and never fell beneath 77 during that session.",
+    "relevant_chunk_ids": [
+      "PA-DB-012"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q29",
+    "split": "test",
+    "query": "The last visible candle touched an earlier minimum and settled near its high. There are zero completed observations to its right.",
+    "relevant_chunk_ids": [
+      "PA-DB-015",
+      "PA-CP-012",
+      "PA-CE-022"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-022"
+    ]
+  },
+  {
+    "id": "Q30",
+    "split": "test",
+    "query": "Settlements between two lows clustered at 68 with a single wick at 71. A later candle reached 72 but retreated to 69 at settlement.",
+    "relevant_chunk_ids": [
+      "PA-DB-016",
+      "PA-CE-005"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-005"
+    ]
+  },
+  {
+    "id": "Q31",
+    "split": "test",
+    "query": "Equally spaced successive troughs lost four dollars apiece. The recovery highs fell four dollars over matching intervals. The vertical distance stayed constant.",
+    "relevant_chunk_ids": [
+      "PA-WG-002",
+      "PA-CP-006"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q32",
+    "split": "test",
+    "query": "A descending line joining the two earlier lows projected to 26. The latest low pierced it by two points and finished one point back inside.",
+    "relevant_chunk_ids": [
+      "PA-WG-003"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q33",
+    "split": "test",
+    "query": "Following two fresh minima and a distinct rally the third descent ended thirty cents above the second minimum. The next candle exceeded the last rebound high.",
+    "relevant_chunk_ids": [
+      "PA-WG-004"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q34",
+    "split": "test",
+    "query": "After two sell waves the next low arrived on day 19. The only upward reaction peak after day 17 occurred on day 22.",
+    "relevant_chunk_ids": [
+      "PA-WG-005",
+      "PA-CE-011"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-011"
+    ]
+  },
+  {
+    "id": "Q35",
+    "split": "test",
+    "query": "The last downward extensions beyond earlier lows shrank from nine dollars to two dollars. Median daily range stayed at three and separate recoveries interrupted each slide.",
+    "relevant_chunk_ids": [
+      "PA-WG-006"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q36",
+    "split": "test",
+    "query": "Successive swings reached wider extremes on both sides. One unusually deep wick was ten dollars below all neighboring lows while closes stayed clustered.",
+    "relevant_chunk_ids": [
+      "PA-WG-008",
+      "PA-CE-010"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-010"
+    ]
+  },
+  {
+    "id": "Q37",
+    "split": "test",
+    "query": "During the final downswing two green bodies stayed entirely inside one red candle. No local high was exceeded and the next session made another low.",
+    "relevant_chunk_ids": [
+      "PA-WG-009",
+      "PA-CP-007",
+      "PA-CE-003"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-003"
+    ]
+  },
+  {
+    "id": "Q38",
+    "split": "test",
+    "query": "The newest excursion below a descending lower line traded four times typical volume and recovered nine tenths of the daily range by the close.",
+    "relevant_chunk_ids": [
+      "PA-WG-014"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q39",
+    "split": "test",
+    "query": "Down days widened from one dollar to three and then seven. The last traded straight through an old reaction low and finished near the bottom.",
+    "relevant_chunk_ids": [
+      "PA-SB-001",
+      "PA-CP-003",
+      "PA-CE-002"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-002"
+    ]
+  },
+  {
+    "id": "Q40",
+    "split": "test",
+    "query": "For a month prices rotated between 44 and 56. The latest candle recovered from 44.20 to 46, still within the lowest third.",
+    "relevant_chunk_ids": [
+      "PA-SB-002",
+      "PA-MC-012"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q41",
+    "split": "test",
+    "query": "A session with a high of 18 was followed by one with a low of 21. The first later retreat reached 19.50 before turning up.",
+    "relevant_chunk_ids": [
+      "PA-SB-005"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q42",
+    "split": "test",
+    "query": "A straight line through two rising lows gains 40 cents per session. Today it intersects a horizontal cluster of earlier highs exactly where the low printed.",
+    "relevant_chunk_ids": [
+      "PA-SB-006",
+      "PA-CP-009"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q43",
+    "split": "test",
+    "query": "A climb from 24 to 44 gave back exactly half its distance. The latest settlement returned two points above that halfway price.",
+    "relevant_chunk_ids": [
+      "PA-SB-007"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q44",
+    "split": "test",
+    "query": "Repeated closes accumulated near 50 before a fall to 45. The next two rallies approached 50 from below and left long upper shadows.",
+    "relevant_chunk_ids": [
+      "PA-SB-012",
+      "PA-CE-013"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-013"
+    ]
+  },
+  {
+    "id": "Q45",
+    "split": "test",
+    "query": "Price opened below a shelf of previous lows, climbed above it and settled back underneath. The next morning it opened even lower.",
+    "relevant_chunk_ids": [
+      "PA-SB-013",
+      "PA-CE-006"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-006"
+    ]
+  },
+  {
+    "id": "Q46",
+    "split": "test",
+    "query": "After eleven consecutive rising lows, the first two red sessions overlapped and erased only two points of the preceding fifteen point rise.",
+    "relevant_chunk_ids": [
+      "PA-SB-014"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q47",
+    "split": "test",
+    "query": "A large red body erased sixteen points. Five green sessions recovered just four points and all stayed within the bottom half of that loss.",
+    "relevant_chunk_ids": [
+      "PA-MC-002",
+      "PA-CP-002",
+      "PA-CE-004"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-004"
+    ]
+  },
+  {
+    "id": "Q48",
+    "split": "test",
+    "query": "The last month contains four complete journeys between the same two horizontal edges. Closes repeatedly crossed the middle with little net movement.",
+    "relevant_chunk_ids": [
+      "PA-MC-003"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q49",
+    "split": "test",
+    "query": "After steadily falling highs two strong upward closes cleared a minor peak but stopped below the major peak that started the decline.",
+    "relevant_chunk_ids": [
+      "PA-MC-004",
+      "PA-CP-014"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q50",
+    "split": "test",
+    "query": "Daily spans narrowed to zero, several closing prices were identical and no shares traded on the last three dates.",
+    "relevant_chunk_ids": [
+      "PA-SG-014",
+      "PA-CP-013"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q51",
+    "split": "test",
+    "query": "Late in a long rise successive gains doubled, turnover reached a monthly extreme and the entire last gain disappeared the next day.",
+    "relevant_chunk_ids": [
+      "PA-MC-009",
+      "PA-CP-010"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q52",
+    "split": "test",
+    "query": "One huge candle enclosed the following eight sessions. Their closing prices clustered around the center of that exceptional day.",
+    "relevant_chunk_ids": [
+      "PA-MC-013",
+      "PA-SG-004"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q53",
+    "split": "test",
+    "query": "All early turning points were below 25. The last thirty sessions traded above 40 and the latest rally stalled beneath a dense cluster of earlier opens near 52.",
+    "relevant_chunk_ids": [
+      "PA-MC-014",
+      "PA-CE-021"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-021"
+    ]
+  },
+  {
+    "id": "Q54",
+    "split": "test",
+    "query": "Trading volume tripled as price moved above the old ceiling. Four heavy sessions added only five cents before a close back below the ceiling.",
+    "relevant_chunk_ids": [
+      "PA-MC-018",
+      "PA-CE-018"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-018"
+    ]
+  },
+  {
+    "id": "Q55",
+    "split": "test",
+    "query": "A red candle fell from 88 to 80. The next green candle opened at 79 and reached 88.50 by settlement near its session high.",
+    "relevant_chunk_ids": [
+      "PA-SG-001",
+      "PA-SG-008"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q56",
+    "split": "test",
+    "query": "The high exceeded yesterday's high and the low fell below yesterday's low. Settlement was near the upper extreme. No intraday order is recorded.",
+    "relevant_chunk_ids": [
+      "PA-SG-005"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q57",
+    "split": "test",
+    "query": "One large close cleared the peak between two similar lows. The next session opened above it but erased the full gain and settled inside the old range.",
+    "relevant_chunk_ids": [
+      "PA-SG-006",
+      "PA-CE-005"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-005"
+    ]
+  },
+  {
+    "id": "Q58",
+    "split": "test",
+    "query": "Three attempts exceeded the same high by increasing distances. Every closing price remained below it as upper shadows lengthened.",
+    "relevant_chunk_ids": [
+      "PA-SG-009",
+      "PA-SG-011"
+    ],
+    "relevant_counterexample_ids": []
+  },
+  {
+    "id": "Q59",
+    "split": "test",
+    "query": "The first rally candle left a deep lower tail. The following close broke its tip. A fresh upward attempt began two sessions later.",
+    "relevant_chunk_ids": [
+      "PA-SG-012",
+      "PA-CE-017"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-017"
+    ]
+  },
+  {
+    "id": "Q60",
+    "split": "test",
+    "query": "Yesterday settled at 74. Today opened at 67 and ranged from 64 to 69, entirely below a marked price of 71.",
+    "relevant_chunk_ids": [
+      "PA-CP-011",
+      "PA-CE-012"
+    ],
+    "relevant_counterexample_ids": [
+      "PA-CE-012"
+    ]
+  }
+]

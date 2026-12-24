@@ -1401,7 +1401,7 @@ export interface components {
              * Item Kind
              * @enum {string}
              */
-            item_kind: "bar" | "event" | "rule";
+            item_kind: "bar" | "event" | "rule" | "kb_chunk";
             /** Record Id */
             record_id: string;
         };

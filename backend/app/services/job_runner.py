@@ -12,6 +12,7 @@ from app.harness import engine
 from app.harness.llm_adapter import ModelAdapter
 from app.market import provider, snapshot
 from app.services import clarifications
+from app.rag.stage1 import RagConfig
 
 
 def chart_weeks(evidence, cutoff):
@@ -77,6 +78,7 @@ class Runner:
         self.events = OrderedDict()
         self.adapter = ModelAdapter()
         self.fetch = provider.fetch
+        self.rag = RagConfig()
 
     def launch(self, jid):
         log = self.events[jid] = []
@@ -86,7 +88,9 @@ class Runner:
 
         async def work():
             with connect(config.DB_PATH) as db:
-                await engine.run(db, jid, self.adapter, lambda kind, data: log.append((kind, data)))
+                await engine.run(
+                    db, jid, self.adapter, lambda kind, data: log.append((kind, data)), rag=self.rag
+                )
 
         task = asyncio.create_task(work())
         self.tasks.add(task)

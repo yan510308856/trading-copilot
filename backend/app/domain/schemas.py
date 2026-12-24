@@ -14,7 +14,7 @@ Structure = Literal["candidate", "formed", "invalidated", "unclear"]
 
 class Reference(Output):
     ref_id: str
-    item_kind: Literal["bar", "event", "rule"]
+    item_kind: Literal["bar", "event", "rule", "kb_chunk"]
     record_id: str
 
 

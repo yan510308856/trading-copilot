@@ -298,7 +298,7 @@ def test_component_order(blind, bar, pattern, labels, indices, error):
     blind["pattern"].update(
         name=pattern,
         components=[
-            dict(label=label, bar_ref=bars[i]["bar_ref"], price="10")
+            dict(label=label, bar_ref=bars[i]["bar_ref"], price="12" if label == "neckline_high" else "10")
             for label, i in zip(labels.split(), indices, strict=True)
         ],
     )

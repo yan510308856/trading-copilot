@@ -1,0 +1,208 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>结构事实与默认混合检索</title><style>
+body{margin:auto;max-width:1280px;padding:3vw 4vw 8vw;color:#183142;background:#f7f9fb;font:16px/1.7 system-ui}
+h1{font-size:clamp(24px,4vw,42px);line-height:1.3}h2{margin-top:2em;border-top:2px solid #187566;padding-top:.7em}
+section{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:white;font-variant-numeric:tabular-nums}
+td,th{padding:8px;text-align:left;border-bottom:1px solid #dbe4e7;white-space:nowrap}
+th{background:#143e4a;color:white}tr:nth-child(even){background:#eaf2f3}tr:hover{background:#d9eee5}
+td:first-child{font-weight:600}p{max-width:95ch}h3{color:#136553} @media print{body{font-size:10pt}td,th{white-space:normal;font-size:8pt;padding:3px}tr{break-inside:avoid}}
+</style><body>
+<h1>Stage 1 结构事实与默认混合检索复测</h1>
+<p>2026-12-24T13:46:13.371148Z 至 2026-12-24T13:47:17.602519Z（UTC）。本轮仅 DeepSeek Flash、Fixed、Stage 1、温度 0，每题至多一次定向纠错。合计 28 次，按实际 usage 和本地峰价核销 $0.092428，未结 $0.000000，剩余 $0.057572。</p>
+<p>A/B/C/O 取自 Phase 3 独立实验库，仅只读复算。E 使用同一 20 题、同一三条规则、相同 60 根日线及 C 的全量 RRF Top-3。AAPL 两次专项另外计费、不计入 20 题。1 月 22 日专项与 B03 同窗、独立派发。两轮不同批次，同时改变了程序事实、提示词和后置校验，无法单独归因。</p>
+<h2>本批复核结论</h2>
+<p>1 月 26 日识别出三推楔形底候选和反转信号，未确认反转。1 月 22 日两次原始回答也选了三推，但都把 trend_context 放错层级。另一个同窗任务 B03 的首答消息哈希相同，直接通过。专项仍按失败计。</p>
+<p>与 C 对比，E 在共同有效的 13 道阳性题中由 3 题增至 7 题，4 道共同有效阴性题的误报从 3 题降至 0 题。时序及其他引用错误均归零。E 三次过期拦截发生在 B13、B27、B33，前两道丢失首答积极命中，B33 纠错后仍失败。过期阈值有代价。</p>
+<p>E 的 8 个有效完整区间都通过最高价复算。正式引用 PA-DB-004 的三题中，B27、B23 缺完整组件，仅 B19 可复算。B13 的 4 月 21 日尚未确认成低点，程序单列 4 月 7 日至最新日之间的最高价。模型末答提到了 4 月 14 日的 161.72，最终状态为 unclear。</p>
+<p>自由文本仍有错误。1 月 26 日模型把 288.62 写在 12 月 24 日，冻结日线显示该价在 12 月 3 日，12 月 24 日最高仅 275.43。其缺口说明还忽略了输入的 EMA20 和量比。收盘从 243.42 反弹至 255.41，已经收复从 261.82 下跌幅度的约 65.2%，仍低于 261.82。</p>
+<h2>AAPL 两个截点</h2>
+<p>b0 至 b59 是各自窗口内的别名。收盘信号独立于结构成立和后续跟随。1 月 23 日的低点截至 26 日右侧仅一根日线，不计入确认拐点。</p>
+<h3>AAPL-2026-01-22</h3>
+<p>三推 recent，距第三推 2 根。相邻低点下移 13.86 和 12.28，收窄标记 True。最近两低差 -4.8%，严格区间最高 2026-01-14 的 261.82000732421875，后峰 251.55999755859375。</p>
+<p>最新日线 final，bearish，实体 29.82%，下影 7.02%，收盘位置 7.02%，站上前日高点 False。EMA20 为 260.4254，偏离 -4.64%，量比 0.956，反转信号 False。</p>
+<p>首答 Top-3 按顺序为 PA-MC-015 A range forming after persistent selling、PA-DB-002 A raised second trough、PA-WG-016 Interrupted sequence after a major rally。各次实际保留 3 → 2 张。</p>
+<p>纠错时裁掉 PA-WG-016。</p>
+<p>首答 three_push_wedge/candidate，有效结果 无输出。最后一次原始响应 three_push_wedge/candidate。校验记录 trend_context, trend_context。</p>
+<section><table>
+<tr><th>组件</th><th>程序日期</th><th>别名</th><th>精确价格</th><th>模型末答取点</th><th>模型价格</th></tr>
+<tr><td>push_1</td><td>2025-12-23</td><td>b40</td><td>269.55999755859375</td><td>AAPL/D/2025-12-23</td><td>269.55999755859375</td></tr>
+<tr><td>bounce_1</td><td>2026-01-02</td><td>b46</td><td>277.8399963378906</td><td>AAPL/D/2026-01-02</td><td>277.8399963378906</td></tr>
+<tr><td>push_2</td><td>2026-01-08</td><td>b50</td><td>255.6999969482422</td><td>AAPL/D/2026-01-08</td><td>255.6999969482422</td></tr>
+<tr><td>bounce_2</td><td>2026-01-14</td><td>b54</td><td>261.82000732421875</td><td>AAPL/D/2026-01-14</td><td>261.82000732421875</td></tr>
+<tr><td>push_3</td><td>2026-01-20</td><td>b57</td><td>243.4199981689453</td><td>AAPL/D/2026-01-20</td><td>243.4199981689453</td></tr>
+<tr><td>breakout_or_reversal_bar</td><td>2026-01-22</td><td>b59</td><td>248.35000610351562</td><td>未标注</td><td>—</td></tr>
+</table></section>
+<p>以下是模型最后一次原始响应中的文字。该次未通过校验，不是可发布结论。</p>
+<p>趋势原话 · 自b26高点288.62以来高点与低点整体下移，b46反弹至277.84后加速下行至b57的243.42；b59收248.35，仍低于20日均线260.43，当前为下跌趋势中的低位三推候选，尚未确认反转。</p>
+<p>关键位原话 · 价格自b46的277.84反弹高点后连续下推，b50低点255.70、b57低点243.42，反弹高点261.82低于前反弹高点，低点下移但下推幅度收窄；b59收于248.35，仍低于b54颈线261.82，未突破任何关键阻力。</p>
+<p>支持 · 存在三次相对独立下推：269.56→255.70→243.42，中间由277.84和261.82两次反弹分隔，且下推幅度由13.86收窄至12.28，符合三推楔形底候选结构。</p>
+<p>支持 · 第三推低点243.42后出现两日反弹，最高251.56，显示低位有初步承接，但尚未形成确认反转。</p>
+<p>反证 · 最新信号K线b59为阴线，收盘248.35，位于当日区间下部7.02%，reversal_signal_present为false，未出现反转信号，不能确认第三推后的转强。</p>
+<p>反证 · b57低点243.42后仅两日反弹至251.56即回落，反弹腿弱，第三推低点仍可能只是下跌延续中的停顿。</p>
+<p>反证 · 两低点相差4.8%，并非等高测试；若按双底口径，第二低点明显更低，且中间反弹261.82未收复前高，结构更接近下行通道而非已确认底部。</p>
+<p>缺口 · 缺少更高周期趋势与成交量确认，无法判断当前三推是否处于交易区间底部或强空头通道。</p>
+<p>缺口 · b59为最新K线，后续跟随K线尚未出现，反转确认与失效条件无法验证。</p>
+<h3>AAPL-2026-01-26</h3>
+<p>三推 recent，距第三推 4 根。相邻低点下移 13.86 和 12.28，收窄标记 True。最近两低差 -4.8%，严格区间最高 2026-01-14 的 261.82000732421875，后峰 256.55999755859375。</p>
+<p>最新日线 final，bullish，实体 58.14%，下影 24.85%，收盘位置 82.99%，站上前日高点 True。EMA20 为 258.8731，偏离 -1.34%，量比 1.323，反转信号 True。</p>
+<p>首答 Top-3 按顺序为 PA-WG-006 Shrinking marginal lows、PA-DB-002 A raised second trough、PA-DB-001 Equal lows inside one noise band。各次实际保留 3 → 2 张。</p>
+<p>纠错时裁掉 PA-DB-001。</p>
+<p>首答 three_push_wedge/candidate，有效结果 three_push_wedge/candidate。最后一次原始响应 three_push_wedge/candidate。校验记录 trend_context。</p>
+<section><table>
+<tr><th>组件</th><th>程序日期</th><th>别名</th><th>精确价格</th><th>模型末答取点</th><th>模型价格</th></tr>
+<tr><td>push_1</td><td>2025-12-23</td><td>b38</td><td>269.55999755859375</td><td>AAPL/D/2025-12-23</td><td>269.55999755859375</td></tr>
+<tr><td>bounce_1</td><td>2026-01-02</td><td>b44</td><td>277.8399963378906</td><td>AAPL/D/2026-01-02</td><td>277.8399963378906</td></tr>
+<tr><td>push_2</td><td>2026-01-08</td><td>b48</td><td>255.6999969482422</td><td>AAPL/D/2026-01-08</td><td>255.6999969482422</td></tr>
+<tr><td>bounce_2</td><td>2026-01-14</td><td>b52</td><td>261.82000732421875</td><td>AAPL/D/2026-01-14</td><td>261.82000732421875</td></tr>
+<tr><td>push_3</td><td>2026-01-20</td><td>b55</td><td>243.4199981689453</td><td>AAPL/D/2026-01-20</td><td>243.4199981689453</td></tr>
+<tr><td>breakout_or_reversal_bar</td><td>2026-01-26</td><td>b59</td><td>255.41000366210938</td><td>AAPL/D/2026-01-26</td><td>255.41000366210938</td></tr>
+</table></section>
+<p>以下是模型最后一次原始响应中的文字。该次通过校验。</p>
+<p>趋势原话 · 自2025-12-24高点288.6199951171875后整体下行，2026-01-02反弹至277.8399963378906后继续走低至243.4199981689453；最新反弹尚未改变中期下行结构。</p>
+<p>关键位原话 · 价格自277.8399963378906反弹高点后连续下推至243.4199981689453，随后在2026-01-26放量收于255.41000366210938并站上前一日高点；但261.82000732421875仍是关键上方阻力，243.4199981689453为结构失效位。</p>
+<p>支持 · 三次下推低点依次为269.55999755859375、255.6999969482422、243.4199981689453，且两次反弹高点277.8399963378906、261.82000732421875清晰分隔，符合三推楔形底候选结构。</p>
+<p>支持 · 下推延伸幅度由约13.86收窄至约12.28，显示边际下行动能减弱。</p>
+<p>支持 · 最新K线为多头实体、收盘位于区间上部且成交量高于20日均值，构成潜在反转信号，但仅为信号而非确认。</p>
+<p>反证 · 最新K线虽为多头反转信号且收盘高于前高，但尚未收复第三推低点至第二反弹高点的主要跌幅，不能据此确认反转。</p>
+<p>反证 · 第三推后仅4根K线，反弹仍属局部修复；若后续跌破243.4199981689453，三推楔形底结构将失效。</p>
+<p>反证 · 第二反弹高点261.82000732421875仍构成上方颈线/阻力，当前收盘255.41000366210938未突破。</p>
+<p>缺口 · 缺少明确的收盘确认规则与后续跟随K线，无法判定三推楔形底是否完成转强。</p>
+<p>缺口 · 未提供均线、成交量基准及更长期趋势数据，背景判断受限。</p>
+<h2>同口径对照</h2>
+<p>A 仅三条规则，B 固定卡，C 自动 Top-3，O 预选卡，E 结构事实加默认自动 Top-3。首答、最终通过按任务计。错误按各次被拒响应中首个校验错误计，重复纠错会重复计数。旧版未拦截的区间错误另作同口径离线复算。</p>
+<section><table>
+<tr><th>组</th><th>首答通过</th><th>最终通过</th><th>纠错</th><th>纠错成功</th><th>时序</th><th>其他引用</th><th>精确颈线拦截</th><th>过期</th><th>趋势层级</th><th>其余错误</th></tr>
+<tr><td>A</td><td>16/20</td><td>17/20</td><td>4/20</td><td>1/4</td><td>2</td><td>2</td><td>未启用</td><td>未启用</td><td>2</td><td>1</td></tr>
+<tr><td>B</td><td>12/20</td><td>13/20</td><td>8/20</td><td>1/8</td><td>8</td><td>6</td><td>未启用</td><td>未启用</td><td>1</td><td>0</td></tr>
+<tr><td>C</td><td>15/20</td><td>17/20</td><td>5/20</td><td>2/5</td><td>6</td><td>2</td><td>未启用</td><td>未启用</td><td>0</td><td>0</td></tr>
+<tr><td>O</td><td>18/20</td><td>18/20</td><td>2/20</td><td>0/2</td><td>2</td><td>2</td><td>未启用</td><td>未启用</td><td>0</td><td>0</td></tr>
+<tr><td>E</td><td>16/20</td><td>19/20</td><td>4/20</td><td>3/4</td><td>0</td><td>0</td><td>0</td><td>3</td><td>2</td><td>0</td></tr>
+</table></section>
+<p>积极命中要求类型正确且为 candidate 或 formed。首答只看可解析名称和状态，有效取通过校验的结果。三类分列依次给出类型命中与积极命中。阴性误报按任意积极状态统计，缺失不计正确拒绝。</p>
+<section><table>
+<tr><th>组</th><th>口径</th><th>阳性类型</th><th>阳性积极</th><th>积极/全部阳性</th><th>双底</th><th>三推</th><th>支撑位</th><th>双底占比</th><th>阴性误报</th><th>阴性缺失</th></tr>
+<tr><td>A</td><td>首答</td><td>3/15</td><td>3/15</td><td>3/15</td><td>3/5 · 3/5</td><td>0/5 · 0/5</td><td>0/5 · 0/5</td><td>14/20</td><td>4/5</td><td>0</td></tr>
+<tr><td>A</td><td>有效</td><td>2/14</td><td>2/14</td><td>2/15</td><td>2/4 · 2/4</td><td>0/5 · 0/5</td><td>0/5 · 0/5</td><td>11/17</td><td>2/3</td><td>2</td></tr>
+<tr><td>B</td><td>首答</td><td>5/15</td><td>4/15</td><td>4/15</td><td>5/5 · 4/5</td><td>0/5 · 0/5</td><td>0/5 · 0/5</td><td>17/20</td><td>4/5</td><td>0</td></tr>
+<tr><td>B</td><td>有效</td><td>2/10</td><td>2/10</td><td>2/15</td><td>2/2 · 2/2</td><td>0/4 · 0/4</td><td>0/4 · 0/4</td><td>11/13</td><td>2/3</td><td>2</td></tr>
+<tr><td>C</td><td>首答</td><td>5/15</td><td>4/15</td><td>4/15</td><td>3/5 · 2/5</td><td>1/5 · 1/5</td><td>1/5 · 1/5</td><td>8/20</td><td>4/5</td><td>0</td></tr>
+<tr><td>C</td><td>有效</td><td>3/13</td><td>3/13</td><td>3/15</td><td>1/3 · 1/3</td><td>1/5 · 1/5</td><td>1/5 · 1/5</td><td>6/17</td><td>3/4</td><td>1</td></tr>
+<tr><td>O</td><td>首答</td><td>6/15</td><td>6/15</td><td>6/15</td><td>3/5 · 3/5</td><td>2/5 · 2/5</td><td>1/5 · 1/5</td><td>12/20</td><td>5/5</td><td>0</td></tr>
+<tr><td>O</td><td>有效</td><td>5/14</td><td>5/14</td><td>5/15</td><td>2/4 · 2/4</td><td>2/5 · 2/5</td><td>1/5 · 1/5</td><td>10/18</td><td>4/4</td><td>1</td></tr>
+<tr><td>E</td><td>首答</td><td>10/15</td><td>10/15</td><td>10/15</td><td>4/5 · 4/5</td><td>4/5 · 4/5</td><td>2/5 · 2/5</td><td>9/20</td><td>0/5</td><td>0</td></tr>
+<tr><td>E</td><td>有效</td><td>8/14</td><td>8/14</td><td>8/15</td><td>3/4 · 3/4</td><td>3/5 · 3/5</td><td>2/5 · 2/5</td><td>8/19</td><td>0/5</td><td>0</td></tr>
+</table></section>
+<section><table>
+<tr><th>配对</th><th>共同有效阳性</th><th>E 积极</th><th>历史组积极</th><th>新增</th><th>丢失</th></tr>
+<tr><td>E 对 A</td><td>14/15</td><td>8/14</td><td>2/14</td><td>B08, B38, B03, B12, B40, B32</td><td>无</td></tr>
+<tr><td>E 对 B</td><td>10/15</td><td>6/10</td><td>2/10</td><td>B38, B12, B40, B32</td><td>无</td></tr>
+<tr><td>E 对 C</td><td>13/15</td><td>7/13</td><td>3/13</td><td>B38, B03, B21, B40, B32</td><td>B02</td></tr>
+<tr><td>E 对 O</td><td>14/15</td><td>8/14</td><td>5/14</td><td>B08, B38, B03, B12, B40, B32</td><td>B05, B13, B02</td></tr>
+</table></section>
+<p>全组复算只评有三项完整日线组件且时序正确的结果。核对所引日期的最高价与模型所报价格是否均等于两低之间的最大值。PA-DB-004 另限正式引用该卡的有效输出。无分母记 N/A。</p>
+<section><table>
+<tr><th>组</th><th>首答区间错误</th><th>有效区间错误</th><th>有效错误题号</th><th>DB-004 有效复算正确</th></tr>
+<tr><td>A</td><td>3/13</td><td>3/11</td><td>B38, B16, B13</td><td>N/A (0/0)</td></tr>
+<tr><td>B</td><td>5/12</td><td>5/11</td><td>B10, B38, B16, B13, B12</td><td>4/8</td></tr>
+<tr><td>C</td><td>2/8</td><td>2/8</td><td>B38, B13</td><td>2/2</td></tr>
+<tr><td>O</td><td>4/12</td><td>4/12</td><td>B10, B16, B29, B21</td><td>N/A (0/0)</td></tr>
+<tr><td>E</td><td>0/9</td><td>0/8</td><td>—</td><td>1/1</td></tr>
+</table></section>
+<p>Phase 3 全部含 D 差异任务的 DB-004 复算正确率 6/10，本轮 E 为 1/1。分母是有完整组件的引用实例，不是配对题数。</p>
+<h2>5 道阴性对照原话</h2>
+<p>各组列出首答与有效结论。逐字摘录通过校验的原始响应的关键位字段。若未通过则展示首答原话，并保留失败标记。</p>
+<h3>B36 · RKLB · 2026-06-10</h3>
+<p>A · unknown/invalidated → unknown/invalidated · 有效</p>
+<p>“64.46与56.13为两个下探低点，但第二低点大幅下破，未形成守稳；75.06颈线未被收盘突破。”</p>
+<p>B · double_bottom/invalidated → double_bottom/invalidated · 有效</p>
+<p>“价格自64.46反弹至75.06后再度下破至56.13，颈线75.06未被收盘突破，支撑测试失败。”</p>
+<p>C · unknown/unclear → unknown/unclear · 有效</p>
+<p>“价格自151.0急跌后于101.2首次触及前低区域，次日低点104.41略高但无有效反弹腿，支撑测试尚不充分。”</p>
+<p>O · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“64.46与56.13构成两次下探，但第二低点显著更低；75.06颈线未被有效收复，随后价格先反弹后大幅回落。”</p>
+<p>E · unknown/unclear → unknown/unclear · 有效</p>
+<p>“价格自151.0高点回落，6月9日下探101.20后收于108.23，6月10日收于105.05；101.20附近仅见盘中测试，尚无收盘守稳或反转确认。”</p>
+<h3>B16 · GOOGL · 2026-02-12</h3>
+<p>A · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格自296.12反弹至322.5后回落，2月5日低点306.46高于前低，2月12日收309.0仍处颈线下方，属于双底候选但未确认。”</p>
+<p>B · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格自349.0高点急跌至306.46后反弹至316.24，随后回落至307.20，仍在前低296.12上方；颈线340.49未被收盘突破，支撑测试尚未确认守稳。”</p>
+<p>C · three_push_wedge/candidate → three_push_wedge/candidate · 有效</p>
+<p>“价格在306.46-307.20区域两次获得支撑，但第二推与第三推低点几乎持平，未呈现收敛下移；当前收盘309.0仍低于前反弹高点327.70，反转未确认。”</p>
+<p>O · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格自349.0高点急跌至306.46后反弹至316.24，2月12日再探307.20，仍处于前期低点区域附近，但未收复322.5颈线。”</p>
+<p>E · support_buy/unclear → support_buy/unclear · 有效</p>
+<p>“价格自349.0急跌至306.4599914550781后反弹至330.3800048828125，随后回落；最新低点307.20001220703125接近前低但收盘309.0偏弱，支撑仅处于接近测试阶段。”</p>
+<h3>B29 · BE · 2025-03-26</h3>
+<p>A · double_bottom/candidate → 无输出 · 失败，首答摘录</p>
+<p>“20.25-20.69构成前期低点支撑区，3月4日下探20.25后收回，但3月26日收22.28仍处于颈线25.31下方，支撑测试尚未转化为反转确认。”</p>
+<p>B · double_bottom/candidate → 无输出 · 失败，首答摘录</p>
+<p>“价格在20.69与20.25两次测试20-21区域后反弹，但反弹高点26.53后回落，当前22.28位于颈线下方，结构仍待确认。”</p>
+<p>C · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格在20.69与20.25形成两次测试，中间反弹至25.31后回落；最新低点22.065未跌破前低，但未收盘站上颈线。”</p>
+<p>O · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格自20.25反弹至25.86后回落，3月26日低点22.065未跌破前低，但收盘22.28仍弱，未确认守稳或突破颈线。”</p>
+<p>E · support_buy/invalidated → support_buy/invalidated · 有效</p>
+<p>“价格自3月20日高点26.53回落，3月26日最低22.065下探并收于22.28，收盘低于3月18日低点22.39约0.49%，属于收盘跌破支撑的测试，而非守稳。”</p>
+<h3>B23 · TSLA · 2025-12-30</h3>
+<p>A · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“382.78与383.76构成近似双底支撑区，b33反弹至428.94形成颈线；b40回踩422.12后收于429.24，略站上颈线，但确认力度有限。”</p>
+<p>B · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格在382.78与383.76附近形成近似等高二次测试，随后反弹但未站上428.94颈线。”</p>
+<p>C · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“价格在382.78与383.76两次测试同一支撑区域后反弹，12月2日收盘429.24小幅站上颈线428.94，但突破幅度有限，需后续跟随确认。”</p>
+<p>O · double_bottom/candidate → double_bottom/candidate · 有效</p>
+<p>“382.78与383.76构成近似双底支撑区，第二低点略低但随后收回；颈线428.94尚未被收盘突破。”</p>
+<p>E · unknown/unclear → unknown/unclear · 有效</p>
+<p>“价格自498.8299865722656回落，最新收于454.42999267578125，低于EMA20 462.6552；453.8299865722656为最新低点，尚非确认摆动低点。”</p>
+<h3>B19 · NVDA · 2026-01-14</h3>
+<p>A · double_bottom/candidate → 无输出 · 失败，首答摘录</p>
+<p>“169.55与170.31构成近似双低支撑区，价格二次测试后反弹；188.0为中间反弹颈线，当前收盘183.14仍在其下方，未完成颈线突破确认。”</p>
+<p>B · double_bottom/candidate → 无输出 · 失败，首答摘录</p>
+<p>“价格在169.55与170.31附近形成两次下探，中间反弹至188.0；最新b59收于183.14，仍位于颈线下方，尚未完成收盘突破确认。”</p>
+<p>C · three_push_wedge/candidate → 无输出 · 失败，首答摘录</p>
+<p>“169.55与170.31构成相邻低点支撑区，价格两次下探后反弹；当前183.14仍在该支撑上方，但未形成对最后下推的持续收复。”</p>
+<p>O · double_bottom/candidate → 无输出 · 失败，首答摘录</p>
+<p>“11月26日低点169.55后反弹至188附近，12月1日次低173.68高于前低，但12月17日再度下探170.31并收于170.94，随后反弹未能收盘突破188颈线；当前183.14仍处颈线下方。”</p>
+<p>E · double_bottom/invalidated → double_bottom/invalidated · 有效</p>
+<p>“价格在186附近形成两次低点后反弹至192.92999267578125，但随后回落并在最新K线跌破第二低点，支撑测试尚未守稳。”</p>
+<h2>资源与校验</h2>
+<p>P95 为任务耗时最近秩，包含纠错。金额按缓存命中及模型用量核算，未经供应商账单核对。历史组金额不计入本次上限。合法率核对卡片 ID 与实际注入正文哈希，不代表应用正确。</p>
+<section><table>
+<tr><th>组</th><th>调用</th><th>60根保留</th><th>卡片保留/裁剪</th><th>合法引用</th><th>引用率</th><th>输入均值</th><th>核销</th><th>未结</th><th>P95 秒</th></tr>
+<tr><td>A</td><td>24</td><td>24/24</td><td>0 / 0</td><td>N/A (0/0)</td><td>0/17</td><td>133423/24 = 5559.3</td><td>$0.035290</td><td>$0.000000</td><td>9.167</td></tr>
+<tr><td>B</td><td>28</td><td>28/28</td><td>84 / 0</td><td>10/10</td><td>10/13</td><td>183085/28 = 6538.8</td><td>$0.080472</td><td>$0.000000</td><td>11.879</td></tr>
+<tr><td>C</td><td>25</td><td>25/25</td><td>75 / 0</td><td>7/7</td><td>7/17</td><td>161856/25 = 6474.2</td><td>$0.072720</td><td>$0.000000</td><td>8.053</td></tr>
+<tr><td>O</td><td>22</td><td>22/22</td><td>66 / 0</td><td>6/6</td><td>5/18</td><td>140498/22 = 6386.3</td><td>$0.062133</td><td>$0.000000</td><td>8.733</td></tr>
+<tr><td>E</td><td>24</td><td>24/24</td><td>70 / 2</td><td>9/9</td><td>8/19</td><td>181587/24 = 7566.1</td><td>$0.077709</td><td>$0.000000</td><td>7.334</td></tr>
+<tr><td>AAPL 专项</td><td>4</td><td>4/4</td><td>10 / 2</td><td>N/A (0/0)</td><td>0/1</td><td>31873/4 = 7968.2</td><td>$0.014719</td><td>$0.000000</td><td>10.714</td></tr>
+<tr><td>本轮合计</td><td>28</td><td>28/28</td><td>80 / 4</td><td>9/9</td><td>8/20</td><td>213460/28 = 7623.6</td><td>$0.092428</td><td>$0.000000</td><td>7.972</td></tr>
+</table></section>
+<h2>20 题逐题明细</h2>
+<section><table>
+<tr><th>题号</th><th>标的</th><th>分层</th><th>E 首答</th><th>E 有效</th><th>逐次错误</th><th>正式引用</th><th>调用</th><th>耗时秒</th></tr>
+<tr><td>B10</td><td>AMZN</td><td>support_buy</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>4.229</td></tr>
+<tr><td>B08</td><td>MSFT</td><td>double_bottom</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>3.032</td></tr>
+<tr><td>B26</td><td>MU</td><td>support_buy</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>3.721</td></tr>
+<tr><td>B36</td><td>RKLB</td><td>control</td><td>unknown/unclear</td><td>unknown/unclear</td><td>—</td><td>PA-CE-020, PA-WG-004</td><td>1</td><td>2.835</td></tr>
+<tr><td>B05</td><td>MSFT</td><td>three_push_wedge</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>3.475</td></tr>
+<tr><td>B38</td><td>BRK.B</td><td>three_push_wedge</td><td>three_push_wedge/candidate</td><td>three_push_wedge/candidate</td><td>trend_context</td><td>—</td><td>2</td><td>6.548</td></tr>
+<tr><td>B16</td><td>GOOGL</td><td>control</td><td>support_buy/unclear</td><td>support_buy/unclear</td><td>—</td><td>PA-MC-015</td><td>1</td><td>3.778</td></tr>
+<tr><td>B20</td><td>NVDA</td><td>double_bottom</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>3.558</td></tr>
+<tr><td>B03</td><td>AAPL</td><td>three_push_wedge</td><td>three_push_wedge/candidate</td><td>three_push_wedge/candidate</td><td>—</td><td>—</td><td>1</td><td>3.788</td></tr>
+<tr><td>B27</td><td>MU</td><td>double_bottom</td><td>double_bottom/candidate</td><td>unknown/unclear</td><td>stale</td><td>PA-DB-004</td><td>2</td><td>6.106</td></tr>
+<tr><td>B29</td><td>BE</td><td>control</td><td>support_buy/invalidated</td><td>support_buy/invalidated</td><td>—</td><td>PA-SB-006</td><td>1</td><td>3.337</td></tr>
+<tr><td>B13</td><td>GOOGL</td><td>three_push_wedge</td><td>three_push_wedge/candidate</td><td>unknown/unclear</td><td>stale</td><td>—</td><td>2</td><td>7.334</td></tr>
+<tr><td>B02</td><td>AAPL</td><td>support_buy</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>3.479</td></tr>
+<tr><td>B21</td><td>TSLA</td><td>double_bottom</td><td>double_bottom/candidate</td><td>double_bottom/candidate</td><td>—</td><td>—</td><td>1</td><td>3.491</td></tr>
+<tr><td>B23</td><td>TSLA</td><td>control</td><td>unknown/unclear</td><td>unknown/unclear</td><td>—</td><td>PA-DB-004</td><td>1</td><td>2.391</td></tr>
+<tr><td>B19</td><td>NVDA</td><td>control</td><td>double_bottom/invalidated</td><td>double_bottom/invalidated</td><td>—</td><td>PA-DB-004</td><td>1</td><td>3.328</td></tr>
+<tr><td>B12</td><td>AMZN</td><td>three_push_wedge</td><td>three_push_wedge/candidate</td><td>three_push_wedge/candidate</td><td>—</td><td>PA-WG-006</td><td>1</td><td>7.972</td></tr>
+<tr><td>B40</td><td>BRK.B</td><td>support_buy</td><td>support_buy/candidate</td><td>support_buy/candidate</td><td>—</td><td>PA-CE-002</td><td>1</td><td>3.764</td></tr>
+<tr><td>B33</td><td>RKLB</td><td>double_bottom</td><td>three_push_wedge/candidate</td><td>无输出</td><td>trend_context, stale</td><td>—</td><td>2</td><td>6.894</td></tr>
+<tr><td>B32</td><td>BE</td><td>support_buy</td><td>support_buy/candidate</td><td>support_buy/candidate</td><td>—</td><td>—</td><td>1</td><td>3.464</td></tr>
+</table></section>
+<h2>口径与局限</h2>
+<p>超过 15 根，或低点后涨至少 12%、后峰高于最新日高且收盘自峰回撤至少 7%，标为历史背景。额外标出低点相差不超过 3.5% 的一对过期锚点。三推使用连续下降的三个确认低点，独立反弹峰须严格位于相邻低点之间且高于两端日高。支撑接近按上方 1.5% 内、期间未收破取最近确认低点。</p>
+<p>信号仅在最终阳线判断。强实体占振幅至少 55%、收在上四分位且高于前日高点，或下影至少 40%、收盘位置至少 65% 且下探前日低点。EMA20 用窗口前 20 收盘均值初始化，量比以之前 20 日均量为分母。均为工程启发式，非独立验证的交易规则。</p>
+<p>历史补录只验证观察时间与冻结版本。原题库按事后涨跌筛选，机械分层不是人工真值。模型可能合理识别其他候选。样本仅 10 只股票，旧窗口已用于定位问题；改善不等于样本外收益或交易建议。</p></body></html>
