@@ -45,7 +45,18 @@ def prompt(stage, agent):
         "Keep prose brief in Chinese. Use at most six components and six references. Empty arrays if none. references: use ref_id=bar_ref and record_id=b-number. Use [] for rule_version_ids unless copying exact id. "
     )
     if stage == "stage1":
-        text += "Blind price action analysis. Include counterevidence and data gaps. Copy component prices as exact strings, never round. "
+        text += (
+            "Blind price action analysis. Include counterevidence and data gaps. "
+            "Copy component prices as exact strings, never round. "
+            "Evaluate double_bottom, three_push_wedge and support_buy equally using the frozen rules. "
+            "Choose unknown when appropriate. Do not default to double_bottom. "
+            "Use each component.label at most once, keeping ONE most representative bar. "
+            "Order by trade_date (NOT price): first_low earlier than neckline_high earlier than "
+            "second_low on or before breakout_or_reversal_bar; push_1 earlier than bounce_1 "
+            "earlier than push_2 earlier than bounce_2 earlier than push_3 on or before "
+            "breakout_or_reversal_bar; support_level earlier than support_touch on or before "
+            "breakout_or_reversal_bar. "
+        )
     else:
         text += (
             "Check each condition id exactly once, including invalidation and exit. Respect program_facts[id]=[required status or null, facts]. Compare each independently, a false inequality means not_met. Cite its target bar_ref. For requires_close: forming=pending_close, "
@@ -243,8 +254,6 @@ async def stage_call(
     async def call():
         nonlocal raw, audit
         context["rules"] = [{k: r[k] for k in ("id", "title", "body_text")} for r in rules]
-        if repair:
-            context["correct_fields"] = repair
         if agent:
             state = current(db, jid)
             context["remaining"] = [
@@ -257,6 +266,12 @@ async def stage_call(
                 system[: system.index("Copy blind.pattern")]
                 + "Judge the chart directly given the user view. No prior verdict is shown. If a specific additional pattern rule determines your verdict, cite its exact rule id in new_evidence_or_rule_refs and set unchanged_from_stage1=false. Otherwise use [] and true. "
                 + system[system.index("Advice is never") :]
+            )
+        if repair:
+            system += (
+                f" Your previous JSON failed validation: {repair}. Inspect previous_invalid_output "
+                "in input, fix ONLY the validation violation without inventing contradictions, "
+                "and return valid JSON."
             )
         audit = compact(system, context, evidence, history, critical=critical)
         if hide_profile and stage == "stage2_combined":
@@ -397,6 +412,26 @@ async def stage_call(
             if not retry:
                 raise ValueError("failed_needs_manual") from exc
             repair = str(exc)
+            # Do not promote arbitrary model-provided field names or reference IDs to instructions.
+            if repair.startswith("references: invalid version ") and not re.fullmatch(
+                r"references: invalid version [A-Z0-9.-]+/[DW]/\d{4}-\d{2}-\d{2}", repair
+            ):
+                repair = "references: invalid version. Match ref_id to the supplied record_id"
+            elif repair.startswith("[("):
+                repair = "Output schema mismatch. Check fields and types against the required shape"
+            if stage == "stage1":
+                fields = ("pattern", "references")
+                if not repair.startswith("components:"):
+                    fields += ("trend_context",)
+            else:
+                fields = ("pattern_verdict", "conditions", "references")
+                if not repair.startswith(("conditions:", "pattern_verdict:")):
+                    fields += ("advice", "clarification_question")
+            context["previous_invalid_output"] = (
+                {k: candidate[k] for k in fields if k in candidate}
+                if isinstance(candidate, dict)
+                else {"invalid_json": str(raw)[:512]}
+            )
             continue
         question = output.get("clarification_question")
         if question:

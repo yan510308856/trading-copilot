@@ -3,7 +3,7 @@ import json
 
 import pytest
 from app.config import LIMITS
-from app.db.records import dump, rows
+from app.db.records import rows
 from app.domain.schemas import Condition
 from app.harness import engine, validator
 from app.harness.compactor import InputLimit, compact, count_tokens
@@ -39,7 +39,12 @@ def test_fake_ref(db, queued, fake, blind, comparison, repair):
     adapter = fake(bad, blind if repair else bad, comparison)
     final = asyncio.run(engine.run(db, queued, adapter))
     assert final["repair_retries_used"] == 1 and final["turns_used"] == (3 if repair else 2)
-    assert "correct_fields" in dump(adapter.calls[1])
+    system, user = adapter.calls[1]["messages"]
+    assert "Your previous JSON failed validation: evidence_refs: unknown or outside cutoff." in system["content"]
+    assert "fix ONLY the validation violation" in system["content"]
+    previous = json.loads(user["content"])["previous_invalid_output"]
+    assert previous == {key: bad[key] for key in ("pattern", "references", "trend_context")}
+    assert "previous_invalid_output" not in json.loads(adapter.calls[0]["messages"][1]["content"])
     assert db.execute(
         "SELECT count(*) FROM llm_calls WHERE purpose='repair_retry' AND status='settled'"
     ).fetchone() == (1,)
@@ -236,13 +241,14 @@ def test_free_text_aliases():
             [0, 2],
             r"duplicate first_low .*2026-11-25.*2026-12-11",
         ),
-        ("double_bottom", "first_low second_low", [0, 0], "first_low .* < second_low"),
+        ("double_bottom", "first_low second_low", [0, 0], "first_low .*must be earlier than second_low"),
         (
             "double_bottom",
             "first_low neckline_high second_low breakout_or_reversal_bar",
             [0, 1, 2, 2],
             None,
         ),
+        ("double_bottom", "second_low breakout_or_reversal_bar", [2, 1], "must be on or before"),
         ("double_bottom", "second_low first_low", [2, 0], None),
         ("double_bottom", "first_low second_low", [5, 2], None),
         (
@@ -297,7 +303,52 @@ def test_component_order(blind, bar, pattern, labels, indices, error):
         ],
     )
     if error:
-        with pytest.raises(ValueError, match=error):
+        with pytest.raises(ValueError, match=error) as exc:
             validator.validate("stage1", blind, evidence, [])
+        message = str(exc.value)
+        if "duplicate" in error:
+            assert "keep only ONE most representative bar for first_low" in message
+        else:
+            assert message.count("trade_date") == 2 and "NOT price" in message and "<" not in message
     else:
         assert validator.validate("stage1", blind, evidence, []) == blind
+
+def test_stage1_contract():
+    text = engine.prompt("stage1", False)
+    assert "component.label at most once" in text and "NOT price" in text and "<" not in text
+    assert "Do not default to double_bottom" in text
+    assert text.count("on or before breakout_or_reversal_bar") == 3
+
+
+def test_stage2_directed_repair(db, queued, fake, blind, comparison):
+    rejected = comparison | {"conditions": comparison["conditions"][:-1]}
+    adapter = fake(blind, rejected, comparison)
+    result = asyncio.run(engine.run(db, queued, adapter))
+    assert result["status"] == "completed"
+    system, user = adapter.calls[2]["messages"]
+    assert "Your previous JSON failed validation: conditions: require exactly" in system["content"]
+    ctx = json.loads(user["content"])
+    assert ctx["previous_invalid_output"]["conditions"] == rejected["conditions"]
+    assert "correct_fields" not in ctx and ctx["blind"]["pattern"] == blind["pattern"]
+
+
+def test_repair_respects_token_limit(db, queued, fake, blind):
+    bad = blind | {"pattern": blind["pattern"] | {"data_gaps": ["x" * 30000]},
+                   "references": [dict(ref_id="invalid", item_kind="bar", record_id="b0")]}
+    adapter = fake(bad)
+    result = asyncio.run(engine.run(db, queued, adapter))
+    assert len(adapter.calls) == 1 and "输入超限" in result["failure_reason"]
+
+
+def test_duplicate_repair_message(db, queued, fake, blind, comparison):
+    component = dict(label="first_low", bar_ref="AAPL/D/2024-01-01", price="8")
+    bad = blind | {"pattern": blind["pattern"] | {"components": [component, component]}}
+    adapter = fake(bad, blind, comparison)
+    job = asyncio.run(engine.run(db, queued, adapter))
+    assert job["status"] == "completed"
+    system, user = adapter.calls[1]["messages"]
+    assert "duplicate first_low (2024-01-01, 2024-01-01); keep only ONE most representative bar for first_low" in system["content"]
+    assert json.loads(user["content"])["previous_invalid_output"] == {
+        "pattern": bad["pattern"], "references": bad["references"]
+    }
+    assert "previous_invalid_output" not in adapter.calls[2]["messages"][1]["content"]

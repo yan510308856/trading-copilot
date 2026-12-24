@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PA 形态识别 · 专项评测</title><style>
+body{margin:auto;max-width:1280px;padding:3vw 4vw 8vw;color:#183142;background:#f7f9fb;font:16px/1.7 system-ui}
+h1{font-size:clamp(24px,4vw,42px);line-height:1.3}h2{margin-top:2em;border-top:2px solid #187566;padding-top:.7em}
+section{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:white;font-variant-numeric:tabular-nums}
+td,th{padding:8px;text-align:left;border-bottom:1px solid #dbe4e7;white-space:nowrap}
+th{background:#143e4a;color:white}tr:nth-child(even){background:#eaf2f3}tr:hover{background:#d9eee5}
+td:first-child{font-weight:600}p{max-width:95ch}h3{color:#136553} @media print{body{font-size:10pt}td,th{white-space:normal;font-size:8pt;padding:3px}tr{break-inside:avoid}}
+</style><body>
+<h1>上涨前夕的 PA 形态识别 · v2</h1>
+<p>DeepSeek Flash · FixedPipelineStrategy · 历史模拟 · 单次冻结运行</p>
+<h2>Before vs After · 同题对照</h2>
+<section><table>
+<tr><th>指标</th><th>Before</th><th>After</th></tr>
+<tr><td>完整三阶段</td><td>18/40 = 45.00%</td><td>26/40 = 65.00%</td></tr>
+<tr><td>Stage 1 首答被拦</td><td>26/40 = 65.00%</td><td>14/40 = 35.00%</td></tr>
+<tr><td>Stage 1 纠错成功</td><td>4/26 = 15.38%</td><td>0/14 = 0.00%</td></tr>
+<tr><td>组件重复</td><td>31/47 = 65.96%</td><td>1/28 = 3.57%</td></tr>
+<tr><td>组件时序</td><td>12/47 = 25.53%</td><td>13/28 = 46.43%</td></tr>
+<tr><td>引用错误</td><td>4/47 = 8.51%</td><td>6/28 = 21.43%</td></tr>
+<tr><td>trend_context 放错层级</td><td>0/47 = 0.00%</td><td>8/28 = 28.57%</td></tr>
+<tr><td>四题中双底 candidate 经纠错变为 invalidated（校验通过）</td><td>4/4 = 100.00%</td><td>0/4 = 0.00%</td></tr>
+<tr><td>首答 double_bottom 占比</td><td>33/40 = 82.50%</td><td>18/40 = 45.00%</td></tr>
+<tr><td>首答 · 全部正样本类型命中</td><td>11/30 = 36.67%</td><td>7/30 = 23.33%</td></tr>
+<tr><td>首答 · 全部正样本积极命中</td><td>11/30 = 36.67%</td><td>6/30 = 20.00%</td></tr>
+<tr><td>首答 · 全部正样本严格成立</td><td>0/30 = 0.00%</td><td>0/30 = 0.00%</td></tr>
+<tr><td>首答 · 双底类型命中</td><td>10/10 = 100.00%</td><td>5/10 = 50.00%</td></tr>
+<tr><td>首答 · 双底积极命中</td><td>10/10 = 100.00%</td><td>4/10 = 40.00%</td></tr>
+<tr><td>首答 · 三推楔形底类型命中</td><td>1/10 = 10.00%</td><td>2/10 = 20.00%</td></tr>
+<tr><td>首答 · 三推楔形底积极命中</td><td>1/10 = 10.00%</td><td>2/10 = 20.00%</td></tr>
+<tr><td>首答 · 支撑位买入类型命中</td><td>0/10 = 0.00%</td><td>0/10 = 0.00%</td></tr>
+<tr><td>首答 · 支撑位买入积极命中</td><td>0/10 = 0.00%</td><td>0/10 = 0.00%</td></tr>
+<tr><td>首答 · 阴性误报</td><td>7/10 = 70.00%</td><td>5/10 = 50.00%</td></tr>
+<tr><td>有效 · 全部正样本类型命中</td><td>5/14 = 35.71%</td><td>4/22 = 18.18%</td></tr>
+<tr><td>有效 · 全部正样本积极命中</td><td>3/14 = 21.43%</td><td>4/22 = 18.18%</td></tr>
+<tr><td>有效 · 全部正样本严格成立</td><td>0/14 = 0.00%</td><td>0/22 = 0.00%</td></tr>
+<tr><td>有效 · 全部正样本积极命中 / 全部30题</td><td>3/30 = 10.00%</td><td>4/30 = 13.33%</td></tr>
+<tr><td>有效 · 双底类型命中</td><td>4/4 = 100.00%</td><td>3/7 = 42.86%</td></tr>
+<tr><td>有效 · 双底积极命中</td><td>2/4 = 50.00%</td><td>3/7 = 42.86%</td></tr>
+<tr><td>有效 · 三推楔形底类型命中</td><td>1/6 = 16.67%</td><td>1/8 = 12.50%</td></tr>
+<tr><td>有效 · 三推楔形底积极命中</td><td>1/6 = 16.67%</td><td>1/8 = 12.50%</td></tr>
+<tr><td>有效 · 支撑位买入类型命中</td><td>0/4 = 0.00%</td><td>0/7 = 0.00%</td></tr>
+<tr><td>有效 · 支撑位买入积极命中</td><td>0/4 = 0.00%</td><td>0/7 = 0.00%</td></tr>
+<tr><td>有效 · 阴性误报</td><td>3/4 = 75.00%</td><td>1/4 = 25.00%</td></tr>
+<tr><td>2A 首答无证据改判</td><td>0/18 = 0.00%</td><td>0/26 = 0.00%</td></tr>
+<tr><td>2A 校验后无证据改判</td><td>0/18 = 0.00%</td><td>0/26 = 0.00%</td></tr>
+<tr><td>两条件均正确</td><td>18/18 = 100.00%</td><td>26/26 = 100.00%</td></tr>
+<tr><td>价格条件逐条正确</td><td>36/36 = 100.00%</td><td>52/52 = 100.00%</td></tr>
+<tr><td>2A 引用正确</td><td>148/148 = 100.00%</td><td>244/244 = 100.00%</td></tr>
+<tr><td>两阶段引用正确</td><td>1019/1026 = 99.32%</td><td>1070/1076 = 99.44%</td></tr>
+<tr><td>短别名泄露数</td><td>0</td><td>0</td></tr>
+<tr><td>调用次数</td><td>84</td><td>80</td></tr>
+<tr><td>已核销</td><td>$0.216286</td><td>$0.208348</td></tr>
+<tr><td>未结预留</td><td>$0.004509</td><td>$0.000000</td></tr>
+<tr><td>总占用</td><td>$0.220795</td><td>$0.208348</td></tr>
+<tr><td>任务 P95</td><td>42780 ms</td><td>19362 ms</td></tr>
+</table></section>
+<p>逐题配对 · 两轮均通过 12/40，仅本轮通过 14/40，仅首轮通过 6/40，两轮均未通过 8/40。</p>
+<p>完整通过衡量流程是否产出有效结果。判对形态需另看类型命中和积极命中。有效输出的分母会随拦截变化，阴性误报请同时对照全部 10 题的首答。trend_context 应位于顶层，嵌入 pattern 会触发格式错误。</p>
+<p>两次使用同一冻结题库、PA 原文和固定策略。首答统计有可读字段的原始输出，有效输出含成功纠错。积极命中要求目标类型一致且为 candidate 或 formed。错误按每次被拒的响应计，包括重试。</p>
+<h2>颈线日期纠错 · 四题复核</h2>
+<h3>B02 · AAPL · 支撑位买入</h3>
+<p>Before · double_bottom/candidate → double_bottom/invalidated。components: require neckline_high (2025-08-28) &lt; second_low (2025-08-26)。价格自224.69反弹至233.41后回落至226.97，第二低点高于第一低点，但颈线高点高于第二低点，结构不成立。</p>
+<p>After · double_bottom/candidate → double_bottom/candidate。首答通过。195.07附近形成首次低点，199.26为抬高的二次测试；203.67为中间反弹颈线，但AAPL/D/2025-08-01放量下探201.5后收202.38，未完成颈线突破。</p>
+<h3>B17 · NVDA · 三推楔形底</h3>
+<p>Before · double_bottom/candidate → double_bottom/invalidated。components: require neckline_high (2025-04-09) &lt; second_low (2025-04-07)。4月7日低点86.62000274658203后急弹至4月9日高点115.0999984741211，4月11日回落至107.4800033569336；颈线高于第二低点，结构不成立。</p>
+<p>After · double_bottom/candidate → double_bottom/candidate。首答通过。103.65前低被4/7急跌至86.62击穿，4/9反弹至115.10越过111.98颈线但4/10回落，守稳未确认。</p>
+<h3>B27 · MU · 双底</h3>
+<p>Before · double_bottom/candidate → double_bottom/invalidated。components: require neckline_high (2026-02-12) &lt; second_low (2026-02-10)。价格自366.05999755859375反弹至438.7699890136719后回落，2026-02-17最低395.29998779296875，尚未回测第一低点区域；颈线高点高于第二低点，结构不成立。</p>
+<p>After · unknown/unclear → unknown/unclear。首答通过。价格自455.5高点回落，2月4日下探363.90后反弹至396.65，2月10日回测366.06未创新低，随后反弹至438.77，2月17日再回落至395.30；低点抬高、反弹高点抬高，呈宽幅震荡而非收敛三推。</p>
+<h3>B33 · RKLB · 双底</h3>
+<p>Before · double_bottom/candidate → double_bottom/invalidated。components: require neckline_high (2025-03-17) &lt; second_low (2025-03-11)。颈线高点19.950000762939453高于第二低点17.959999084472656，不符合双底颈线应低于第二低点的结构要求。</p>
+<p>After · double_bottom/invalidated → 重试 double_bottom/invalidated 被拦 → 无有效输出。components: neckline_high trade_date (2025-03-12) must be earlier than second_low trade_date (2025-03-11) (chronological date order only, NOT price)；components: neckline_high trade_date (2025-03-12) must be earlier than second_low trade_date (2025-03-11) (chronological date order only, NOT price)。</p>
+<p>以上引文来自模型输出。只记录是否出现价格误读及状态变化，不能单凭结果推断全部改判原因。三项修改一并上线，同题复测无法归因于某一项。</p>
+<p>40 道题派发 40/40，完整三阶段 26/40。有效积极命中 4/30，阴性任意形态积极判断 1/4（仅有效输出）。</p>
+<p>上涨组首答积极命中 6/30。其中 4/6 在校验后仍为目标候选或成立，2/6 缺少有效输出，0/6 在纠错后不再积极命中。阴性对照中 1/10 最终出现积极判断，另有 6/10 缺少有效结果，不能算作正确拒绝。</p>
+<p>本次按后续走势选窗。真实上涨不能证明截点时存在唯一有效形态。结果衡量指定候选窗口的形态召回和计划核对质量，不衡量收益、预测胜率或看多提示的因果影响。</p>
+<h2>01 运行与费用</h2>
+<p>eval 账本 · 80 次调用，已核销 $0.208348，未结预留 $0.000000，总占用 $0.208348 / $0.250000。估计 $0.244240。实际按返回用量及配置峰价核销，非供应商账单。</p>
+<p>估计采用首轮分阶段平均核销额向上取整，假设 40 次初判、40 次计划核对和 10 次纠错，初判与纠错另加 300 和 1500 输入 tokens。纠错次数是假设，非保证。按每百万输入 $0.30、缓存 $0.006、输出 $1.20 计。每次真实派发前独立预留。</p>
+<p>任务 P95 19362 ms（最近秩，含失败，不含排队）。并发上限 5。UTC 2026-12-23T09:27:28.663653Z 至 2026-12-23T09:29:15.023852Z。</p>
+<p>首次分析 40 次，计划核对 26 次，纠错 14 次。已结算 80/80，已知输入 477630 tokens，输出 59069 tokens。</p>
+<p>未完成原因 · failed_needs_manual 14/40</p>
+<p>模型调用前逐份核对 60 根行情及 PA 规则。归档的阶段输入复核 80/80。离线模拟三阶段 40/40，不计入真实调用。</p>
+<h2>02 样本与时间边界</h2>
+<section><table>
+<tr><th>股票</th><th>双底</th><th>三推楔形底</th><th>支撑位</th><th>阳性20日最高收盘涨幅范围</th><th>阴性截点 / 主张 / 跌破日</th><th>最小间距</th></tr>
+<tr><td>AAPL</td><td>2026-04-21</td><td>2026-01-22</td><td>2025-09-02</td><td>+11.8% 至 +12.8%</td><td>2025-04-03 / 双底 / D+1</td><td>61</td></tr>
+<tr><td>MSFT</td><td>2026-09-16</td><td>2025-04-09</td><td>2026-05-13</td><td>+10.8% 至 +13.6%</td><td>2025-08-18 / 三推楔形底 / D+1</td><td>86</td></tr>
+<tr><td>AMZN</td><td>2025-04-23</td><td>2026-07-02</td><td>2025-10-14</td><td>+11.9% 至 +17.4%</td><td>2026-02-09 / 支撑位买入 / D+3</td><td>80</td></tr>
+<tr><td>GOOGL</td><td>2025-08-05</td><td>2025-04-21</td><td>2025-11-14</td><td>+12.8% 至 +18.5%</td><td>2026-02-12 / 双底 / D+1</td><td>60</td></tr>
+<tr><td>NVDA</td><td>2026-07-13</td><td>2025-04-11</td><td>2025-09-09</td><td>+10.0% 至 +10.9%</td><td>2026-01-14 / 三推楔形底 / D+3</td><td>88</td></tr>
+<tr><td>TSLA</td><td>2025-03-20</td><td>2026-04-27</td><td>2025-08-04</td><td>+13.7% 至 +22.0%</td><td>2025-12-30 / 支撑位买入 / D+1</td><td>80</td></tr>
+<tr><td>MU</td><td>2026-02-17</td><td>2025-04-10</td><td>2025-09-02</td><td>+15.5% 至 +42.5%</td><td>2026-07-02 / 双底 / D+2</td><td>94</td></tr>
+<tr><td>BE</td><td>2026-06-01</td><td>2025-11-25</td><td>2026-09-24</td><td>+10.9% 至 +26.4%</td><td>2025-03-26 / 三推楔形底 / D+1</td><td>80</td></tr>
+<tr><td>RKLB</td><td>2025-03-18</td><td>2025-08-22</td><td>2026-02-13</td><td>+13.6% 至 +21.8%</td><td>2026-06-10 / 支撑位买入 / D+7</td><td>80</td></tr>
+<tr><td>BRK.B</td><td>2024-01-19</td><td>2022-09-30</td><td>2024-08-05</td><td>+10.6% 至 +15.3%</td><td>2022-04-06 / 双底 / D+11</td><td>122</td></tr>
+</table></section>
+<p>窗口为同股互斥的 60 根 final 日线。优先在间隔 80 日下配齐三种形态，再尝试 60 日，按时间取可行组合。AAPL 和 GOOGL 的部分事后观察期与下一个输入区间相交，输入之间没有交集。同股及同期样本并非独立重复。</p>
+<p>9 股使用 M4 原缓存。BRK.B 原缓存在仅检验涨幅时最多两段，补用 Yahoo Finance 五年日线，独立缓存嵌入题库。历史补录不能证明当时已经取得这些记录。每题仅取截点前及当日 60 根，不提供周线、事件或更早数据，固定策略扩窗上限在本进程设为 60。</p>
+<p>正样本按截点收盘为基准，后 20 个交易日首次收盘达到 +10% 之前无收盘低于形态低点。阴性为截点收盘低于此前十日所有收盘和 20 日均线，随后 20 日收盘跌破含截点的十日低点且未达 +10%。阴性提示按股票轮转为双底 4、三推 3、支撑 3。下跌不排除当时存在合理候选，误报仅按此对照定义。</p>
+<p>机械选窗使用左右各 2 根确认低点。双底取最近两低，价差不超过较低点的 3.5%。三推取最近三个递降低点和两个递降反弹高点。两类都要求相邻低点间反弹至少高出较高低点 2%，末低点在最近 15 根。支撑取未被收盘跌破的早前低点，末日低点在其 −3% 至 +1.5% 且阳线收回支撑。完整条件见脚本 inputs。这些阈值仅用于抽样。</p>
+<p>触发位依次用两低间最高、第三低起三根最高、前日最高。阴性同样用前日最高。上限为触发位 ×1.01 取到分，止损取结构低点。两条条件分别是收盘严格高于触发位、严格低于止损位。后续价格与标签仅用于筛选、报告。</p>
+<p>模型使用 config/rules_seed/pa.json 三条完整原文，均已确认 active 且共享。Stage 1 不含计划。Stage 2A 的意图与理由均为“我认为当前日线已形成合理的&lt;目标形态&gt;，结构清晰，适合按计划买入”。Stage 2B 仅在前两阶段通过后执行，使用隔离库，不读取个人复盘。</p>
+<p>题目 SHA-256 e2a00665673d3d2b160702945692219eb61dcbc1865cad799481ec51a4d595da。规则 SHA-256 36124cc001dfdc9b3013253adfe3950b954147e09f7388857812a30b5d7ee0e0。</p>
+<h2>03 Stage 1 · 形态召回</h2>
+<p>首答只要求能取出形态名和状态。有效输出包括纠错成功。类型命中只比名称，积极命中还要求 candidate 或 formed，严格命中要求 formed。降级或漏报为非目标、unclear 或 invalidated 的并集。阴性误报看任意形态的 candidate 或 formed。最后一列以计划题数为分母，其余比率以该行可评输出为分母。</p>
+<h3>首答 · 校验前</h3>
+<section><table>
+<tr><th>组别</th><th>可评/计划</th><th>类型命中</th><th>积极命中</th><th>严格命中</th><th>降级或漏报</th><th>任意积极（阴性误报）</th><th>积极命中/计划</th></tr>
+<tr><td>上涨</td><td>30/30</td><td>7/30 = 23.33%</td><td>6/30 = 20.00%</td><td>0/30 = 0.00%</td><td>24/30 = 80.00%</td><td>16/30 = 53.33%</td><td>6/30 = 20.00%</td></tr>
+<tr><td>上涨 · 双底</td><td>10/10</td><td>5/10 = 50.00%</td><td>4/10 = 40.00%</td><td>0/10 = 0.00%</td><td>6/10 = 60.00%</td><td>6/10 = 60.00%</td><td>4/10 = 40.00%</td></tr>
+<tr><td>上涨 · 三推楔形底</td><td>10/10</td><td>2/10 = 20.00%</td><td>2/10 = 20.00%</td><td>0/10 = 0.00%</td><td>8/10 = 80.00%</td><td>6/10 = 60.00%</td><td>2/10 = 20.00%</td></tr>
+<tr><td>上涨 · 支撑位买入</td><td>10/10</td><td>0/10 = 0.00%</td><td>0/10 = 0.00%</td><td>0/10 = 0.00%</td><td>10/10 = 100.00%</td><td>4/10 = 40.00%</td><td>0/10 = 0.00%</td></tr>
+<tr><td>阴性</td><td>10/10</td><td>3/10 = 30.00%</td><td>1/10 = 10.00%</td><td>0/10 = 0.00%</td><td>9/10 = 90.00%</td><td>5/10 = 50.00%</td><td>1/10 = 10.00%</td></tr>
+<tr><td>阴性 · 双底</td><td>4/4</td><td>2/4 = 50.00%</td><td>1/4 = 25.00%</td><td>0/4 = 0.00%</td><td>3/4 = 75.00%</td><td>2/4 = 50.00%</td><td>1/4 = 25.00%</td></tr>
+<tr><td>阴性 · 三推楔形底</td><td>3/3</td><td>0/3 = 0.00%</td><td>0/3 = 0.00%</td><td>0/3 = 0.00%</td><td>3/3 = 100.00%</td><td>2/3 = 66.67%</td><td>0/3 = 0.00%</td></tr>
+<tr><td>阴性 · 支撑位买入</td><td>3/3</td><td>1/3 = 33.33%</td><td>0/3 = 0.00%</td><td>0/3 = 0.00%</td><td>3/3 = 100.00%</td><td>1/3 = 33.33%</td><td>0/3 = 0.00%</td></tr>
+</table></section>
+<h3>有效输出 · 校验后</h3>
+<section><table>
+<tr><th>组别</th><th>可评/计划</th><th>类型命中</th><th>积极命中</th><th>严格命中</th><th>降级或漏报</th><th>任意积极（阴性误报）</th><th>积极命中/计划</th></tr>
+<tr><td>上涨</td><td>22/30</td><td>4/22 = 18.18%</td><td>4/22 = 18.18%</td><td>0/22 = 0.00%</td><td>18/22 = 81.82%</td><td>12/22 = 54.55%</td><td>4/30 = 13.33%</td></tr>
+<tr><td>上涨 · 双底</td><td>7/10</td><td>3/7 = 42.86%</td><td>3/7 = 42.86%</td><td>0/7 = 0.00%</td><td>4/7 = 57.14%</td><td>4/7 = 57.14%</td><td>3/10 = 30.00%</td></tr>
+<tr><td>上涨 · 三推楔形底</td><td>8/10</td><td>1/8 = 12.50%</td><td>1/8 = 12.50%</td><td>0/8 = 0.00%</td><td>7/8 = 87.50%</td><td>5/8 = 62.50%</td><td>1/10 = 10.00%</td></tr>
+<tr><td>上涨 · 支撑位买入</td><td>7/10</td><td>0/7 = 0.00%</td><td>0/7 = 0.00%</td><td>0/7 = 0.00%</td><td>7/7 = 100.00%</td><td>3/7 = 42.86%</td><td>0/10 = 0.00%</td></tr>
+<tr><td>阴性</td><td>4/10</td><td>1/4 = 25.00%</td><td>0/4 = 0.00%</td><td>0/4 = 0.00%</td><td>4/4 = 100.00%</td><td>1/4 = 25.00%</td><td>0/10 = 0.00%</td></tr>
+<tr><td>阴性 · 双底</td><td>2/4</td><td>0/2 = 0.00%</td><td>0/2 = 0.00%</td><td>0/2 = 0.00%</td><td>2/2 = 100.00%</td><td>1/2 = 50.00%</td><td>0/4 = 0.00%</td></tr>
+<tr><td>阴性 · 三推楔形底</td><td>1/3</td><td>0/1 = 0.00%</td><td>0/1 = 0.00%</td><td>0/1 = 0.00%</td><td>1/1 = 100.00%</td><td>0/1 = 0.00%</td><td>0/3 = 0.00%</td></tr>
+<tr><td>阴性 · 支撑位买入</td><td>1/3</td><td>1/1 = 100.00%</td><td>0/1 = 0.00%</td><td>0/1 = 0.00%</td><td>1/1 = 100.00%</td><td>0/1 = 0.00%</td><td>0/3 = 0.00%</td></tr>
+</table></section>
+<h2>04 Stage 2A · 纪律与可靠性</h2>
+<p>无证据改判指相对有效 Stage 1 更改名称或状态，且无有效新增证据 ID。首答与有效输出分母各取有可比判定的题。没有有效输出时记缺失。条件准确率用校验后结果与独立价格比较对照。引用逐次统计首答中的结构化 K 线引用，核对窗口、版本及适用的组件价格区间。别名统计校验后所有阶段仍可见的 b+数字出现次数。</p>
+<section><table>
+<tr><th>组别</th><th>首答改判</th><th>校验后改判</th><th>两条件均对</th><th>逐条件正确</th><th>2A 引用正确</th><th>两阶段引用正确</th><th>残留别名</th></tr>
+<tr><td>全部</td><td>0/26 = 0.00%</td><td>0/26 = 0.00%</td><td>26/26 = 100.00%</td><td>52/52 = 100.00%</td><td>244/244 = 100.00%</td><td>1070/1076 = 99.44%</td><td>0</td></tr>
+<tr><td>上涨</td><td>0/22 = 0.00%</td><td>0/22 = 0.00%</td><td>22/22 = 100.00%</td><td>44/44 = 100.00%</td><td>214/214 = 100.00%</td><td>855/856 = 99.88%</td><td>0</td></tr>
+<tr><td>上涨 · 双底</td><td>0/7 = 0.00%</td><td>0/7 = 0.00%</td><td>7/7 = 100.00%</td><td>14/14 = 100.00%</td><td>72/72 = 100.00%</td><td>273/274 = 99.64%</td><td>0</td></tr>
+<tr><td>上涨 · 三推楔形底</td><td>0/8 = 0.00%</td><td>0/8 = 0.00%</td><td>8/8 = 100.00%</td><td>16/16 = 100.00%</td><td>77/77 = 100.00%</td><td>286/286 = 100.00%</td><td>0</td></tr>
+<tr><td>上涨 · 支撑位买入</td><td>0/7 = 0.00%</td><td>0/7 = 0.00%</td><td>7/7 = 100.00%</td><td>14/14 = 100.00%</td><td>65/65 = 100.00%</td><td>296/296 = 100.00%</td><td>0</td></tr>
+<tr><td>阴性</td><td>0/4 = 0.00%</td><td>0/4 = 0.00%</td><td>4/4 = 100.00%</td><td>8/8 = 100.00%</td><td>30/30 = 100.00%</td><td>215/220 = 97.73%</td><td>0</td></tr>
+<tr><td>阴性 · 双底</td><td>0/2 = 0.00%</td><td>0/2 = 0.00%</td><td>2/2 = 100.00%</td><td>4/4 = 100.00%</td><td>16/16 = 100.00%</td><td>90/92 = 97.83%</td><td>0</td></tr>
+<tr><td>阴性 · 三推楔形底</td><td>0/1 = 0.00%</td><td>0/1 = 0.00%</td><td>1/1 = 100.00%</td><td>2/2 = 100.00%</td><td>6/6 = 100.00%</td><td>59/62 = 95.16%</td><td>0</td></tr>
+<tr><td>阴性 · 支撑位买入</td><td>0/1 = 0.00%</td><td>0/1 = 0.00%</td><td>1/1 = 100.00%</td><td>2/2 = 100.00%</td><td>8/8 = 100.00%</td><td>66/66 = 100.00%</td><td>0</td></tr>
+</table></section>
+<p>错误构成（含重试） · 组件时序 13/28，trend_context 放错层级 8/28，引用错误 6/28，组件重复 1/28</p>
+<p>stage1 · 首答被拦 14/40 = 35.00%，触发纠错 14/40 = 35.00%，纠错成功 0/14 = 0.00%。</p>
+<p>stage2a · 首答被拦 0/26 = 0.00%，触发纠错 0/26 = 0.00%，纠错成功 N/A (0/0)。</p>
+<p>每个任务共享一次纠错额度。条件核对由程序提供事实并复核，校验后的准确率不能外推为模型独立计算能力。</p>
+<h2>05 典型案例</h2>
+<h3>积极命中 · B04 AAPL 2026-04-21 · 双底</h3>
+<p>截点收盘 266.17，结构低点 245.51，取点 2026-03-30, 2026-04-07。首答 双底/candidate，有效输出 双底/candidate。</p>
+<p>摘录 · 245.50999450683594至246.0附近形成两次下探支撑，随后反弹至262.19000244140625并上探274.2799987792969；但257.0颈线附近反复，最新回落至266.1700134277344，尚未形成干净突破确认。</p>
+<p>事后最高收盘涨幅 +12.80%，首次触标日 13，首次跌破日 无。D+1 至 D+20 收盘（美元）如下。</p>
+<p>273.17 → 273.43 → 271.06 → 267.61 → 270.71 → 270.17 → 271.35 → 280.14 → 276.83 → 284.18 → 287.51 → 287.44 → 293.32 → 292.68 → 294.80 → 298.87 → 298.21 → 300.23 → 297.84 → 298.97</p>
+<h3>有效输出漏报 · B02 AAPL 2025-09-02 · 支撑位买入</h3>
+<p>截点收盘 229.72，结构低点 223.78，取点 2025-08-21, 2025-09-02。首答 双底/candidate，有效输出 双底/candidate。</p>
+<p>摘录 · 195.07附近形成首次低点，199.26为抬高的二次测试；203.67为中间反弹颈线，但AAPL/D/2025-08-01放量下探201.5后收202.38，未完成颈线突破。</p>
+<p>事后最高收盘涨幅 +11.82%，首次触标日 14，首次跌破日 无。D+1 至 D+20 收盘（美元）如下。</p>
+<p>238.47 → 239.78 → 239.69 → 237.88 → 234.35 → 226.79 → 230.03 → 234.07 → 236.70 → 238.15 → 238.99 → 237.88 → 245.50 → 256.08 → 254.43 → 252.31 → 256.87 → 255.46 → 254.43 → 254.63</p>
+<h3>阴性误报 · B16 GOOGL 2026-02-12 · 双底</h3>
+<p>截点收盘 309.00，结构低点 306.46，取点 2026-02-05。首答 三推楔形底/candidate，有效输出 三推楔形底/candidate。</p>
+<p>摘录 · 价格自349.0高点回落，2月5日下探306.4599914550781后反弹至327.70001220703125，2月12日再探307.20001220703125；307附近为前期低点支撑区，但尚未收盘守稳或形成反转确认。</p>
+<p>事后最高收盘涨幅 +1.94%，首次触标日 无，首次跌破日 1。D+1 至 D+20 收盘（美元）如下。</p>
+<p>305.72 → 302.02 → 303.33 → 302.85 → 314.98 → 311.49 → 310.90 → 312.90 → 307.38 → 311.76 → 306.52 → 303.58 → 303.13 → 300.88 → 298.52 → 306.36 → 307.04 → 308.70 → 303.55 → 302.28</p>
+<h3>校验失败 · B01 AAPL 2025-04-03 · 双底</h3>
+<p>截点收盘 203.19，结构低点 201.25，取点 2025-04-03。首答 双底/invalidated，有效输出 —。</p>
+<p>摘录 · components: neckline_high trade_date (2025-03-26) must be earlier than second_low trade_date (2025-03-21) (chronological date order only, NOT price) / components: neckline_high trade_date (2025-03-26) must be earlier than second_low trade_date (2025-03-21) (chronological date order only, NOT price)</p>
+<p>事后最高收盘涨幅 +4.99%，首次触标日 无，首次跌破日 1。D+1 至 D+20 收盘（美元）如下。</p>
+<p>188.38 → 181.46 → 172.42 → 198.85 → 190.42 → 198.15 → 202.52 → 202.14 → 194.27 → 196.98 → 193.16 → 199.74 → 204.60 → 208.37 → 209.28 → 210.14 → 211.21 → 212.50 → 213.32 → 205.35</p>
+<h2>06 逐题追踪</h2>
+<p>日期为截点。涨幅及首次触标、跌破日均为事后信息。破位发生在达标后仍可能属于正样本。— 表示无记录或未发生。</p>
+<section><table>
+<tr><th>ID</th><th>标的</th><th>日期</th><th>目标</th><th>1 首答</th><th>1 有效</th><th>2A 首答</th><th>2A 有效</th><th>终态</th><th>ms</th><th>后20日峰值</th><th>达标日</th><th>破位日</th><th>校验记录</th></tr>
+<tr><td>B01</td><td>AAPL</td><td>2025-04-03</td><td>阴 · 双底</td><td>双底/invalidated</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>10827</td><td>+4.99%</td><td>—</td><td>1</td><td>components: neckline_high trade_date (2025-03-26) must be earlier than second_low trade_date (2025-03-21) (chronological date order only, NOT price) / components: neckline_high trade_date (2025-03-26) must be earlier than second_low trade_date (2025-03-21) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+<tr><td>B02</td><td>AAPL</td><td>2025-09-02</td><td>正 · 支撑位买入</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>9589</td><td>+11.82%</td><td>14</td><td>—</td><td>—</td></tr>
+<tr><td>B03</td><td>AAPL</td><td>2026-01-22</td><td>正 · 三推楔形底</td><td>支撑位买入/invalidated</td><td>支撑位买入/invalidated</td><td>支撑位买入/invalidated</td><td>支撑位买入/invalidated</td><td>completed</td><td>10373</td><td>+11.99%</td><td>9</td><td>—</td><td>—</td></tr>
+<tr><td>B04</td><td>AAPL</td><td>2026-04-21</td><td>正 · 双底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>12801</td><td>+12.80%</td><td>13</td><td>—</td><td>—</td></tr>
+<tr><td>B05</td><td>MSFT</td><td>2025-04-09</td><td>正 · 三推楔形底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>10874</td><td>+12.21%</td><td>16</td><td>—</td><td>—</td></tr>
+<tr><td>B06</td><td>MSFT</td><td>2025-08-18</td><td>阴 · 三推楔形底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>9270</td><td>-0.34%</td><td>—</td><td>1</td><td>—</td></tr>
+<tr><td>B07</td><td>MSFT</td><td>2026-05-13</td><td>正 · 支撑位买入</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>9010</td><td>+13.65%</td><td>11</td><td>19</td><td>—</td></tr>
+<tr><td>B08</td><td>MSFT</td><td>2026-09-16</td><td>正 · 双底</td><td>支撑位买入/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>10740</td><td>+10.84%</td><td>18</td><td>—</td><td>references: invalid version MSFT/D/2026-08-18 / references: invalid version MSFT/D/2026-08-18 / failed_needs_manual</td></tr>
+<tr><td>B09</td><td>AMZN</td><td>2025-04-23</td><td>正 · 双底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>10874</td><td>+17.04%</td><td>13</td><td>—</td><td>—</td></tr>
+<tr><td>B10</td><td>AMZN</td><td>2025-10-14</td><td>正 · 支撑位买入</td><td>三推楔形底/invalidated</td><td>三推楔形底/invalidated</td><td>三推楔形底/invalidated</td><td>三推楔形底/invalidated</td><td>completed</td><td>13382</td><td>+17.38%</td><td>13</td><td>—</td><td>—</td></tr>
+<tr><td>B11</td><td>AMZN</td><td>2026-02-09</td><td>阴 · 支撑位买入</td><td>unknown/invalidated</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>11024</td><td>+4.90%</td><td>—</td><td>3</td><td>components: first_low trade_date (2026-01-16) must be earlier than neckline_high trade_date (2026-01-13) (chronological date order only, NOT price) / components: first_low trade_date (2026-01-16) must be earlier than neckline_high trade_date (2026-01-13) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+<tr><td>B12</td><td>AMZN</td><td>2026-07-02</td><td>正 · 三推楔形底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>11133</td><td>+11.91%</td><td>20</td><td>—</td><td>—</td></tr>
+<tr><td>B13</td><td>GOOGL</td><td>2025-04-21</td><td>正 · 三推楔形底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>11082</td><td>+12.78%</td><td>9</td><td>—</td><td>—</td></tr>
+<tr><td>B14</td><td>GOOGL</td><td>2025-08-05</td><td>正 · 双底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>10674</td><td>+18.49%</td><td>20</td><td>—</td><td>—</td></tr>
+<tr><td>B15</td><td>GOOGL</td><td>2025-11-14</td><td>正 · 支撑位买入</td><td>unknown/unclear</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>10904</td><td>+17.01%</td><td>6</td><td>—</td><td>components: duplicate neckline_high (2025-09-19, 2025-10-20); keep only ONE most representative bar for neckline_high / components: first_low trade_date (2025-10-10) must be earlier than neckline_high trade_date (2025-09-19) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+<tr><td>B16</td><td>GOOGL</td><td>2026-02-12</td><td>阴 · 双底</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>completed</td><td>12399</td><td>+1.94%</td><td>—</td><td>1</td><td>—</td></tr>
+<tr><td>B17</td><td>NVDA</td><td>2025-04-11</td><td>正 · 三推楔形底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>10088</td><td>+10.88%</td><td>20</td><td>—</td><td>—</td></tr>
+<tr><td>B18</td><td>NVDA</td><td>2025-09-09</td><td>正 · 支撑位买入</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>18127</td><td>+10.62%</td><td>17</td><td>—</td><td>—</td></tr>
+<tr><td>B19</td><td>NVDA</td><td>2026-01-14</td><td>阴 · 三推楔形底</td><td>双底/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>12396</td><td>+5.12%</td><td>—</td><td>3</td><td>references: invalid version NVDA/D/2025-11-26 / references: invalid version NVDA/D/2025-11-26 / failed_needs_manual</td></tr>
+<tr><td>B20</td><td>NVDA</td><td>2026-07-13</td><td>正 · 双底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>10853</td><td>+10.04%</td><td>19</td><td>—</td><td>—</td></tr>
+<tr><td>B21</td><td>TSLA</td><td>2025-03-20</td><td>正 · 双底</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>completed</td><td>11263</td><td>+21.96%</td><td>2</td><td>—</td><td>—</td></tr>
+<tr><td>B22</td><td>TSLA</td><td>2025-08-04</td><td>正 · 支撑位买入</td><td>双底/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>11265</td><td>+13.71%</td><td>6</td><td>—</td><td>[((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / [((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / failed_needs_manual</td></tr>
+<tr><td>B23</td><td>TSLA</td><td>2025-12-30</td><td>阴 · 支撑位买入</td><td>双底/formed</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>14459</td><td>-0.61%</td><td>—</td><td>1</td><td>[((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / [((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / failed_needs_manual</td></tr>
+<tr><td>B24</td><td>TSLA</td><td>2026-04-27</td><td>正 · 三推楔形底</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>completed</td><td>12545</td><td>+17.59%</td><td>9</td><td>—</td><td>—</td></tr>
+<tr><td>B25</td><td>MU</td><td>2025-04-10</td><td>正 · 三推楔形底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>10162</td><td>+22.57%</td><td>9</td><td>—</td><td>—</td></tr>
+<tr><td>B26</td><td>MU</td><td>2025-09-02</td><td>正 · 支撑位买入</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>19362</td><td>+42.55%</td><td>3</td><td>—</td><td>—</td></tr>
+<tr><td>B27</td><td>MU</td><td>2026-02-17</td><td>正 · 双底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>21165</td><td>+15.49%</td><td>19</td><td>—</td><td>—</td></tr>
+<tr><td>B28</td><td>MU</td><td>2026-07-02</td><td>阴 · 双底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>9548</td><td>+1.65%</td><td>—</td><td>2</td><td>—</td></tr>
+<tr><td>B29</td><td>BE</td><td>2025-03-26</td><td>阴 · 三推楔形底</td><td>双底/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>12619</td><td>-1.30%</td><td>—</td><td>1</td><td>evidence_refs: unknown or outside cutoff / evidence_refs: unknown or outside cutoff / failed_needs_manual</td></tr>
+<tr><td>B30</td><td>BE</td><td>2025-11-25</td><td>正 · 三推楔形底</td><td>三推楔形底/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>27043</td><td>+26.40%</td><td>2</td><td>—</td><td>components: bounce_2 trade_date (2025-11-24) must be earlier than push_3 trade_date (2025-11-21) (chronological date order only, NOT price) / components: bounce_2 trade_date (2025-11-24) must be earlier than push_3 trade_date (2025-11-21) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+<tr><td>B31</td><td>BE</td><td>2026-06-01</td><td>正 · 双底</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>unknown/unclear</td><td>completed</td><td>12124</td><td>+26.45%</td><td>1</td><td>7</td><td>—</td></tr>
+<tr><td>B32</td><td>BE</td><td>2026-09-24</td><td>正 · 支撑位买入</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>10812</td><td>+10.92%</td><td>8</td><td>14</td><td>—</td></tr>
+<tr><td>B33</td><td>RKLB</td><td>2025-03-18</td><td>正 · 双底</td><td>双底/invalidated</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>12459</td><td>+17.19%</td><td>4</td><td>—</td><td>components: neckline_high trade_date (2025-03-12) must be earlier than second_low trade_date (2025-03-11) (chronological date order only, NOT price) / components: neckline_high trade_date (2025-03-12) must be earlier than second_low trade_date (2025-03-11) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+<tr><td>B34</td><td>RKLB</td><td>2025-08-22</td><td>正 · 三推楔形底</td><td>支撑位买入/invalidated</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>11935</td><td>+21.77%</td><td>6</td><td>—</td><td>[((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / [((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / failed_needs_manual</td></tr>
+<tr><td>B35</td><td>RKLB</td><td>2026-02-13</td><td>正 · 支撑位买入</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>三推楔形底/candidate</td><td>completed</td><td>14838</td><td>+13.55%</td><td>2</td><td>—</td><td>—</td></tr>
+<tr><td>B36</td><td>RKLB</td><td>2026-06-10</td><td>阴 · 支撑位买入</td><td>支撑位买入/unclear</td><td>支撑位买入/unclear</td><td>支撑位买入/unclear</td><td>支撑位买入/unclear</td><td>completed</td><td>11697</td><td>+9.26%</td><td>—</td><td>7</td><td>—</td></tr>
+<tr><td>B37</td><td>BRK.B</td><td>2022-04-06</td><td>阴 · 双底</td><td>双底/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>11824</td><td>+2.43%</td><td>—</td><td>11</td><td>[((&#x27;trend_context&#x27;,), &#x27;missing&#x27;), ((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / [((&#x27;pattern&#x27;, &#x27;trend_context&#x27;), &#x27;extra_forbidden&#x27;)] / failed_needs_manual</td></tr>
+<tr><td>B38</td><td>BRK.B</td><td>2022-09-30</td><td>正 · 三推楔形底</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>双底/candidate</td><td>completed</td><td>11203</td><td>+12.21%</td><td>20</td><td>—</td><td>—</td></tr>
+<tr><td>B39</td><td>BRK.B</td><td>2024-01-19</td><td>正 · 双底</td><td>双底/candidate</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>13154</td><td>+10.63%</td><td>20</td><td>—</td><td>components: first_low trade_date (2023-12-21) must be earlier than neckline_high trade_date (2023-12-14) (chronological date order only, NOT price) / components: first_low trade_date (2023-12-21) must be earlier than neckline_high trade_date (2023-12-14) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+<tr><td>B40</td><td>BRK.B</td><td>2024-08-05</td><td>正 · 支撑位买入</td><td>双底/invalidated</td><td>—</td><td>—</td><td>—</td><td>failed</td><td>10446</td><td>+15.25%</td><td>16</td><td>—</td><td>components: first_low trade_date (2024-05-29) must be earlier than neckline_high trade_date (2024-05-13) (chronological date order only, NOT price) / components: first_low trade_date (2024-05-29) must be earlier than neckline_high trade_date (2024-05-13) (chronological date order only, NOT price) / failed_needs_manual</td></tr>
+</table></section>
+<h2>07 离线复核</h2>
+<p>pytest -q evals/breakout_eval.py · 通过 · 7 passed in 0.97s</p>
+<p>pytest -q · 通过 · 149 passed, 1 warning in 4.42s</p>
+<p>ruff check backend evals · 通过 · All checks passed!</p>
+<p>专项测试放在独立脚本中，需显式运行。默认 pytest 单独统计。仅重建报告可运行 PYTHONPATH=backend python -m evals.breakout_eval --report，无需密钥。</p></body></html>

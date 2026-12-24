@@ -130,7 +130,8 @@ def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_re
             if part.label in components:
                 raise ValueError(
                     f"components: duplicate {part.label} "
-                    f"({components[part.label]['trade_date']}, {bar['trade_date']})"
+                    f"({components[part.label]['trade_date']}, {bar['trade_date']}); "
+                    f"keep only ONE most representative bar for {part.label}"
                 )
             components[part.label] = bar
             if not Decimal(bar["low_price"]) <= Decimal(part.price) <= Decimal(bar["high_price"]):
@@ -142,8 +143,10 @@ def validate(stage, raw, evidence, rules, *, conditions=(), blind=None, blind_re
             if a["timeframe"] != b["timeframe"]:
                 continue
             if not OPS[op](a["trade_date"], b["trade_date"]):
+                order = "earlier than" if op == "<" else "on or before"
                 raise ValueError(
-                    f"components: require {left} ({a['trade_date']}) {op} {right} ({b['trade_date']})"
+                    f"components: {left} trade_date ({a['trade_date']}) must be {order} "
+                    f"{right} trade_date ({b['trade_date']}) (chronological date order only, NOT price)"
                 )
     else:
         sections = [*out.conditions, *out.advice]
