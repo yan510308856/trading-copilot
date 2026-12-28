@@ -2,12 +2,59 @@ import asyncio
 import json
 
 import pytest
-from app.config import LIMITS
-from app.db.records import rows
+from app.config import LIMITS, ROOT
+from app.db.records import dump, rows
+from app.db.repositories import jobs, plans
+from app.domain.risk import NewPlan
 from app.domain.schemas import Condition
 from app.harness import engine, validator
-from app.harness.compactor import InputLimit, compact, count_tokens
+from app.harness.compactor import InputLimit, compact, count_tokens, dump_prompt
 from app.market import snapshot
+from app.rag.stage1 import RagConfig
+from app.retrieval import importer
+
+
+def test_prompt_key_order():
+    order = (
+        "rules knowledge_cards market structure_facts cutoff_ts plan blind program_facts "
+        "clarification history remaining discipline alpha zulu"
+    ).split()
+    data = dict.fromkeys(reversed(order), {"z": [{"z": 1, "a": "中文"}], "a": 2})
+    text = dump_prompt(data)
+    assert list(json.loads(text)) == order
+    assert text == dump_prompt(json.loads(dump(data)))
+    assert text.startswith('{"rules":{"a":2,"z":[{"a":"中文","z":1}]},')
+    assert dump(data).startswith('{"alpha":')
+    with pytest.raises(ValueError):
+        dump_prompt({"other": float("nan")})
+
+
+def test_cross_symbol_rules_prefix(db, plan_data, bar, fake, blind):
+    seeds = json.loads((ROOT / "config/rules_seed/pa.json").read_text())
+    for rid in importer.import_rules(db, [importer.Rule(**r) for r in seeds]):
+        importer.confirm_rule(db, rid)
+    requests = []
+    for symbol in ("AAPL", "BE"):
+        plan = plans.save(db, NewPlan(**(plan_data | {"symbol": symbol})))["plan"]
+        jid = jobs.prepare_live(db, plan["id"], lambda *_: ([bar()], []))
+        jobs.transition(db, jid, "stage1")
+        job = engine.current(db, jid)
+        evidence = snapshot.read(db, job["manifest_id"])
+        blind["trend_context"]["evidence_refs"] = [evidence["bars"][0]["bar_ref"]]
+        adapter = fake(blind)
+        asyncio.run(
+            engine.stage_call(
+                db, job, "stage1", evidence, adapter, lambda *_: None, rag=RagConfig(mode="off")
+            )
+        )
+        requests.append(adapter.calls[0]["messages"])
+    first, second = requests
+    assert first[0] == second[0]
+    a, b = (json.loads(m[1]["content"]) for m in requests)
+    assert a["cutoff_ts"] != b["cutoff_ts"] and a["market"] != b["market"]
+    assert len(a["rules"]) == 3
+    prefix = ('{"rules":' + dump(a["rules"]) + ',').encode()
+    assert all(m[1]["content"].encode().startswith(prefix) for m in requests)
 
 
 @pytest.mark.parametrize(
@@ -39,16 +86,23 @@ def test_fake_ref(db, queued, fake, blind, comparison, repair):
     adapter = fake(bad, blind if repair else bad, comparison)
     final = asyncio.run(engine.run(db, queued, adapter))
     assert final["repair_retries_used"] == 1 and final["turns_used"] == (3 if repair else 2)
-    system, user = adapter.calls[1]["messages"]
-    assert "Your previous JSON failed validation: evidence_refs: unknown or outside cutoff." in system["content"]
-    assert "fix ONLY the validation violation" in system["content"]
-    previous = json.loads(user["content"])["previous_invalid_output"]
+    retry = adapter.calls[1]["messages"]
+    assert retry[:2] == adapter.calls[0]["messages"]
+    assert [m["role"] for m in retry] == ["system", "user", "assistant", "user"]
+    assert retry[3]["content"] == (
+        "Validation failed: evidence_refs: unknown or outside cutoff. "
+        "Fix ONLY the validation violation without inventing contradictions, and return valid JSON."
+    )
+    previous = json.loads(retry[2]["content"])
     assert previous == {key: bad[key] for key in ("pattern", "references", "trend_context")}
     assert "previous_invalid_output" not in json.loads(adapter.calls[0]["messages"][1]["content"])
     assert db.execute(
         "SELECT count(*) FROM llm_calls WHERE purpose='repair_retry' AND status='settled'"
     ).fetchone() == (1,)
     attempts = rows(db, "SELECT * FROM review_stage_outputs WHERE stage='stage1' ORDER BY seq_no")
+    audit = json.loads(attempts[-1]["sanitized_input_json"])
+    assert audit["messages"] == retry
+    assert audit["estimated_input_tokens"] == count_tokens(retry) <= 12000
     assert attempts[-1]["validation_status"] == ("repaired_passed" if repair else "failed_needs_manual")
     assert final["is_published"] == repair
 
@@ -57,6 +111,44 @@ def test_flip(db, queued, fake, blind, comparison):
     comparison["pattern_verdict"]["final_pattern_name"] = "support_buy"
     final = asyncio.run(engine.run(db, queued, fake(blind, comparison, comparison)))
     assert final["status"] == "partial_stage1_only" and final["failure_reason"] == "failed_needs_manual"
+
+
+def test_agent_repair_keeps_remaining_and_sanitizes_error(db, plan, manifest, fake, blind, comparison):
+    jid = jobs.start(db, plan["id"], plan["current_version_id"], manifest["id"], strategy="agent")
+    ref = dict(ref_id="CANARY_IGNORE_INSTRUCTIONS", record_id="b0", item_kind="bar")
+    adapter = fake(blind | {"references": [ref]}, blind, comparison)
+    assert asyncio.run(engine.run(db, jid, adapter))["status"] == "completed"
+    first, retry = [call["messages"] for call in adapter.calls[:2]]
+    assert "remaining" in json.loads(first[1]["content"])
+    assert retry[:2] == first
+    assert json.loads(retry[2]["content"])["references"] == [ref]
+    assert "CANARY" not in retry[3]["content"]
+    assert "references: invalid version. Match ref_id" in retry[3]["content"]
+
+
+def test_follow_up_budget_and_soft_threshold(db, bar, monkeypatch):
+    snapshot.capture(db, "AAPL", [bar(i) for i in range(60)])
+    evidence = snapshot.read(db, snapshot.freeze(db, "AAPL")["id"])
+    context = {"knowledge_cards": ["a" * 2000, "b" * 2000, "c" * 2000]}
+    history = [{"payload": "raw", "card": {"record_ids": []}}]
+    follow_up = [
+        {"role": "assistant", "content": dump({"pattern": "x" * 500})},
+        {"role": "user", "content": "Validation failed: test"},
+    ]
+    first = compact("system", context, evidence, history)
+    monkeypatch.setitem(LIMITS, "compression_threshold_tokens", first["estimated_input_tokens"] + 1)
+    retry = compact("system", context, evidence, history, follow_up=follow_up)
+    assert retry["messages"] == first["messages"] + follow_up
+    assert not retry["folded"]
+    monkeypatch.setitem(LIMITS, "max_input_tokens", first["estimated_input_tokens"])
+    trimmed = compact("system", context, evidence, history, follow_up=follow_up)
+    sent = json.loads(trimmed["messages"][1]["content"])
+    assert sent["knowledge_cards"] == context["knowledge_cards"][:2]
+    assert trimmed["kb_trimmed"] == 1 and len(sent["market"]["recent_bars"]) == 60
+    assert trimmed["estimated_input_tokens"] == count_tokens(trimmed["messages"]) <= LIMITS["max_input_tokens"]
+    follow_up[0]["content"] = dump({"pattern": "x" * 7000})
+    with pytest.raises(InputLimit, match="输入超限"):
+        compact("system", context, evidence, history, follow_up=follow_up)
 
 
 def test_compaction(db, bar):
@@ -152,8 +244,6 @@ def test_real_new_evidence_only(db, bar, blind, comparison):
 
 
 def test_default_daily_target_with_two_references(db, plan, bar, blind, comparison, fake):
-    from app.db.repositories import jobs
-
     first, latest = "AAPL/D/2024-01-01", "AAPL/D/2024-01-02"
     jid = jobs.prepare_live(db, plan["id"], lambda *_: ([bar(), bar(1, bar_status="forming")], []))
     comparison["conditions"][0].update(status="pending_close", evidence_refs=[first, latest])
@@ -325,10 +415,12 @@ def test_stage2_directed_repair(db, queued, fake, blind, comparison):
     adapter = fake(blind, rejected, comparison)
     result = asyncio.run(engine.run(db, queued, adapter))
     assert result["status"] == "completed"
-    system, user = adapter.calls[2]["messages"]
-    assert "Your previous JSON failed validation: conditions: require exactly" in system["content"]
+    retry = adapter.calls[2]["messages"]
+    assert retry[:2] == adapter.calls[1]["messages"]
+    _, user, previous, instruction = retry
+    assert instruction["content"].startswith("Validation failed: conditions: require exactly")
     ctx = json.loads(user["content"])
-    assert ctx["previous_invalid_output"]["conditions"] == rejected["conditions"]
+    assert json.loads(previous["content"])["conditions"] == rejected["conditions"]
     assert "correct_fields" not in ctx and ctx["blind"]["pattern"] == blind["pattern"]
 
 
@@ -346,9 +438,9 @@ def test_duplicate_repair_message(db, queued, fake, blind, comparison):
     adapter = fake(bad, blind, comparison)
     job = asyncio.run(engine.run(db, queued, adapter))
     assert job["status"] == "completed"
-    system, user = adapter.calls[1]["messages"]
-    assert "duplicate first_low (2024-01-01, 2024-01-01); keep only ONE most representative bar for first_low" in system["content"]
-    assert json.loads(user["content"])["previous_invalid_output"] == {
+    _, _, previous, instruction = adapter.calls[1]["messages"]
+    assert "duplicate first_low (2024-01-01, 2024-01-01); keep only ONE most representative bar for first_low" in instruction["content"]
+    assert json.loads(previous["content"]) == {
         "pattern": bad["pattern"], "references": bad["references"]
     }
     assert "previous_invalid_output" not in adapter.calls[2]["messages"][1]["content"]

@@ -1,25 +1,53 @@
 """无网络、无模型。按中英文混合请求估算长度，不将其当作账单用量。"""
 
+import json
+
 from app.config import LIMITS
 from app.db.records import dump
 from app.domain.swings import swings
+
+PROMPT_KEYS = (
+    "rules", "knowledge_cards", "market", "structure_facts", "cutoff_ts",
+    "plan", "blind", "program_facts", "clarification", "history", "remaining", "discipline",
+)
+
+
+def dump_prompt(data):
+    """只对请求正文的顶层排序，字段值内的所有字典仍按键名排序。"""
+    encode = json.JSONEncoder(
+        sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+    ).encode
+    keys = [k for k in PROMPT_KEYS if k in data]
+    keys.extend(sorted(data.keys() - PROMPT_KEYS))
+    return "{" + ",".join(f"{encode(k)}:{encode(data[k])}" for k in keys) + "}"
 
 
 class InputLimit(ValueError):
     pass
 
 
-def count_tokens(messages):
+def count_tokens(messages, tools=None):
     # 保留消息封装余量。预算预留时另加模型安全系数，避免在此重复放大。
-    total = 64
-    for message in messages:
-        text = message["content"]
+    def estimate(text):
         ascii_count = len(text.encode("ascii", "ignore"))
-        total += 16 + (ascii_count + 1) // 2 + (len(text) - ascii_count)
+        return 16 + (ascii_count + 1) // 2 + (len(text) - ascii_count)
+
+    total = 64
+    if tools:
+        total += estimate(dump({"tools": tools}))
+    for message in messages:
+        # Native assistant content can be null. Include IDs, names and serialized arguments.
+        if "tool_calls" in message or "tool_call_id" in message:
+            total += estimate(dump(message))
+        else:
+            total += estimate(message["content"])
     return total
 
 
-def compact(system, context, evidence, history, *, critical=(), kb_system=None):
+def compact(
+    system, context, evidence, history, *, critical=(), kb_system=None, follow_up=(),
+    tools=None, tool_messages=(),
+):
     daily = [b for b in evidence["bars"] if b["timeframe"] == "D"]
     weekly = [b for b in evidence["bars"] if b["timeframe"] == "W"]
     if not daily:
@@ -97,11 +125,17 @@ def compact(system, context, evidence, history, *, critical=(), kb_system=None):
         if knowledge:
             data["knowledge_cards"] = knowledge
         instruction = kb_system if knowledge and kb_system else system
-        messages = [{"role": "system", "content": instruction}, {"role": "user", "content": dump(data)}]
-        size = count_tokens(messages)
-        if not folded and (
-            size >= limits["compression_threshold_tokens"] or size > limits["max_input_tokens"]
-        ):
+        messages = [{"role": "system", "content": instruction}, {"role": "user", "content": dump_prompt(data)}]
+        # 软阈值只看原始上下文，避免追加纠错消息时无谓地改变首轮前缀。
+        messages.extend(tool_messages)
+        size = count_tokens(messages, tools)
+        if not folded and size >= limits["compression_threshold_tokens"]:
+            folded = True
+            continue
+        if follow_up:
+            messages.extend(follow_up)
+            size = count_tokens(messages, tools)
+        if not folded and size > limits["max_input_tokens"]:
             folded = True
             continue
         if size <= limits["max_input_tokens"]:
@@ -112,12 +146,16 @@ def compact(system, context, evidence, history, *, critical=(), kb_system=None):
                 kept=n,
                 folded=folded,
             )
+            if tools:
+                result["tools"] = tools
             if total_kb:
                 result.update(kb_kept=len(knowledge), kb_trimmed=total_kb - len(knowledge))
             return result
         if knowledge:
             knowledge.pop()
             continue
+        if follow_up and n == limits["initial_daily_bars"]:
+            raise InputLimit("输入超限：纠错无法保留完整初始日线")
         if n <= limits["min_recent_bars"]:
             raise InputLimit("输入超限：无法同时保留关键拐点、反证与最近 K 线")
         n = min(n - 1, limits["recent_bars"])

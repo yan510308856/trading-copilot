@@ -1,10 +1,14 @@
 import asyncio
 import json
+import os
 from collections import OrderedDict
 from datetime import datetime
 from decimal import Decimal
+from time import perf_counter
 
-from app import config
+from fastapi import HTTPException
+
+from app import config, telemetry
 from app.db.connection import connect, snapshot_read
 from app.db.records import dump, rows
 from app.domain.swings import swings
@@ -48,7 +52,9 @@ def detail(db, jid):
         chart_weeks(evidence, job["cutoff_ts"])
         outputs = rows(db, "SELECT * FROM review_stage_outputs WHERE job_id=? ORDER BY rowid", (jid,))
         stages = {
-            o["stage"]: json.loads(o["validated_output_json"]) for o in outputs if o["validated_output_json"]
+            o["stage"]: json.loads(o["validated_output_json"])
+            for o in outputs
+            if o["validated_output_json"]
         }
         return dict(
             job=job,
@@ -63,42 +69,107 @@ def detail(db, jid):
         )
 
 
-def terminal(job):
-    return dict(
-        job_id=job["id"],
-        final_status=job["status"],
-        is_published=bool(job["is_published"]),
-        failure_reason=job["failure_reason"],
-    )
-
-
 class Runner:
-    def __init__(self):
-        self.tasks = set()
+    def __init__(self, max_concurrent=None, max_queue=None):
+        if max_concurrent is None:
+            max_concurrent = int(os.getenv("COPILOT_MAX_CONCURRENT_REVIEWS", "4"))
+        if max_queue is None:
+            max_queue = int(os.getenv("COPILOT_MAX_QUEUED_REVIEWS", "16"))
+        if max_concurrent < 1 or max_queue < 0:
+            raise ValueError("审查并发数必须为正，排队上限不能为负")
+        self.capacity = max_concurrent + max_queue
+        # Bound blocking market fetches independently so admitted jobs can still
+        # get their ID and be cancelled while all review workers are occupied.
+        self.preparations = asyncio.Semaphore(max_concurrent)
+        self.slots = asyncio.Semaphore(max_concurrent)
+        self.tasks = {}  # Task → job ID, or None during preparation
+        self.waiting = {}
         self.events = OrderedDict()
         self.adapter = ModelAdapter()
         self.fetch = provider.fetch
         self.rag = RagConfig()
 
+    def _admit(self):
+        if len(self.tasks) >= self.capacity:
+            telemetry.record("overload", status_code=429, capacity=self.capacity)
+            raise HTTPException(429, "审查队列已满，请稍后重试")
+
+    def _finished(self, task):
+        self.tasks.pop(task, None)
+        # Retrieve errors even after a disconnect. asyncio's default "never
+        # retrieved" traceback may contain request data.
+        if not task.cancelled():
+            task.exception()
+
+    def _track(self, coroutine, jid=None):
+        task = asyncio.create_task(coroutine)
+        self.tasks[task] = jid
+        task.add_done_callback(self._finished)
+        return task
+
+    async def submit(self, prepare, *args, **kwargs):
+        # Count prefetches before any await or DB mutation. A disconnected HTTP client
+        # must not orphan a job that commits in the worker thread.
+        self._admit()
+        admitted_at = perf_counter()
+
+        async def prepare_and_launch():
+            try:
+                async with self.preparations:
+                    telemetry.record("preparing", prepare_wait_ms=telemetry.elapsed(admitted_at))
+                    jid = await asyncio.to_thread(prepare, *args, **kwargs)
+            finally:
+                self.tasks.pop(asyncio.current_task(), None)
+            return self.launch(jid)
+
+        with telemetry.bind(trace_id=telemetry.trace_id()):
+            return await asyncio.shield(self._track(prepare_and_launch()))
+
+    def trace_for(self, jid):
+        return self.events[jid][0] if jid in self.events else None
+
     def launch(self, jid):
-        log = self.events[jid] = []
+        self._admit()
+        tid = telemetry.trace_id()
+        log = []
+        self.events[jid] = (tid, log)
         self.events.move_to_end(jid)
-        if len(self.events) > 64:
-            self.events.popitem(last=False)
+        # A long-running review must survive a burst of short ones.
+        if len(self.events) > max(64, self.capacity):
+            active = set(self.tasks.values())
+            oldest = next(key for key in self.events if key not in active)
+            del self.events[oldest]
+        queued_at = perf_counter()
+
+        def emit(kind, data):
+            log.append((kind, data | {"trace_id": tid}))
 
         async def work():
-            with connect(config.DB_PATH) as db:
-                await engine.run(
-                    db, jid, self.adapter, lambda kind, data: log.append((kind, data)), rag=self.rag
-                )
+            with telemetry.bind(trace_id=tid, job_id=jid):
+                async with self.slots:
+                    self.waiting.pop(jid, None)
+                    telemetry.record("dequeued", queue_wait_ms=telemetry.elapsed(queued_at))
+                    with telemetry.timed("review") as stats, connect(config.DB_PATH) as db:
+                        job = engine.current(db, jid)
+                        if job["status"] in ("queued", "stage2"):
+                            job = await engine.run(db, jid, self.adapter, emit, rag=self.rag)
+                        stats.update(status=job["status"], repair_count=job["repair_retries_used"])
 
-        task = asyncio.create_task(work())
-        self.tasks.add(task)
-        task.add_done_callback(self.tasks.discard)
+        self.waiting[jid] = (self._track(work(), jid), queued_at)
+        with telemetry.bind(trace_id=tid, job_id=jid):
+            telemetry.record("queued")
         return {"job_id": jid}
 
+    def cancel_waiting(self, jid):
+        pending = self.waiting.pop(jid, None)
+        if pending:
+            task, start = pending
+            task.cancel()
+            self.tasks.pop(task, None)
+            telemetry.record("queue_cancelled", job_id=jid, queue_wait_ms=telemetry.elapsed(start))
+
     async def stream(self, jid):
-        log = self.events.get(jid, [])
+        tid, log = self.events.get(jid, (telemetry.trace_id(), []))
         cursor = 0
         while True:
             while cursor < len(log):
@@ -112,7 +183,8 @@ class Runner:
             if job["status"] == "awaiting_clarification":
                 return
             if job["status"] not in ("queued", "stage1", "stage2"):
-                yield f"event: terminal\ndata: {dump(terminal(job))}\n\n"
+                payload = engine.terminal_event(job) | {"trace_id": tid}
+                yield f"event: terminal\ndata: {dump(payload)}\n\n"
                 return
             await asyncio.sleep(0.1)
 

@@ -5,6 +5,7 @@ from pydantic import Field
 
 from app.config import LIMITS
 from app.domain.risk import StrictModel
+from app.harness.llm_adapter import ToolBatch
 
 
 class StrategyAction(StrictModel):
@@ -18,7 +19,10 @@ class StrategyAction(StrictModel):
 
 class ReviewStrategy(Protocol):
     async def next_action(
-        self, stage: Literal["stage1", "stage2a", "stage2_combined"], context_bundle: dict, limits_state: dict
+        self,
+        stage: Literal["stage1", "stage2a", "stage2a_clarified", "stage2_combined"],
+        context_bundle: dict,
+        limits_state: dict,
     ) -> StrategyAction: ...
 
 
@@ -53,25 +57,49 @@ def market_actions(evidence):
         yield "fetch_higher_timeframe", {"timeframe": "W"}, "高低点方向不一致"
 
 
+def _submit(raw):
+    return StrategyAction(action_type="submit_stage", payload=raw if isinstance(raw, dict) else None)
+
+
 class FixedPipelineStrategy:
     async def next_action(self, stage, context_bundle, limits_state):
         if context_bundle["pending"]:
             name, args, gap = context_bundle["pending"].pop(0)
-            return StrategyAction(action_type="call_tool", tool_name=name, tool_args=args, gap_reason=gap)
-        raw = await context_bundle["call"]()
-        return StrategyAction(action_type="submit_stage", payload=raw if isinstance(raw, dict) else None)
+            return StrategyAction(
+                action_type="call_tool", tool_name=name, tool_args=args, gap_reason=gap
+            )
+        return _submit(await context_bundle["call"]())
 
 
 class AgentLoopStrategy:
     async def next_action(self, stage, context_bundle, limits_state):
         raw = await context_bundle["call"]()
-        if isinstance(raw, dict) and "action_type" in raw:
-            action = StrategyAction.model_validate(raw)
-            # 澄清也必须走阶段提交和校验，不能单独执行提问工具。
-            if stage in ("stage2a", "stage2_combined") and (
-                action.action_type == "ask_user"
-                or (action.action_type == "call_tool" and action.tool_name == "request_user_clarification")
-            ):
-                return StrategyAction(action_type="submit_stage", payload=action.payload)
-            return action
-        return StrategyAction(action_type="submit_stage", payload=raw if isinstance(raw, dict) else None)
+        if not isinstance(raw, dict) or "action_type" not in raw:
+            return _submit(raw)
+        action = StrategyAction.model_validate(raw)
+        # 澄清也必须走阶段提交和校验，不能单独执行提问工具。
+        if stage in ("stage2a", "stage2_combined") and (
+            action.action_type == "ask_user"
+            or (action.action_type == "call_tool" and action.tool_name == "request_user_clarification")
+        ):
+            return _submit(action.payload)
+        return action
+
+
+class NativeToolAction(StrategyAction):
+    batch: ToolBatch
+
+
+class NativeToolCallingStrategy:
+    async def next_action(self, stage, context_bundle, limits_state):
+        raw = await context_bundle["call"]()
+        if isinstance(raw, ToolBatch):
+            return NativeToolAction(action_type="call_tool", batch=raw)
+        return _submit(raw)
+
+
+STRATEGIES = {
+    "fixed": FixedPipelineStrategy,
+    "agent": AgentLoopStrategy,
+    "native_agent": NativeToolCallingStrategy,
+}

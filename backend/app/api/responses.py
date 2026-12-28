@@ -51,7 +51,11 @@ class Saved(BaseModel):
     plan_version: Version
 
 
+StrategyMode = Literal["fixed", "agent", "native_agent"]
+
+
 class Job(Row):
+    strategy_mode: StrategyMode
     id: str
     plan_version_id: str
     model_provider: str

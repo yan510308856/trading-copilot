@@ -962,6 +962,11 @@ export interface components {
         };
         /** Job */
         Job: {
+            /**
+             * Strategy Mode
+             * @enum {string}
+             */
+            strategy_mode: "fixed" | "agent" | "native_agent";
             /** Id */
             id: string;
             /** Plan Version Id */
@@ -1669,7 +1674,7 @@ export interface components {
              * @default fixed
              * @enum {string}
              */
-            strategy_mode?: "agent" | "fixed";
+            strategy_mode?: "fixed" | "agent" | "native_agent";
         };
         /** Started */
         Started: {
@@ -2575,6 +2580,13 @@ export interface operations {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
+            /** @description 审查队列已满，请稍后重试 */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     detail_api_reviews__job_id__get: {
@@ -2702,6 +2714,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+            /** @description 审查队列已满，请稍后重试 */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -32,3 +32,33 @@ def test_historical_thursday_remains_final(bar):
     assert bars[0]["trade_date"] == "2024-01-04"
     assert weekly(bars, datetime(2024, 1, 4, 17, tzinfo=NY))[0]["bar_status"] == "forming"
     assert weekly(bars, datetime(2025, 1, 2, 17, tzinfo=NY))[0]["bar_status"] == "final"
+
+
+def test_invalid_market_response_and_missing_quotes(monkeypatch):
+    import httpx
+    import pytest
+    from app.market import provider
+
+    meta = dict(symbol="WRONG", dataGranularity="1d", exchangeTimezoneName=NY.key, currency="USD")
+    date = datetime(2024, 1, 2, 10, tzinfo=NY).timestamp()
+    prices = dict(open=[10], high=[12], low=[8], close=[11], volume=[None])
+    result = dict(meta=meta, timestamp=[date], indicators={"quote": [prices]})
+
+    def respond(url, **kwargs):
+        assert url.endswith("/BRK-B")
+        return httpx.Response(200, json={"chart": {"result": [result]}}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(httpx, "get", respond)
+    with pytest.raises(ValueError, match="标的或周期"):
+        provider.fetch("BRK.B", 60)
+    meta.update(symbol="BRK-B", currency="EUR")
+    with pytest.raises(ValueError, match="美元"):
+        provider.fetch("BRK.B", 60)
+    meta["currency"] = "USD"
+    with pytest.raises(ValueError, match="行情为空"):
+        provider.fetch("BRK.B", 60)
+    prices["volume"] = [100]
+    result["events"] = {"dividends": {"1": {"date": date, "amount": 1}}}
+    bars, events = provider.fetch("BRK.B", 60)
+    assert [b["timeframe"] for b in bars] == ["D", "W"]
+    assert events[0]["event_type"] == "dividend"

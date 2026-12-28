@@ -5,6 +5,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from app import telemetry
+
 from .embeddings import EmbeddingProvider, LocalEmbeddingProvider
 from .query import FEATURE_VERSION, build_query, extract_features
 from .retriever import VERSION, Retriever
@@ -39,8 +41,9 @@ def retrieve(config: RagConfig | None, *, bars, swings):
     # Automatic enrichment must never require a model download or prevent a blind review.
     try:
         return _retrieve(replace(config, mode="hybrid_rrf"), bars, swings)
-    except Exception:
+    except Exception as exc:
         # Includes optional imports, incomplete model caches and incompatible index versions.
+        telemetry.record("rag_fallback", error_type=type(exc).__name__)
         return [], None
 
 

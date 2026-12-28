@@ -1,8 +1,10 @@
 .venv/
 .env*
+!.env.example
 *.egg-info/
 __pycache__/
 .pytest_cache/
+.coverage*
 node_modules/
 dist/
 .DS_Store
@@ -21,3 +23,10 @@ dist/
 /data/
 # Frozen, synthetic evaluation memory is part of the reproducible dataset.
 !evals/datasets/eval_memory_fixture.sqlite3
+
+# Personal notes stay outside the public project documentation.
+/docs/resume_metrics.md
+/docs/resume_metrics.sql
+/docs/trading_copilot_interview.md
+/docs/engineering_retrospective.html
+/docs/knowledge_qa_notes.html

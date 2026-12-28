@@ -119,17 +119,15 @@ class Retriever:
         hits = order[:top_k]
         inserted = None
 
-        def counter(cid):
-            return self.meta[cid]["category"] == "counterexample"
+        def relevant_counterexample(cid):
+            return self.meta[cid]["category"] == "counterexample" and dense[cid] > threshold
 
         if (
             mode == "hybrid_rerank"
             and top_k >= 2
-            and not any(counter(c) and dense[c] > threshold for c in hits)
+            and not any(relevant_counterexample(c) for c in hits)
         ):
-            inserted = next(
-                (c for c in order[:POOL] if counter(c) and dense[c] > threshold), None
-            )
+            inserted = next((c for c in order[:POOL] if relevant_counterexample(c)), None)
             if inserted:
                 hits[-1] = inserted
         return dict(

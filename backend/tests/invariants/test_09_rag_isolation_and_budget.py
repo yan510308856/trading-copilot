@@ -211,6 +211,50 @@ def test_kb_citation_legality_and_stage2a_lock(
         )
 
 
+def test_retry_trims_last_card_but_keeps_system_and_bars(
+    db, plan, frozen, rag, fake, blind, comparison, monkeypatch
+):
+    config = replace(rag, mode="static", top_k=1)
+    initial = review(db, plan, frozen, fake, blind, comparison, config)
+    monkeypatch.setitem(
+        LIMITS, "max_input_tokens", initial["estimated_input_tokens"] + 10
+    )
+    bad = blind | {
+        "trend_context": blind["trend_context"] | {"evidence_refs": ["fake"]}
+    }
+    adapter = fake(bad, blind)
+    jid = jobs.start(db, plan["id"], plan["current_version_id"], frozen)
+    jobs.transition(db, jid, "stage1")
+    asyncio.run(
+        engine.stage_call(
+            db,
+            engine.current(db, jid),
+            "stage1",
+            snapshot.read(db, frozen),
+            adapter,
+            lambda *_: None,
+            rag=config,
+        )
+    )
+    first, retry = [call["messages"] for call in adapter.calls]
+    assert first[0] == retry[0] and len(retry) == 4
+    data = json.loads(first[1]["content"])
+    assert len(data.pop("knowledge_cards")) == 1
+    # Hard overflow folds tool history before removing cards.
+    data["history"] = [entry["card"] for entry in data["history"]]
+    assert json.loads(retry[1]["content"]) == data
+    assert len(data["market"]["recent_bars"]) == 60
+    assert count_tokens(retry) <= LIMITS["max_input_tokens"]
+    audit = json.loads(
+        db.execute(
+            "SELECT sanitized_input_json FROM review_stage_outputs WHERE job_id=? AND seq_no=2",
+            (jid,),
+        ).fetchone()[0]
+    )
+    assert audit["kb_kept"] == 0 and audit["kb_trimmed"] == 1
+    assert STATIC_IDS[0] not in audit["eligible_refs"]
+
+
 def test_stage2a_cannot_reclassify_with_blind_card(
     db, plan, frozen, rag, fake, blind, comparison
 ):
@@ -232,7 +276,8 @@ def test_stage2a_cannot_reclassify_with_blind_card(
     jid = jobs.start(db, plan["id"], plan["current_version_id"], frozen)
     job = asyncio.run(engine.run(db, jid, adapter, rag=config))
     assert job["status"] == "completed" and len(adapter.calls) == 3
-    assert "pattern_verdict:" in adapter.calls[2]["messages"][0]["content"]
+    assert adapter.calls[2]["messages"][:2] == adapter.calls[1]["messages"]
+    assert "Validation failed: pattern_verdict:" in adapter.calls[2]["messages"][3]["content"]
     for call in adapter.calls[1:]:
         data = json.loads(call["messages"][1]["content"])
         assert data["blind"]["references"] == blind["references"]

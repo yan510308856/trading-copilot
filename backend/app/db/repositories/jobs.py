@@ -1,5 +1,6 @@
 import json
 
+from app import telemetry
 from app.config import LIMITS, MODELS
 from app.db.connection import immediate
 from app.db.records import digest, dump, insert, one, uid, utc
@@ -11,12 +12,15 @@ from app.retrieval.hybrid import rules
 
 def prepare_live(db, plan_id, fetch, **options):
     plan = one(db, "SELECT * FROM plans WHERE id=?", (plan_id,))
-    bars, events = fetch(plan["symbol"], LIMITS["max_daily_bars"])
+    with telemetry.timed("prefetch"):
+        bars, events = fetch(plan["symbol"], LIMITS["max_daily_bars"])
     capture(db, plan["symbol"], bars, events)
     # 定格 T、冻结规则与切换任务在同一短事务，期间不允许规则被替换。
-    with immediate(db):
+    with telemetry.timed("snapshot") as stats, immediate(db):
         manifest = _freeze(db, plan["symbol"], "live", None, "raw")
-        return _start(db, plan_id, plan["current_version_id"], manifest["id"], **options)
+        jid = _start(db, plan_id, plan["current_version_id"], manifest["id"], **options)
+        stats["job_id"] = jid
+        return jid
 
 
 def start(db, plan_id, version_id, manifest_id, **options):

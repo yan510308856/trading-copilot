@@ -151,6 +151,23 @@ async def test_suite(tmp_path, db, monkeypatch):
         from evals.audit import controls
 
         assert "6/6" in controls(work, rid)[0]
+        # Compare the actual paired requests, not only their canonicalized hashes.
+        for case in final[:2]:
+            on, target = runner.matched_control(work, rid, case["id"], 1)
+            pair = rows(
+                work,
+                """SELECT i.variant_label, o.sanitized_input_json FROM eval_run_items i
+                   JOIN review_stage_outputs o ON o.job_id=i.review_job_id
+                   WHERE i.eval_run_id=? AND i.eval_case_id=? AND i.repeat_idx=1
+                   AND o.stage='stage2_combined' AND o.seq_no=1""",
+                (rid, on["eval_case_id"]),
+            )
+            requests = {p["variant_label"]: json.loads(p["sanitized_input_json"])["messages"] for p in pair}
+            enabled, disabled = requests["combined_on"], requests["combined_off"]
+            assert disabled == target and enabled[0] == disabled[0]
+            a, b = (m[1]["content"].encode() for m in (enabled, disabled))
+            assert a != b and a.rsplit(b',"discipline":', 1)[0] == b.rsplit(b',"discipline":', 1)[0]
+            assert all(list(json.loads(body))[-1] == "discipline" for body in (a, b))
         assert not db.execute("SELECT 1 FROM llm_calls WHERE ledger_type!='eval'").fetchone()
         assert not work.execute("SELECT 1 FROM review_jobs WHERE run_mode!='historical_eval'").fetchone()
     async with httpx.AsyncClient(

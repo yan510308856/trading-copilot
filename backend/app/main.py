@@ -11,6 +11,7 @@ from app.api.routes.reviews import router as reviews
 from app.db.connection import connect, migrate
 from app.harness.budget import recover
 from app.services.job_runner import Runner
+from app.telemetry import TraceMiddleware
 
 
 @asynccontextmanager
@@ -42,9 +43,12 @@ app.include_router(evaluations)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    expose_headers=["X-Trace-ID"],
     allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["Content-Type"],
 )
+
+app.add_middleware(TraceMiddleware)
 
 
 @app.get("/api/health")

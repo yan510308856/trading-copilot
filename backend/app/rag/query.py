@@ -61,6 +61,7 @@ def extract_features(evidence):
     ]
     volumes = [b.get("volume") for b in bars[-21:-1] if b.get("volume") is not None]
     volume = bars[-1].get("volume")
+    median_volume = median(volumes) if volume is not None and volumes else None
     return dict(
         feature_version=FEATURE_VERSION,
         daily_count=len(bars),
@@ -92,9 +93,7 @@ def extract_features(evidence):
         if span
         else None,
         latest_close_above_prior_high=closes[-1] > highs[-2] if len(bars) > 1 else None,
-        latest_volume_ratio=round(volume / median(volumes), 3)
-        if volume is not None and volumes and median(volumes)
-        else None,
+        latest_volume_ratio=round(volume / median_volume, 3) if median_volume else None,
     )
 
 

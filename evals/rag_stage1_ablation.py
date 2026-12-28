@@ -259,7 +259,12 @@ class Guard(ModelAdapter):
             and body["temperature"] == 0,
             "model drift",
         )
-        system, user = body["messages"]
+        system, user, *follow_up = body["messages"]
+        require(
+            [m["role"] for m in follow_up] in ([], ["assistant", "user"])
+            and all("BLIND_ONLY" not in m["content"] for m in follow_up),
+            "unexpected follow-up",
+        )
         require("Blind price action analysis" in system["content"], "stage")
         data = json.loads(user["content"])
         require(
@@ -271,7 +276,6 @@ class Guard(ModelAdapter):
                 "history",
                 "knowledge_cards",
                 "structure_facts",
-                "previous_invalid_output",
             }
             and data["cutoff_ts"] == self.c["cutoff_ts"]
             and "BLIND_ONLY" not in user["content"],
@@ -296,7 +300,7 @@ class Guard(ModelAdapter):
             )
         cards = data.get("knowledge_cards", [])
         expected = self.expected
-        if "previous_invalid_output" in data and "structure_facts" in data:
+        if follow_up and "structure_facts" in data:
             expected = expected[:len(cards)]
         require([x["chunk_id"] for x in cards] == expected, "card drift or trimming")
         if self.paid:

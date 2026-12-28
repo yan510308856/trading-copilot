@@ -859,6 +859,9 @@
               }
             }
           },
+          "429": {
+            "description": "审查队列已满，请稍后重试"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1022,6 +1025,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "审查队列已满，请稍后重试"
           },
           "422": {
             "description": "Validation Error",
@@ -2739,6 +2745,15 @@
       },
       "Job": {
         "properties": {
+          "strategy_mode": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "agent",
+              "native_agent"
+            ],
+            "title": "Strategy Mode"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -2813,6 +2828,7 @@
         "additionalProperties": true,
         "type": "object",
         "required": [
+          "strategy_mode",
           "id",
           "plan_version_id",
           "model_provider",
@@ -4940,8 +4956,9 @@
           "strategy_mode": {
             "type": "string",
             "enum": [
+              "fixed",
               "agent",
-              "fixed"
+              "native_agent"
             ],
             "title": "Strategy Mode",
             "default": "fixed"

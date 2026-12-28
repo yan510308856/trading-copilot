@@ -96,3 +96,21 @@ def test_manual_default_charges_whole_reservation(db):
     cid = budget.reserve(db, MODEL, 1000, 100, ledger_type="daily", purpose="review_stage1")
     budget.recover(db)
     assert budget.reconcile(db, cid, None, "无法确认，保守入账")["actual_micro_usd"] == 50_000
+
+
+def test_reservation_lock_timeout_is_measured_without_billing(db, path, caplog):
+    import json
+    import sqlite3
+
+    from app import telemetry
+    from app.db.connection import immediate
+
+    with connect(path) as other, immediate(db), telemetry.bind(trace_id="lock-test"):
+        other.execute("PRAGMA busy_timeout = 15")
+        with pytest.raises(sqlite3.OperationalError, match="locked"):
+            budget.reserve(other, MODEL, 1000, 100, ledger_type="daily", purpose="review_stage1")
+        assert not other.in_transaction
+    assert db.execute("SELECT count(*) FROM llm_calls").fetchone()[0] == 0
+    row, = [json.loads(r.getMessage()) for r in caplog.records if r.name == "copilot.trace"]
+    assert row["event"] == "reserve" and row["error_type"] == "OperationalError"
+    assert row["reserve_ms"] >= row["db_wait_ms"] > 0

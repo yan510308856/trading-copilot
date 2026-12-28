@@ -13,6 +13,7 @@ from app.db.records import digest, dump, insert, one, rows, uid, utc
 from app.db.repositories import jobs, plans
 from app.domain.risk import NewPlan
 from app.harness import budget, engine
+from app.harness.compactor import dump_prompt
 from app.harness.llm_adapter import ModelAdapter
 from app.market.snapshot import read
 from app.retrieval.hybrid import retrieve
@@ -169,9 +170,9 @@ def matched_control(db, source, cid, k):
     messages = json.loads(audit[0]["sanitized_input_json"])["messages"]
     data = json.loads(messages[1]["content"])
     data["discipline"]["reminders"] = []
-    if not data["discipline"]["similar_cases"]:
+    if not data["discipline"]["similar_cases"] and data["discipline"]["retrieval_status"] == "ok":
         data["discipline"]["retrieval_status"] = "empty"
-    messages[1]["content"] = dump(data)
+    messages[1]["content"] = dump_prompt(data)
     return on, messages
 
 

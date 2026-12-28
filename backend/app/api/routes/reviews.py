@@ -1,4 +1,3 @@
-import asyncio
 from typing import Literal
 
 import httpx
@@ -30,9 +29,12 @@ def guard_demo(request: Request):
 router = APIRouter(prefix="/api", dependencies=[Depends(guard_demo)])
 
 
+OVERLOAD = {429: {"description": "审查队列已满，请稍后重试"}}
+
+
 class Start(StrictModel):
     model_provider: Literal["openai", "deepseek"] = "deepseek"
-    strategy_mode: Literal["agent", "fixed"] = "fixed"
+    strategy_mode: res.StrategyMode = "fixed"
 
 
 class Answer(StrictModel):
@@ -61,13 +63,17 @@ class Snapshot(BaseModel):
 
 
 @router.post(
-    "/plans/{plan_id}/reviews", status_code=202, response_model=res.Started, response_model_exclude_unset=True
+    "/plans/{plan_id}/reviews",
+    status_code=202,
+    response_model=res.Started,
+    responses=OVERLOAD,
+    response_model_exclude_unset=True,
 )
 async def start(plan_id: str, request: Request, body: Start | None = None):
     body = body or Start()
     runner = request.app.state.runner
     try:
-        jid = await asyncio.to_thread(
+        return await runner.submit(
             run,
             jobs.prepare_live,
             plan_id,
@@ -77,7 +83,6 @@ async def start(plan_id: str, request: Request, body: Start | None = None):
         )
     except (httpx.HTTPError, KeyError, IndexError, TypeError) as exc:
         raise HTTPException(502, "行情预拉取失败") from exc
-    return runner.launch(jid)
 
 
 @router.get("/reviews/{job_id}", response_model=Snapshot, response_model_exclude_unset=True)
@@ -96,23 +101,25 @@ async def stream(job_id: str, request: Request):
 
 
 @router.post("/reviews/{job_id}/cancel", response_model=res.Job, response_model_exclude_unset=True)
-async def cancel(job_id: str):
-    return run(clarifications.cancel, job_id)
+async def cancel(job_id: str, request: Request):
+    job = run(clarifications.cancel, job_id)
+    request.app.state.runner.cancel_waiting(job_id)
+    return job
 
 
 @router.post(
     "/reviews/{job_id}/clarify",
     status_code=202,
     response_model=res.Started,
+    responses=OVERLOAD,
     response_model_exclude_unset=True,
 )
 async def clarify(job_id: str, body: Answer, request: Request):
     runner = request.app.state.runner
     try:
-        jid = await asyncio.to_thread(run, clarifications.answer, job_id, body, runner.fetch)
+        return await runner.submit(run, clarifications.answer, job_id, body, runner.fetch)
     except (httpx.HTTPError, KeyError, IndexError, TypeError) as exc:
         raise HTTPException(502, "行情预拉取失败") from exc
-    return runner.launch(jid)
 
 
 @router.post("/profiles/draft", response_model=res.Drafted, response_model_exclude_unset=True)

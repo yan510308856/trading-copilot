@@ -1,6 +1,7 @@
 import os
 from decimal import ROUND_CEILING, Decimal
 
+from app import telemetry
 from app.config import LIMITS
 from app.db.connection import immediate
 from app.db.records import insert, one, rows, uid, utc
@@ -108,7 +109,7 @@ def reserve(db, model, estimate, max_output, *, ledger_type, purpose, job_id=Non
         or (purpose == "profile_draft" and ledger_type != "daily")
     ):
         raise ValueError("账本与用途不匹配")
-    with immediate(db):
+    with telemetry.timed("reserve") as stats, immediate(db, metrics=stats):
         if job_id:
             job = one(db, "SELECT ledger_type,status FROM review_jobs WHERE id=?", (job_id,))
             if ledger_type != job["ledger_type"] or job["status"] not in ("stage1", "stage2"):
@@ -153,6 +154,7 @@ def reserve(db, model, estimate, max_output, *, ledger_type, purpose, job_id=Non
                 created_at=stamp,
             ),
         )
+        stats.update(call_id=cid, reserved_micro_usd=amount)
         return cid
 
 

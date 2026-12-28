@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 
+from app import telemetry
 from app.config import LIMITS
 from app.db.connection import immediate
 from app.db.records import insert, one, uid, utc
@@ -63,7 +64,8 @@ def answer(db, jid, body, fetch=None):
             (jid, body.clarification_id, utc()),
         )
         symbol = target["symbol"]
-        bars, events = fetch(symbol, LIMITS["max_daily_bars"])
+        with telemetry.timed("prefetch"):
+            bars, events = fetch(symbol, LIMITS["max_daily_bars"])
         snapshot.capture(db, symbol, bars, events)
     # 网络调用结束后再加写锁，复核有效性，改版与新任务同时提交。
 
@@ -87,7 +89,8 @@ def answer(db, jid, body, fetch=None):
             raise ValueError("问题不匹配、已回答或超期")
         if body.modifies_plan:
             plan = plans._save(db, body.plan_version, job["plan_id"])["plan"]
-            manifest = snapshot._freeze(db, symbol, "live", None, "raw")
+            with telemetry.timed("snapshot"):
+                manifest = snapshot._freeze(db, symbol, "live", None, "raw")
             return jobs._start(
                 db,
                 plan["id"],
@@ -96,8 +99,7 @@ def answer(db, jid, body, fetch=None):
                 provider=job["model_provider"],
                 strategy=job["strategy_mode"],
             )
-        else:
-            db.execute("UPDATE review_jobs SET status='stage2',updated_at=? WHERE id=?", (stamp, jid))
+        db.execute("UPDATE review_jobs SET status='stage2',updated_at=? WHERE id=?", (stamp, jid))
         return jid
 
 

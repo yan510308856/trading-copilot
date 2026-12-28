@@ -287,6 +287,7 @@ function Desk({ id }: { id: string }) {
             >
               <option value="fixed">固定流程</option>
               <option value="agent">Agent 自主</option>
+              <option value="native_agent">原生工具调用</option>
             </select>
             <button className="primary" disabled={blocked} onClick={() => start.mutate()}>
               <Play />

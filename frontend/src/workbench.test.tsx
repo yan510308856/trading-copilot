@@ -52,6 +52,7 @@ const version: S['Version'] = {
 const snapshot: S['Snapshot'] = {
   job: {
     id: 'j',
+    strategy_mode: 'fixed',
     status: 'partial_stage1_only',
     failure_reason: '分类或总预算不足',
     failure_stage: 'stage2',

@@ -1,6 +1,7 @@
 import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
+from time import perf_counter
 
 MIGRATIONS = Path(__file__).resolve().parents[2] / "alembic_or_migrations"
 
@@ -17,8 +18,13 @@ def connect(path: Path):
 
 
 @contextmanager
-def immediate(db: sqlite3.Connection):
-    db.execute("BEGIN IMMEDIATE")
+def immediate(db: sqlite3.Connection, *, metrics=None):
+    start = perf_counter()
+    try:
+        db.execute("BEGIN IMMEDIATE")
+    finally:
+        if metrics is not None:
+            metrics["db_wait_ms"] = round((perf_counter() - start) * 1000, 3)
     try:
         yield
         db.execute("COMMIT")
